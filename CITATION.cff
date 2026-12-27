@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite this release when using the verification software."
+title: "A Power Saving for Exact Distance Preservers in Weighted Directed Graphs"
+authors:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+version: "1.0.0"
+date-released: "2026-12-28"
+license: CC-BY-4.0
+keywords:
+  - distance preservers
+  - weighted directed graphs
+  - shortest paths
+  - exact arithmetic
