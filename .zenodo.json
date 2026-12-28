@@ -2,7 +2,7 @@
   "title": "A Power Saving for Exact Distance Preservers in Weighted Directed Graphs",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publication_date": "2026-12-28",
   "creators": [
     {
@@ -14,7 +14,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "<p>For an n-vertex directed graph with nonnegative real arc lengths and p specified ordered pairs, we prove that at most 3 n<sup>1−ε</sup> √p arcs suffice to preserve their distances exactly whenever n<sup>1/2</sup> ≤ p ≤ n<sup>3/2</sup> and n is sufficiently large. The constant ε is positive and independent of the graph and the demands. For p = n this gives an upper bound of O(n<sup>3/2−ε</sup>) arcs.</p><p>The proof counts arcs in a union of consistently selected shortest paths. A larger union would allow a fractional rerouting that preserves endpoints and aggregate arc loads while changing some walks, contradicting uniqueness after tie breaking. The accompanying Python script checks finite instances of the estimates and routing identities.</p>",
+  "description": "<p>For an n-vertex directed graph with nonnegative real arc lengths and p specified ordered pairs, we prove that at most 3 n<sup>1−ε</sup> √p arcs suffice to preserve their distances exactly whenever n<sup>1/2</sup> ≤ p ≤ n<sup>3/2</sup> and n is sufficiently large. The constant ε is positive and independent of the graph and the demands. For p = n this gives an upper bound of O(n<sup>3/2−ε</sup>) arcs.</p><p>The proof counts arcs in a union of consistently selected shortest paths. A larger union would allow a fractional rerouting that preserves endpoints and aggregate arc loads while changing some walks, contradicting uniqueness after tie breaking. The accompanying Python script checks finite instances of the estimates and routing identities.</p><p>The Lean 4 companion contains proofs of all nine numbered results, a proof map, the export and verification transcripts.</p>",
   "access_right": "open",
   "license": "cc-by-4.0",
   "keywords": [

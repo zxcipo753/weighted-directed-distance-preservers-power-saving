@@ -834,9 +834,18 @@ the proof of Theorem~\ref{thm:main}.
 \end{proof}
 
 \clearpage
+\subsection*{Formalization}
+
+The companion archive contains Lean~4 proofs of Theorem~1, Corollary~2,
+Proposition~3 and Lemmas~4--9. The proof of Proposition~3 uses vertex
+potentials to derive the contradiction from the contact marginals.
+It does not sample conditional walks. The distances in both final results
+use the original arc lengths. The file \texttt{SCOPE.md} maps the results
+to declarations. The finite Python checks run separately.
+
 \section*{Author contributions and AI disclosure}
 
-Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean~4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{9}
 \raggedright

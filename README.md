@@ -1,6 +1,6 @@
 # A Power Saving for Exact Distance Preservers in Weighted Directed Graphs
 
-Qian Peng and Peiwei Wu · Version 1.0.0 · December 28, 2026
+Qian Peng and Peiwei Wu · Version 1.0.1 · December 28, 2026
 
 ## Result and scope
 
@@ -30,6 +30,21 @@ For $p$ specified unordered pairs in the same range, applying the result in
 both directions gives exact roundtrip distances with at most
 $6n^{1-\epsilon}\sqrt p$ arcs for sufficiently large $n$. This corollary
 covers only the specified pairs. It gives no all-pairs roundtrip guarantee.
+
+## Lean 4 formalization
+
+The attached `weighted-directed-preservers-lean4.tar` contains proofs of
+all nine numbered results. Check `sha256sum -c SHA256SUMS.txt` with all
+release files present. Extract the archive into an empty directory, run
+`sha256sum -c SHA256SUMS` there, then read `README.md` and `SCOPE.md`.
+The main declarations are `DP.main`, `DP.corollary_two` and
+`DP.proposition_three`. The last proof uses vertex potentials in place of
+conditional walk sampling. The Python checks below are separate.
+
+The source hash in `verification.json` refers to the original manuscript
+[version 1.0.0](https://doi.org/10.5281/zenodo.25700456). This release
+adds the formalization note and updates the disclosure. The numbered
+statements are unchanged.
 
 ## Reproduction
 
