@@ -1,0 +1,297 @@
+version: v0.4
+project:
+  name: "A Power Saving for Exact Distance Preservers in Weighted Directed Graphs"
+  description: >-
+    In a finite directed graph with n ≥ 1 vertices and nonnegative real
+    arc lengths, let √n ≤ p ≤ n^(3/2). For p specified ordered pairs a
+    spanning subgraph preserves their distances exactly, including infinity,
+    with at most 3 n^(1−ε) √p arcs for n ≥ n₀. At p = n this improves the
+    classical n^(3/2) upper scale to O(n^(3/2−ε)). For p specified unordered
+    pairs, 6 n^(1−ε) √p arcs suffice to preserve their roundtrip sums for
+    n ≥ n₀. A strict extremal inequality for the heads of arcs assigned to
+    chosen shortest paths underlies both bounds. A joint corollary fixes
+    ε = 2^(-7200*(2^1142+1))/24 and gives one n₀ ≥ 2^2048 such that
+    n^(−δ/16) ≤ δ/16 for every n ≥ n₀, with δ = 24ε. For ordered demands,
+    coefficient 3 + n₀² works at every positive order in range. The saving
+    is asymptotic. The potential-function argument in Lean uses contact
+    marginals in place of the paper's conditional random-walk sampling.
+    Separate finite Python checks, lower bounds, construction time and a
+    general all-pairs roundtrip guarantee are outside the formalization.
+  authors:
+    - name: Qian Peng
+      orcid: "0009-0009-2486-2485"
+    - name: Peiwei Wu
+  responsible_maintainers: [Qian Peng]
+  license: MIT
+
+classification:
+  arxiv: [cs.DS, math.CO]
+  msc2020: [05C12, 05C20, 68R10]
+
+sources:
+  - type: paper
+    title: "A Power Saving for Exact Distance Preservers in Weighted Directed Graphs"
+    authors: [Qian Peng, Peiwei Wu]
+    id: "doi:10.5281/zenodo.25704866"
+    location: "Zenodo v1.0.1, 2026-12-28, main.tex, §§1–6 and Formalization"
+    license: CC-BY-4.0
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Theorem 1, Corollary 2 and Proposition 3 are the principal results.
+      Lemmas 4–9 appear in the proof library. The last comparison makes the
+      common witnesses from the constants display and the large-order
+      conditions explicit. The formalization note describes the potential
+      argument. Concept DOI 10.5281/zenodo.25700455 covers the versions.
+      The archived proof metadata refers to the v1.0.0 manuscript,
+      DOI 10.5281/zenodo.25700456. The v1.0.1 release notes report unchanged
+      numbered statements.
+  - type: paper
+    title: "Sparse source-wise and pair-wise distance preservers"
+    authors: [Don Coppersmith, Michael Elkin]
+    id: "https://dblp.org/rec/conf/soda/CoppersmithE05.html"
+    location: "SODA 2005, 660–669"
+    relationship: background
+    note: >-
+      The conference paper introduces the undirected pairwise problem.
+      O(√n) specified pairs admit linear size even with weights in that model.
+      The journal version and the directed comparison are distinguished below.
+  - type: paper
+    title: "Sparse Sourcewise and Pairwise Distance Preservers"
+    authors: [Don Coppersmith, Michael Elkin]
+    id: "doi:10.1137/050630696"
+    location: "SIAM Journal on Discrete Mathematics 20(2), 463–501, 2006"
+    relationship: adapts
+    note: >-
+      The paper starts from the undirected problem. Bodwin's Table 1
+      (arXiv:1605.01106) credits the n√p scale to Coppersmith and Elkin
+      also for weighted digraphs. Peng and Wu improve that scale in range.
+      The separate O(n + √n p) estimate is for undirected graphs. The
+      directed count in §2 is proved locally via DP.pairs_bound and
+      DP.square_count. No sourcewise or lower-bound result is selected.
+  - type: paper
+    title: "Linear Size Distance Preservers"
+    authors: [Greg Bodwin]
+    id: "doi:10.1137/1.9781611974782.39"
+    location: "SODA 2017, 600–615, first result"
+    relationship: background
+    note: >-
+      Linear size for O(n^(1/3)) demands in weighted directed graphs gives
+      the estimate cited in §1.1 by grouping the demands. The linear-size
+      threshold question is distinct from the p = n exponent comparison.
+  - type: paper
+    title: "New Results on Linear Size Distance Preservers"
+    authors: [Greg Bodwin]
+    id: "doi:10.1137/19M123662X"
+    location: "SIAM Journal on Computing 50(2), 662–673, 2021. See arXiv:1605.01106, Table 1 and Theorem 1."
+    relationship: background
+    note: >-
+      The journal account states O(n + n^(2/3)p) for weighted digraphs.
+      This gives O(n^(5/3)) at p = n and the smaller O(n^(7/6)) at
+      p = √n, compared with the present O(n^(5/4−ε)) there. The estimates
+      and the Ω(n^(4/3)) lower bound at p = n are context only.
+  - type: paper
+    title: "Preserving Distances in Very Faulty Graphs"
+    authors: [Greg Bodwin, Fabrizio Grandoni, Merav Parter, Virginia Vassilevska Williams]
+    id: "doi:10.4230/LIPIcs.ICALP.2017.73"
+    location: "ICALP 2017, article 73. See arXiv:1703.10293, pp. 2 and 14."
+    relationship: background
+    note: >-
+      The README uses the authors' DP(n) comparison to locate the weighted
+      directed n-pair gap. No fault-tolerance reduction is used or formalized.
+  - type: paper
+    title: "On the Structure of Unique Shortest Paths in Graphs"
+    authors: [Greg Bodwin]
+    id: "doi:10.1137/1.9781611975482.125"
+    location: "SODA 2019, 2071–2089. See arXiv:1804.09745, Theorem 3.5."
+    relationship: adapts
+    note: >-
+      Section 1.3 relates the rigidity argument to the multicommodity-flow
+      characterization. The specialized no-rerouting principle here uses
+      lexicographically chosen walks, positive arc prices and vertex
+      potentials. DP.price_potentials and DP.no_exchange give the local
+      argument. The general characterization is neither assumed nor proved.
+  - type: paper
+    title: "New Separations and Reductions for Directed Hopsets and Preservers"
+    authors: [Gary Hoppenworth, Yinzhan Xu, Zixuan Xu]
+    id: "doi:10.1137/1.9781611978322.150"
+    location: "SODA 2025, 4405–4443"
+    relationship: background
+    note: "Section 1.1 compares the unweighted directed case. Its reductions are unused."
+  - type: paper
+    title: "Distance Preservers of Nearly Conjectured Size"
+    authors: [Naomi Green-Maimon, Merav Parter]
+    id: "arXiv:2612.23379"
+    location: "Preprint, 2026, Theorem 1.2"
+    relationship: background
+    note: >-
+      Section 1.1 contrasts inclusion-minimal preservers in unweighted
+      undirected graphs. No such minimality property is assumed here.
+
+related_formalizations:
+  - id: "https://zenodo.org/records/25704866/files/weighted-directed-preservers-lean4.tar"
+    relationship: builds-on
+    note: >-
+      Of the 31 original modules (Preserver.lean and 30 under Preserver/),
+      20 match byte for byte. The other 11 differ in import placement,
+      public sections, explicit natural-to-real numeral casts or associated
+      proof steps. The toolchain and manifest match. This repository adds
+      the Challenge, a Solution re-export with a joint corollary, warning
+      settings and documentation. The companion's receipts cover the
+      original development. The Zenodo release lists CC BY 4.0 and the
+      companion has no separate MIT notice. MIT refers to this snapshot.
+
+status:
+  scope: >-
+    Counts here concern the Preserver and PreserverSolution production
+    libraries. PreserverChallenge separately contains four intentional
+    theorem placeholders and fully specified definitions. Comparator selects
+    the four results below. No construction algorithm, unformalized finite
+    experiments, historical claims or optimality results are included.
+    No novelty or priority claim is made.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: DP.main
+      file: Preserver/Main.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: DP.corollary_two
+      file: Preserver/Main.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: DP.proposition_three
+      file: Preserver/Main.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: DP.explicit_bounds
+      file: PreserverSolution.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: manual
+      tool_setup: >-
+        Qian Peng and Peiwei Wu devised the research program, algorithmic
+        framework and proof strategy, and reviewed and revised the manuscript.
+    - method: agent
+      tool_setup: >-
+        The authors credit Antigravity and Codex for proof exploration, Lean 4
+        formalization, verification scripts and drafting. The release does
+        not specify individual model versions or a finer division of work.
+    - method: other
+      tool_setup: >-
+        The companion records Lean 4.35.0, Mathlib, leanchecker,
+        leanchecker-paranoid, lean4export and NanoDa on the original development.
+    - method: agent
+      tool_setup: >-
+        Codex assembled the registry modules, wrote the joint witness
+        corollary and documentation, and audited the manuscript, proof
+        sources, prior bounds, release hashes, metadata and supplied logs.
+    - method: other
+      tool_setup: >-
+        A separate Colab run built the production and Challenge targets
+        and compared the four selected theorems with the sandbox disabled.
+review:
+  status: agent-reviewed
+  reviewers: [Codex]
+  notes: >-
+    Codex reviewed the statements and proof account against the releases
+    and inspected the supplied Colab log. The reported run of
+    lake comparator --paranoid on 5b3bc8362f71e51f20a995484aaa3ae289f03ef0
+    passed for all four declarations (exit 0). Six kernels accepted the
+    solution. Lean paranoid, NanoDa and Lean default reported acceptance,
+    lean4lean checked 18,987 declarations, and con-leche and con-ron each
+    accepted 18,990 declarations (--verified). The sandbox was disabled
+    and the log warns that the run is untrusted. The commit attribution
+    comes from the run information supplied with the log. The transcript
+    itself omits the SHA. The companion's 189 named theorems have separate
+    receipts. No independent human peer review, protected Palomar
+    verification or registration is claimed.
+
+scope:
+  included: >-
+    Theorem 1, Corollary 2, Proposition 3 and a joint corollary exposing
+    the common constants. Lemmas 4–9 support the proof in the library.
+  conventions: >-
+    Finite vertex and arc types, nonnegative real lengths, the same vertices
+    and original arcs, exact extended nonnegative distances, and finite
+    demand sets. Both endpoints of √n ≤ p ≤ n^(3/2) are included.
+  excluded: >-
+    The finite Python experiments, lower bounds, all-pairs roundtrip
+    sparsity, fault tolerance, construction time, optimality and priority.
+  permitted_axioms: [propext, Quot.sound, Classical.choice]
+known_gaps:
+  - >-
+    The saving is asymptotic. With ε = 2^(-7200*(2^1142+1))/24 and
+    δ = 24ε, the proof chooses n₀ ≥ 2^2048 with n^(−δ/16) ≤ δ/16
+    for all n ≥ n₀. The first inequality alone is insufficient. Neither
+    the exponent nor the cutoff is optimized.
+  - >-
+    The potential-function argument uses contact marginals and two
+    couplings. The paper's conditional random-walk construction is not
+    formalized step by step. The separate finite Python checks in verify.py
+    are outside the Lean proof.
+  - >-
+    Only specified pairs in range are covered. The roundtrip claim
+    concerns equality of sums, including infinity, with no general
+    all-pairs roundtrip guarantee or all-orders coefficient in that claim.
+  - >-
+    Lower bounds are not formalized. The p = n upper exponent 3/2−ε
+    still exceeds 4/3. No construction time, optimality, novelty or
+    priority result is established.
+
+fidelity:
+  divergences: >-
+    Finite arc sets keep the original endpoints and lengths, with loops,
+    parallel arcs and zero weights allowed. Empty walks realize distance zero
+    on the diagonal. An empty infimum is infinity. The sum in the roundtrip
+    claim can be infinite. The proof uses a pointwise count, one cheapest
+    arc per realized endpoint pair at small orders, a convex clipped energy, a
+    maximization argument for pruning and a finite level-set argument.
+    Contact intervals are half-open. Potential marks use the first record
+    at or after a boundary, capped at the last record. The text cuts walks
+    after the last earlier record. The final contradiction uses vertex
+    potentials and two couplings in place of conditional walk samples.
+    The finite experiments in verify.py are separate. The exponent and
+    cutoff are not optimized.
+
+alignment:
+  namespace: DP
+  statements:
+    - source: "Theorem 1, main.tex 54–79"
+      lean: DP.main
+      module: Preserver.Main
+      status: proved
+      note: >-
+        Uniform positive exponent, natural cutoff and positive all-orders
+        coefficient precede all graph and ordered demand data. Both
+        inequalities include their range endpoints.
+    - source: "Corollary 2, main.tex 112–131"
+      lean: DP.corollary_two
+      module: Preserver.Main
+      status: proved
+      note: >-
+        The conclusion compares the sum in ENNReal for a finite set of
+        unordered pairs in Sym2 V. The proof preserves the two directions
+        individually by taking a union.
+    - source: "Proposition 3, main.tex 159–224 and 791–834"
+      lean: DP.proposition_three
+      module: Preserver.Main
+      status: proved
+      note: >-
+        Under threshold and inRange, every chosen family satisfies F(U) < T
+        for every nonempty U. The arbitrary map d from Fin D.card can repeat
+        pairs and may take values outside D. DP.extremal_owned uses an
+        actual enumeration. The arc numbering is fixed by Fintype.equivFin.
+    - source: "Joint witnesses for Theorem 1 and Corollary 2, main.tex 73–79, 119–131, 195–201"
+      lean: DP.explicit_bounds
+      module: PreserverSolution
+      status: proved
+      note: >-
+        This additional corollary combines the proved reductions at the
+        defined epsilon. Both large-order bounds use threshold directly.
+        A single n₀ works thereafter, and 3 + n₀² covers ordered demands at
+        every positive order in range.

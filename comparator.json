@@ -1,0 +1,11 @@
+{
+  "challenge_module": "PreserverChallenge",
+  "solution_module": "PreserverSolution",
+  "theorem_names": [
+    "DP.main",
+    "DP.corollary_two",
+    "DP.proposition_three",
+    "DP.explicit_bounds"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
