@@ -1,107 +1,94 @@
 # A Power Saving for Exact Distance Preservers in Weighted Directed Graphs
 
-Qian Peng and Peiwei Wu · Version 1.0.1 · December 28, 2026
+Qian Peng and Peiwei Wu · First released December 28, 2026
 
-## Result and scope
+Corresponding author — Qian Peng (qianpeng@student.unimelb.edu.au)
 
-For an $n$-vertex directed graph with nonnegative real arc lengths and
-$n^{1/2}\le p\le n^{3/2}$ specified ordered vertex pairs, the paper proves
-an exact preserver bound of
+**Read `main.tex` for the current manuscript.** The file `published.pdf` is
+the unchanged [published PDF](https://doi.org/10.5281/zenodo.25704866).
+It covers the middle range. The expanded source has no corresponding PDF
+in this directory.
+
+## Result
+
+Let a directed graph on $n$ vertices have nonnegative real arc lengths
+and let $p$ be the number of specified ordered pairs. Every
+inclusion-minimal spanning subgraph preserving their distances exactly
+has, for an absolute $\gamma>0$,
 
 $$
-3n^{1-\epsilon}\sqrt p,\qquad
-\epsilon=\frac{2^{-7200(2^{1142}+1)}}{24}.
+O\!\left(n+\min\{n^{2/3}p,\ n^{1-\gamma}p^{(1+\gamma)/2}\}\right)
 $$
 
-The coefficient 3 holds for all sufficiently large $n$, uniformly in $p$.
-The bound for all orders in this range is $O(n^{1-\epsilon}\sqrt p)$.
-The preserver is a spanning subgraph with unchanged arc lengths. It preserves
-unreachable pairs at infinite distance. Parallel arcs and zero lengths are
-allowed.
+arcs. The bound includes parallel arcs, zero lengths, loops and
+unreachable pairs. For $p>0$ the second term saves a factor
+$(n/\sqrt p)^\gamma$ over $n\sqrt p$. For $p=n$ the upper bound is
+$O(n^{3/2-\gamma/2})$ and the known lower bound is $\Omega(n^{4/3})$.
+The exponent saving is extremely small.
 
-The exponent improves on the Coppersmith–Elkin $O(n\sqrt p)$ bound
-throughout this range. At $p=n$ the bound is $O(n^{3/2-\epsilon})$.
-The saving is asymptotic and the explicit exponent is very small. The
-paper makes no claim of optimality or of a running time bound. The
-[Green-Maimon and Parter preprint](https://arxiv.org/abs/2612.23379)
-concerns unweighted undirected graphs.
+Two vertices at which walks switch between paths, in a fixed order,
+determine at most one intermediate list of newly acquired arcs.
+This limits the concentration of the distribution after two switches.
+The remaining switches can then be scheduled using only $n/\sqrt p$.
 
-For $p$ specified unordered pairs in the same range, applying the result in
-both directions gives exact roundtrip distances with at most
-$6n^{1-\epsilon}\sqrt p$ arcs for sufficiently large $n$. This corollary
-covers only the specified pairs. It gives no all-pairs roundtrip guarantee.
+## Scope of the editions
 
-## Lean 4 formalization
+The [first release](https://doi.org/10.5281/zenodo.25700456) established
+Theorem 1 for $n^{1/2}\le p\le n^{3/2}$. Its bound is
+$3n^{1-\epsilon}\sqrt p$ for sufficiently large $n$ and
+$O(n^{1-\epsilon}\sqrt p)$ at all orders, with
+$\epsilon=2^{-7200(2^{1142}+1)}/24$. Two applications give the
+roundtrip bound with coefficient 6 for the specified unordered pairs.
+The [second deposit](https://doi.org/10.5281/zenodo.25704866) added
+the formal companion.
 
-The attached `weighted-directed-preservers-lean4.tar` contains proofs of
-all nine numbered results. Check `sha256sum -c SHA256SUMS.txt` with all
-release files present. Extract the archive into an empty directory, run
-`sha256sum -c SHA256SUMS` there, then read `README.md` and `SCOPE.md`.
-The main declarations are `DP.main`, `DP.corollary_two` and
-`DP.proposition_three`. The last proof uses vertex potentials in place of
-conditional walk sampling. The Python checks below are separate.
+The expanded source retains results 1–9 and adds Theorem A for all
+demand counts. A tangent estimate strengthens the middle-range bound,
+and a single maximization selects paths for all four windows.
+Corollary 10 handles one ordered pair after any one arc or nonterminal
+vertex failure in the same subgraph. Corollary 11 treats weighted
+matroid intersection and rooted spanning arborescences after one
+deletion, using [Liu's exchange graph](https://hexagonmath.org/2611.00665v1).
+All these bounds concern size. No time or oracle guarantee is claimed.
 
-The source hash in `verification.json` refers to the original manuscript
-[version 1.0.0](https://doi.org/10.5281/zenodo.25700456). This release
-adds the formalization note and updates the disclosure. The numbered
-statements are unchanged.
+## Formal companion
+
+The archive `weighted-directed-preservers-lean4.tar` contains the Lean 4
+proofs of Theorem 1, Corollary 2, Proposition 3 and Lemmas 4–9.
+Theorem A, the stronger tangent estimate and Corollaries 10–11 have
+analytic proofs only. The formal proof of the rerouting contradiction
+uses vertex potentials. The main declarations are `DP.main`,
+`DP.corollary_two` and `DP.proposition_three`.
+
+Check the outer manifest with `shasum -a 256 -c SHA256SUMS.txt`.
+Extract the archive into an empty directory, check
+`shasum -a 256 -c SHA256SUMS` there and see its `SCOPE.md` and `README.md`.
+Its `manuscript.sha256` identifies the accompanying source. The proof
+inputs, export and recorded runs are unchanged from the second deposit.
+Their original manuscript reference is retained in `verification.json`.
 
 ## Reproduction
 
-Run the commands below from the directory containing `main.tex` and
-`verify.py`. The script uses Python 3.9 or later and the standard library.
-Assertions must be enabled. It reads no input files and writes only to
-standard output on success.
+The bibliography and figure are part of `main.tex`. The finite checks
+use Python 3.9 or later, the standard library and enabled assertions.
+Run from this directory.
 
 ```sh
 OMP_NUM_THREADS=1 python3 -IB -W error verify.py
 ```
 
-A successful run ends with `All finite checks passed.` followed by a
-pointer to the proof. From the parent directory the equivalent command is
-`OMP_NUM_THREADS=1 python3 -IB -W error deliverable/verify.py`.
-
-To compile the self-contained manuscript with Tectonic, use a temporary
-directory. Tectonic needs its standard TeX bundle, which can be cached
-in advance for offline builds. The bibliography is part of `main.tex`.
-
-```sh
-build_dir=$(mktemp -d)
-cp main.tex "$build_dir/main.tex"
-cmp main.tex "$build_dir/main.tex" &&
-  (cd "$build_dir" && tectonic --keep-logs --keep-intermediates main.tex)
-printf 'Build directory %s\n' "$build_dir"
-```
-
-The PDF, log and intermediate files stay in the temporary directory.
-
-## What the checks establish
-
-- The graph tests cover all 4,096 loopless three-vertex digraphs with each
-  arc absent or of weight 0, 1 or 2, all 4,096 loopless four-vertex
-  supports with one weighting per support, and 160 sampled multigraphs.
-  They check tie breaking, subpath consistency, ownership and distances.
-- With the finite test value $\delta=1/32$, the script checks 19,380
-  restriction inequalities and 40 fixed incidence families on six vertices.
-  For each family it certifies a maximizer among all 63 nonempty vertex
-  subsets. There are 2,480 competing subsets in total, including 20 exact
-  ties, and 232 subsequent restriction comparisons, including 80 equalities.
-- A lower estimate only nominates a candidate. To certify an inequality,
-  the script compares an upper bound on the left with a lower bound on
-  the right. Integer square roots provide dyadic bounds for 32nd roots.
-  Overlap triggers exact cancellation of rational multiples of common
-  radicals or increased precision. An unresolved comparison stops the run.
-- Further tests cover interval counts, selection, deletion, small sets,
-  contraction under the escape hypothesis, time reversal and coupling.
-  An abstract incidence example restores 490 arc loads over 117,649 walks.
-  It tests the routing identities without assuming shortest-path realizability.
-
-The finite checks use some rescaled parameters. They neither instantiate
-the asymptotic size threshold nor prove the general theorem. The complete
-argument is in `main.tex`.
+The script checks tie breaking, ownership and distances on small
+directed graphs. It compares restriction inequalities with directed
+dyadic bounds and resolves overlaps by exact radical cancellation
+or increased precision. It also tests selection, pruning, ordered
+contacts, reversed products and arc loads on abstract walks. Separate
+checks compare a single subgraph with the original graph under each
+failure and enumerate common bases of small binary matroids against
+exchange cycles. Some tests use rescaled parameters. The general
+bounds follow from the proofs in the manuscript.
 
 ## Citation and license
 
-`CITATION.cff` describes the verification software. `.zenodo.json`
-describes the preprint. This release is licensed under
+`CITATION.cff` describes the verification software and `.zenodo.json`
+describes the preprint. The license is
 [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).

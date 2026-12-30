@@ -2,7 +2,6 @@
   "title": "A Power Saving for Exact Distance Preservers in Weighted Directed Graphs",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.1",
   "publication_date": "2026-12-28",
   "creators": [
     {
@@ -14,7 +13,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "<p>For an n-vertex directed graph with nonnegative real arc lengths and p specified ordered pairs, we prove that at most 3 n<sup>1−ε</sup> √p arcs suffice to preserve their distances exactly whenever n<sup>1/2</sup> ≤ p ≤ n<sup>3/2</sup> and n is sufficiently large. The constant ε is positive and independent of the graph and the demands. For p = n this gives an upper bound of O(n<sup>3/2−ε</sup>) arcs.</p><p>The proof counts arcs in a union of consistently selected shortest paths. A larger union would allow a fractional rerouting that preserves endpoints and aggregate arc loads while changing some walks, contradicting uniqueness after tie breaking. The accompanying Python script checks finite instances of the estimates and routing identities.</p><p>The Lean 4 companion contains proofs of all nine numbered results, a proof map, the export and verification transcripts.</p>",
+  "description": "<p>For p specified ordered pairs in an n-vertex directed graph with nonnegative real arc lengths, every inclusion-minimal exact distance preserver has O(n + min{n<sup>2/3</sup>p, n<sup>1−γ</sup>p<sup>(1+γ)/2</sup>}) arcs for an absolute γ &gt; 0. At p = n the upper bound is O(n<sup>3/2−γ/2</sup>) and the known lower bound is Ω(n<sup>4/3</sup>).</p><p>The first release established the middle-range bound. The expanded source uses ordered pairs of contacts to extend the saving to all demand counts. Applications concern one distance after a single arc or nonterminal vertex failure and the size of a retained set for weighted matroid intersection under one deletion.</p><p>The Lean 4 companion covers results 1–9 of the first release. Theorem A, the sharper tangent estimate and Corollaries 10–11 have analytic proofs only. The file published.pdf records the earlier middle-range paper.</p>",
   "access_right": "open",
   "license": "cc-by-4.0",
   "keywords": [
@@ -22,5 +21,6 @@
     "weighted directed graphs",
     "shortest paths",
     "graph sparsification"
-  ]
+  ],
+  "version": "1.0.2"
 }

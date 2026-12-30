@@ -778,10 +778,239 @@ def route_tests():
     )
 
 
+def all_sizes():
+    # Negative binary exponents avoid materializing sigma or tau.
+    e = 280
+    S = e + (64 << (2 * e))
+    T = 16 * S + 4
+    C = 100 + 2 * T
+    assert 300 * ((1 << 1142) + 1) >= S
+    assert 7 * S - 4 >= e and 9 <= 16  # clipping and deviation
+    assert 2 + 32 + T <= C - T - 2  # discarded mass
+    assert C - S >= 35  # two-switch bound
+    assert 3 * Q(1, 128) < Q(1, 32)
+    assert 2 * (8 * Q(1, 128) + 16 * Q(1, 256)) == Q(1, 4)
+    assert (2**9 * 2**8)**2 == 2**34
+    for t in (Q(1, 1024), Q(1, 64), Q(1, 128), Q(1, 256)):
+        k, h = 2 + t, 2 - 5 * t
+        rho = t / (512 + t)
+        theta = 512 * rho
+        gamma = theta / k
+        assert 0 < gamma < Q(1, 2) and theta == t * (1 - rho)
+        assert (2 - 6 * t) / k >= Q(9, 10)
+        for x in (Q(1, 3), Q(1, 2), O, Q(3, 2), Q(199, 100), Q(2)):
+            D = 1 - x / 2  # exponent of n
+            assert (1 - 3 * x) * t <= 0
+            assert D * k - 2 == D * h + 6 * t * D - 2 == t * D - x
+            assert x + (1 - gamma) * D == 1 - gamma + (1 + gamma) * x / 2
+            assert gamma * D * k == t * D - rho * t * D
+
+    # Modified weight to the 64th power at tau = 1/64.
+    def power(r, u, p):
+        return min(Q(r**129, u**128), Q(r**123, u**122 * p**3))
+
+    for p in (1, 2, 4, 9, 20):
+        for u in range(2, 13):
+            for r in range(2, u + 1):
+                w = power(r, u, p)
+                assert w <= Q(u, p**3)
+                assert (w * Q(u, r)**128)**2 <= Q(u * u, p)
+                for v in range(2, u + 1):
+                    for m in range(max(2, r + v - u), min(v, r) + 1):
+                        assert power(m, v, p) * Q(v, u)**122 >= w * Q(m, r)**129
+
+    # Tangent inequality on a rational grid for both pairs of exponents.
+    for k, h in [(130, 126), (129, 123)]:
+        for base in (Q(5, 6), Q(19, 20), Q(39, 40)):
+            z = base**64
+            assert z <= Q(1, 4)
+            for j in range(161):
+                y = Q(j, 128)
+                x = y**64
+                tangent = Q(k, 64) * base**(k - 64) * x - Q(k - 64, 64) * base**k
+                assert tangent <= min(y**k, y**h)
+                if x <= z / 2:
+                    assert tangent <= 0
+
+    def clip(x):
+        return min(x, Q(32))
+
+    def phi(x):
+        return 2 * x * clip(x) - clip(x)**2
+
+    grid = [Z, O, Q(13, 2), Q(31), Q(32), Q(33), Q(97)]
+    for x, y in product(grid, repeat=2):
+        assert phi(x) <= 64 * x
+        assert phi(x) - phi(y) - 2 * clip(y) * (x - y) >= (clip(x) - clip(y))**2
+        for a in (Q(1, 19), Q(1, 2), Q(18, 19)):
+            gap = a * phi(x) + (1 - a) * phi(y) - phi(a * x + (1 - a) * y)
+            assert gap >= a * (1 - a) * (clip(x) - clip(y))**2
+    print("PASS  all-size parameters, modified weights, tangent bound and convex energy")
+
+
+def two_contacts():
+    # Rare labels lose half their contacts in each interval. The reversals
+    # ensure that unordered pairs need not determine a unique list.
+    base = [(0, 1, 2, 3), (0, 4, 5, 6), (7, 8, 2, 9)]
+    lists = base + [row[::-1] for row in base]
+    ordered = [xy for row in lists for xy in combinations(row, 2)]
+    assert len(set(ordered)) == len(ordered)
+    u = 10
+    mu = normal([1, 5000, 8000, 1, 6500, 9000])
+    X = range(len(mu))
+    cutoff = Q(1, 256 * u)
+
+    def contacts(offset):
+        raw = [[Q(int(v in row[offset:offset + 2]), 2) for v in range(u)] for row in lists]
+        load = mix(mu, raw)
+        kept = [[a if b >= cutoff else Z for a, b in zip(row, load)] for row in raw]
+        assert min(map(sum, kept)) == Q(1, 2)
+        P = [normal(row) for row in kept]
+        assert all(not a or a >= cutoff for a in mix(mu, P))
+        return P
+
+    P, Qlaw = contacts(0), contacts(2)
+    for A, B in ((P, Qlaw), (Qlaw, P)):
+        x, y = mix(mu, A), mix(mu, B)
+        pairs = {}
+        for v, w in product(range(u), repeat=2):
+            if x[v] * y[w] == 0:
+                continue
+            terms = [mu[i] * A[i][v] * B[i][w] for i in X]
+            assert sum(t > 0 for t in terms) <= 1
+            pairs[v, w] = sum(terms) / (x[v] * y[w])
+        cap = max(pairs.values())
+        assert cap <= 2**34 * max(mu[i] * u**2 / len(lists[i])**2 for i in X)
+        K = mul(switch(mu, A), switch(mu, B))
+        for i in X:
+            f = [K[i][j] / mu[j] for j in X]
+            assert norm2(mu, f) <= max(f) <= cap
+            for j in X:
+                assert f[j] == sum(A[i][v] * B[j][w] * t for (v, w), t in pairs.items())
+    print("PASS  ordered contacts, heavy-vertex conditioning and both traversal orders")
+
+
+def failures():
+    # Keep one projected preserver in the split graph and check the same
+    # subgraph under every single failure, using fresh distance matrices.
+    total = 0
+    for n, alphabet in ((3, 3), (4, 2)):
+        arcs = list(permutations(range(n), 2))
+        for digits in product(range(alphabet), repeat=len(arcs)):
+            edges = [(x, y, z - 1 if n == 3 else (3 * x + y) % 4)
+                     for (x, y), z in zip(arcs, digits) if z]
+            if n == 4 and digits[0]:
+                edges.append((0, 1, 0))
+            st = (0, n - 1)
+            original = lex_paths(n, edges)
+            if st not in original:
+                continue
+            path = original[st][1]
+            vertices = [0] + [edges[e][1] for e in path]
+            on_path = set(vertices)
+            ids = [e for e in range(len(edges)) if e not in path]
+            aux = [(x + n if x in on_path else x, y, w)
+                   for x, y, w in (edges[e] for e in ids)]
+            detours = lex_paths(2 * n, aux)
+            selected = set(path)
+            pairs = set()
+            faults = [(e, None) for e in range(len(edges))]
+            faults += [(None, v) for v in range(1, n - 1)]
+            scenarios = []
+            for e, v in faults:
+                alive = [i for i, (x, y, _) in enumerate(edges) if i != e and v not in (x, y)]
+                scenarios.append(alive)
+                if e not in path and v not in on_path:
+                    continue
+                rem = lex_paths(n, [edges[i] for i in alive])
+                if st not in rem:
+                    continue
+                walk = [0] + [edges[alive[i]][1] for i in rem[st][1]]
+                cut = path.index(e) + 1 if e is not None else vertices.index(v)
+                prefix = set(vertices[:cut])
+                suffix = set(vertices[cut + int(v is not None):])
+                b = next(i for i, x in enumerate(walk) if x in suffix)
+                a = max(i for i in range(b) if walk[i] in prefix)
+                assert not on_path.intersection(walk[a + 1:b])
+                pairs.add((walk[a] + n, walk[b]))
+            assert len(pairs) <= 2 * n - 3
+            for pair in pairs:
+                selected.update(ids[i] for i in detours[pair][1])
+            inf = 1 + sum(w for _, _, w in edges)
+            for alive in scenarios:
+                full = distances(n, [edges[i] for i in alive], inf)
+                sub = distances(n, [edges[i] for i in alive if i in selected], inf)
+                assert full[0][-1] == sub[0][-1]
+                total += 1
+    assert total
+    print("PASS ", total, "single-arc and nonterminal-vertex failure comparisons")
+
+
+def exchange_cycles():
+    # Use two binary representations. Enumerate all common bases directly
+    # and compare them with the cheapest cycles, including ties and loops.
+    def independent(cols, S):
+        span = {0}
+        for i in S:
+            if cols[i] in span:
+                return False
+            span |= {x ^ cols[i] for x in span}
+        return True
+
+    total = missing = repeated = negative = 0
+    for k, A, B in ((1, [1, 1, 0], [1, 1, 1]),
+                    (2, [1, 2, 3, 2, 3], [1, 2, 3, 1, 3]),
+                    (3, [1, 2, 4, 7, 3, 6], [1, 2, 4, 7, 6, 5]),
+                    (3, [1, 2, 4, 3, 1, 2], [1, 2, 4, 1, 2, 3])):
+        E = set(range(len(A)))
+        bases = [set(S) for S in combinations(sorted(E), k)
+                 if independent(A, S) and independent(B, S)]
+        for cost in product((-1, 0, 1), repeat=len(E)):
+            def value(S):
+                return sum(cost[i] for i in S)
+
+            initial = min(bases, key=value)
+            edges = {(i, j): [e for e in sorted(E - initial)
+                              if independent(A, initial - {i} | {e})
+                              and independent(B, initial - {j} | {e})]
+                     for i, j in product(initial, repeat=2)}
+            for f in initial:
+                trials = []
+                for r in range(k):
+                    for tail in permutations(sorted(initial - {f}), r):
+                        cycle = (f,) + tail
+                        steps = zip(cycle, cycle[1:] + (f,))
+                        for labels in product(*(edges[step] for step in steps)):
+                            excess = value(labels) - value(cycle)
+                            assert excess >= 0
+                            negative += int(any(cost[e] < cost[i] for i, e in zip(cycle, labels)))
+                            trials.append((excess, labels))
+                alive = [S for S in bases if f not in S]
+                assert bool(alive) == bool(trials)
+                if not alive:
+                    missing += 1
+                    continue
+                best = min(map(value, alive))
+                assert min(trials)[0] == best - value(initial)
+                for excess, labels in trials:
+                    if excess == best - value(initial):
+                        repeated += int(len(set(labels)) < len(labels))
+                        support = initial | set(labels)
+                        assert any(S <= support and value(S) == best for S in alive)
+                total += 1
+    assert min(total, missing, repeated, negative) > 0
+    print("PASS ", total, "feasible and", missing, "infeasible basis deletions,",
+          repeated, "cheapest cycles with repeated labels")
+
+
 def main():
     print(f"Python {sys.version.split()[0]} | deterministic seed {SEED}")
     parameters()
+    all_sizes()
+    two_contacts()
     graphs()
+    failures()
+    exchange_cycles()
     finite_weights()
     geometry()
     selection_and_deletion()
