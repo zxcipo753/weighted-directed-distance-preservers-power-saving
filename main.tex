@@ -9,1129 +9,984 @@
   pdfborder={0 0 0},
   linkbordercolor={0 0 0},citebordercolor={0 0 0},urlbordercolor={0 0 0}
 }
-
-\newtheorem{fulltheorem}{Theorem}
-\renewcommand{\thefulltheorem}{A}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
-\newcommand{\E}{\mathbb{E}}
-\newcommand{\ind}{\mathbf{1}}
-\newcommand{\eps}{\epsilon}
-\newcommand{\D}{\mathcal{D}}
-\newcommand{\norm}[1]{\lVert #1\rVert}
-\newcommand{\ip}[2]{\langle #1,#2\rangle_\mu}
-\newcommand{\doi}[1]{\href{https://doi.org/#1}{\mbox{\textup{doi:}\nolinkurl{#1}}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textup{doi:}\nolinkurl{#1}}}
 \setlength{\parindent}{1.4em}
+\setlength{\emergencystretch}{1.5em}
 \clubpenalty=10000
 \widowpenalty=10000
 \displaywidowpenalty=10000
 
 \title{A Power Saving for Exact Distance Preservers\\
        in Weighted Directed Graphs}
-\author{Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}}
-        \and Peiwei Wu}
-\date{December 28, 2026}
+\author{Qian Peng\thanks{Corresponding author. Email: \href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}.} \and Peiwei Wu}
+\date{2026-12-28; expanded 2026-12-31}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-For any \(p\) ordered pairs in an \(n\)-vertex directed graph with
-nonnegative real arc lengths, we prove that
-\(O(n+n^{1-\gamma}p^{(1+\gamma)/2})\) arcs suffice to preserve all
-specified distances exactly, for an absolute \(\gamma>0\).
-The bound holds for every inclusion-minimal preserver.
-At \(p=n\) it lowers the classical upper bound from \(O(n^{3/2})\)
-to \(O(n^{3/2-\gamma/2})\). The exponent saving is small, and the
-lower bound there is \(\Omega(n^{4/3})\).
+How many arcs are needed to preserve the distances of \(p\) ordered
+pairs in an \(n\)-vertex weighted digraph? For \(1\le p\le n\) we
+prove an upper bound of \(O(n+(np)^{3/4})\), giving \(O(n^{9/8})\)
+arcs at \(p=\lfloor\sqrt n\rfloor\). For \(\sqrt n\le p\le n^2\)
+we obtain \(O(n\sqrt p\,(\sqrt p/n)^{2\gamma})\), where
+\(\gamma=2^{-65536}\). In particular, \(p=n\) requires at most
+\(O(n^{3/2-\gamma})\) arcs. Both bounds hold for every
+inclusion-minimal exact preserver.
 
-We count arcs in a union of uniquely selected shortest paths.
-Recording each arc on its first path makes every ordered pair of
-recorded vertices occur at most once. This limits how much probability
-can concentrate after two switches between paths. In a large union,
-four successive groups of switches would then allow a redistribution
-of walks that preserves each demand and the total load on every arc,
-yet changes some walks. Uniqueness rules out such a redistribution.
+The first proof uses two shortest paths that visit their common
+marked vertices in opposite orders. Anchoring both paths in a set of
+small roundtrip diameter bounds the span of their subsequent meetings.
+The second proof uses truncated relative entropy to select a common
+distribution on paths. A coupling of three successive groups of
+switches then produces alternative walks with the same endpoints and
+the same aggregate arc loads, contradicting uniqueness after tie breaking.
 \end{abstract}
 
-\section{Result and context}\label{sec:result}
+\section{Results and context}\label{sec:result}
 
-Let \(G=(V,E)\) be a finite directed graph with \(n\ge 1\) vertices and
-lengths \(w_e\ge 0\) in \(\mathbb R\). Parallel arcs and loops are allowed.
-Write \(d_G(x,y)\) for the minimum length of a walk from \(x\) to \(y\), with
-value \(+\infty\) if \(y\) is unreachable from \(x\). An \emph{exact distance
-preserver} for a set \(\mathcal P\subseteq V\times V\) of \(p\) demands is
-a spanning subgraph \(G'\) with the original arc lengths such that
-\(d_{G'}(x,y)=d_G(x,y)\) for every \((x,y)\in\mathcal P\).
+Let \(G=(V,E)\) be a finite directed graph with \(n\ge1\) vertices
+and nonnegative real arc lengths. We allow loops and parallel arcs.
+Write \(d_G(x,y)\) for the minimum length of a walk from \(x\) to \(y\),
+with value \(+\infty\) when \(y\) is unreachable from \(x\).
+For a set \(\mathcal P\subseteq V\times V\) of \(p\) demands, an
+\emph{exact distance preserver} is a spanning subgraph with the
+original lengths and with the same distances as \(G\) on \(\mathcal P\).
 It is \emph{inclusion-minimal} if deleting any one of its arcs destroys
-this property.
+this property. Such a preserver exists by successive deletion.
 
-\begin{fulltheorem}\label{thm:full}
-There is an absolute \(\gamma>0\) such that for every \(G\) and
-\(\mathcal P\) as above, every inclusion-minimal preserver has
+\begin{theorem}\label{thm:full}
+Let \(1\le p\le n^2\) and let \(m\) be the number of arcs of any
+inclusion-minimal exact distance preserver. Put
 \[
-           O\!\left(n+\min\{n^{2/3}p,\ n^{1-\gamma}p^{(1+\gamma)/2}\}\right)
+              D=\frac{n}{\sqrt p},\qquad \gamma=2^{-65536}.
 \]
-arcs. The implicit constant is absolute.
-\end{fulltheorem}
+Then
+\begin{align}
+ m &\le 64\max\{n,(np)^{3/4},p\sqrt n\}
+                  &&(1\le p\le n^2), \label{eq:sparse}\\
+ m &\le 8n\sqrt p\,D^{-2\gamma}
+                  &&(\sqrt n\le p\le n^2). \label{eq:dense}
+\end{align}
+\end{theorem}
 
-For \(p>0\), put \(D=n/\sqrt p\). The new term is \(n\sqrt p/D^\gamma\).
-It improves on \(n\sqrt p\) even for \(p=o(n^2)\) approaching the
-quadratic scale, where no fixed power of \(n\) can be saved uniformly.
-Indeed, \(p\) distinct nonloop demands in the complete unit-length
-digraph require their \(p\) direct arcs. For example, at
-\(p=\lfloor n^2/\log n\rfloor\) our bound is
-\(O(n^2/(\log n)^{(1+\gamma)/2})\), while the direct arcs already
-require \(\Omega(n^2/\log n)\) in the worst case. At the other
-extreme, \(p=0\) needs no arcs.
+The first estimate gives \(O(n+(np)^{3/4}+p\sqrt n)\) arcs.
+For \(1\le p\le n\) this simplifies to \(O(n+(np)^{3/4})\)
+because \(p\sqrt n\le(np)^{3/4}\).
+For \(p\ge\sqrt n\), the saving in~\eqref{eq:dense} is a factor
+\(D^{2\gamma}\) over \(n\sqrt p\), where
+\[
+               D^{-2\gamma}=\left(\frac{p}{n^2}\right)^{\!\gamma}.
+\]
+In particular it gives the bound
+\(O(n^{1-\gamma}p^{(1+\gamma)/2})\), since \(D\ge1\).
+At \(p=n\) one has \(D=\sqrt n\), so the exponent saved on \(n\)
+is exactly \(\gamma\). This saving is asymptotic and extremely small.
+Combined with~\eqref{eq:sparse}, the worst-case ratio \(m/(n\sqrt p)\)
+tends to zero along a sequence \(n\to\infty\) if and only if
+\(p\to\infty\) and \(p=o(n^2)\).
+For \(p=\Theta(n^2)\) even the complete unit-length digraph can
+require \(\Theta(n^2)\) arcs, one for each specified nonloop pair.
+The empty demand set requires no arcs.
 
-We prove the bound for a union of selected paths. This suffices for
-inclusion-minimality by the observation of Green-Maimon and
-Parter~\cite[following Theorem~1.2]{gp26}. Apply the union construction
-\emph{inside} a minimal preserver. Any proper subgraph preserving its
-demand distances would also preserve those in \(G\). Conversely,
-a minimal preserver always exists by successive deletion. The same
-size bound holds for weighted undirected graphs by replacing each
-edge by two opposite arcs, orienting each demand once and projecting
-the answer back to edges.
+Both estimates apply to the same preserver, so one may take the
+smaller in the overlap. For all \(1\le p\le n^2\) they imply
+\begin{equation}\label{eq:global}
+ m=O\!\left(n+\min\{(np)^{3/4}+p\sqrt n,\ n\sqrt p\,D^{-2\gamma}\}\right).
+\end{equation}
+Indeed, for \(p\le\sqrt n\) we have
+\((np)^{3/4}/(n\sqrt p)=(p/n)^{1/4}\le n^{-1/8}\le D^{-2\gamma}\).
+Section~\ref{sec:extensions} gives extensions to real lengths of
+either sign, undirected graphs and roundtrip distances.
+Section~\ref{sec:fault} treats a single failure.
 
 \subsection{Comparison with earlier bounds}
 
-Coppersmith and Elkin introduced pairwise distance preservers
-\cite{ce05,ce06}. The classical \(O(n\sqrt p)\) bound applies to
-weighted directed graphs~\cite[Table~1]{bodwin17}.
-Bodwin's \(O(n+n^{2/3}p)\) bound for the same model
-\cite[Theorem~1]{bodwin17} is stronger at small \(p\).
-We recall both counts in Section~\ref{sec:records}.
-For \(n^{2/3}\le p\le n^{2-\xi}\), with fixed \(\xi>0\), the new
-bound saves a factor of at least \(n^{\xi\gamma/2}\) in the
-\(n\sqrt p\) term. For instance, at \(p=n\) the upper exponent
-drops from \(3/2\) to \(3/2-\gamma/2\). The weighted undirected lower
-bound of \(\Omega(n^{4/3})\) there~\cite{ce06,bodwin17} transfers by
-the same two-arc construction, leaving a gap.
+Coppersmith and Elkin studied sparse pairwise distance
+preservers~\cite{ce06}. For weighted directed graphs the classical
+upper bounds are \(O(n\sqrt p)\) and Bodwin's
+\(O(n+n^{2/3}p)\)~\cite[Table~1 and Theorem~1]{bodwin}.
+We recall the counting arguments in Section~\ref{sec:records}.
+For directed graphs with unit lengths, Hoppenworth, Xu and Xu
+\cite[Theorem~5.1]{hxx} proved
+\(\widetilde O(n+n^{5/6}p^{2/3})\), where the tilde suppresses
+logarithmic factors. Their weighted reduction from undirected
+preservers~\cite[Theorem~1.4]{hxx} includes a term \(p\sqrt n\) and
+would match the nontrivial terms of~\eqref{eq:sparse} if an
+\(O(n+(np)^{2/3})\) bound were known for weighted undirected graphs.
+Green-Maimon and Parter~\cite[Theorem~1.2]{gp} obtain
+\(O(n+(np\log n)^{2/3})\) only for unweighted undirected graphs,
+with a logarithmic loss; forgetting orientations can also shorten
+distances, so neither yields a weighted directed bound and the direct
+proof here is needed.
 
-The distinction between consistency and uniqueness is essential.
-For directed path systems satisfying only subpath consistency, the
-worst-case union size is \(\Theta(\min\{n+n^{2/3}p,n\sqrt p\})\)
-for \(1\le p\le n^2\). See Bodwin, Hoppenworth and
-Trabelsi~\cite[Theorem~11]{bht23} for the underlying ordered-pair
-extremal problem, and Hoppenworth, Xu and Xu~\cite[Theorem~1.2
-and Open Question~1]{hxx25} for the comparison with preservers.
-Our paths obey a stronger condition. A common additive length
-assignment makes every selected walk uniquely optimal. At \(p=n\)
-the resulting power saving separates the weighted exact problem
-from the consistency bound.
+Take \(p=\Theta(n^a)\) for fixed \(1/3<a<1\).
+Subtracting \(3(1+a)/4\) from the two earlier exponents gives
+\[
+ \begin{aligned}
+ \tfrac23+a-\tfrac34(1+a)&=\tfrac{3a-1}{12},\\
+ \tfrac56+\tfrac23a-\tfrac34(1+a)&=\tfrac{1-a}{12}.
+ \end{aligned}
+\]
+Both differences are positive. Thus~\eqref{eq:sparse} improves
+Bodwin's bound for arbitrary nonnegative lengths and improves both
+comparisons for unit lengths. At \(a=1/2\) the earlier exponents
+coincide at \(7/6\), and the new one is \(9/8\), a gain of \(1/24\).
+Even with unit lengths, a linear bound at \(p=\lfloor\sqrt n\rfloor\)
+is ruled out by the separate construction of Peng and Wu~\cite{pwlower}.
+For \(1\le a<2\), \eqref{eq:dense} saves \((2-a)\gamma\)
+in the exponent relative to \(n\sqrt p\).
+The optimal order at \(p=n\) remains open.
 
-For unweighted directed graphs, Hoppenworth, Xu and Xu
-\cite[Theorem~5.1]{hxx25} obtained
-\(\widetilde O(n+n^{5/6}p^{2/3})\), up to logarithmic factors.
-Omitting the common additive \(n\) and logarithmic factors,
-the ratio of our second term to theirs is
-\((n/p)^{1/6}D^{-\gamma}\). Their weighted reduction from undirected
-bounds~\cite[Theorem~1.4]{hxx25} includes an additive \(n^{1/2}p\)
-term, already \(n^{3/2}\) at \(p=n\).
-For unweighted undirected graphs, Green-Maimon and
-Parter~\cite[Theorem~1.2]{gp26} proved that every inclusion-minimal
-preserver has \(O(n+(np\log n)^{2/3})\) edges. Both unit lengths and
-undirected edges enter their argument.
+\subsection{Two obstacles to a large preserver}
 
-\paragraph{The size of the gap.}
-For \(1\le p\le n^2\) the classical weighted lower bound
-\(\Omega(n+(np)^{2/3})\)~\cite{ce06,bodwin17} has a short directed
-construction. Take \(n\ge4\) and put \(q=\lfloor\sqrt n\rfloor\).
-A path with its endpoint demand forces \(n-1\) arcs.
-For \(p\ge2q\), use a
-\(q\times q\) grid and isolated vertices. Set
+A consistent choice of paths uses the same subpath between any
+two vertices met in the same order. Consistency alone allows unions
+of size \(\Theta(\min\{n+n^{2/3}p,n\sqrt p\})\) in digraphs.
+See Bodwin, Hoppenworth and Trabelsi~\cite[Theorem~11]{bht}
+for the associated ordered-pair problem, and
+Hoppenworth, Xu and Xu~\cite[Theorem~1.2 and Open Question~1]{hxx}
+for consistent tiebreaking. Our two arguments exploit additional
+constraints imposed by simultaneous unique shortestness under a
+common length function (after a common tie-breaking perturbation);
+ties under a common length function alone still permit zero-length
+consistent examples.
+
+First, suppose that many paths pass through a small region.
+Mark the heads of arcs newly contributed by each path.
+Two paths see their common marks in opposite orders. The reverse
+order and the use of close pairs are familiar from
+\cite[Claim~4.1 and Section~5.5]{hxx}. A bound on the number of
+arcs of a path, however, gives no control over its weighted length.
+We compare the two paths from marks in the region. The lengths
+from these anchors to the first meetings cancel in two triangle
+inequalities. The remaining meetings fit on an interval no longer
+than the roundtrip diameter of the region. A short subinterval
+then meets enough paths to repeat the argument. Choosing a region of
+minimum diameter makes a single repetition impossible.
+
+Second, for \(p\) near or above \(n\) one can no longer count on
+two paths having many common marks. We use the rigidity of unique
+shortest paths under fractional rerouting, related to the
+multicommodity flow characterization of Bodwin~\cite[Section~3]{bodwinflow}.
+Imagine sending mass along each chosen path. At shared marks we can
+exchange the continuing walks while conserving the total load on every
+arc. The difficulty is to bring each walk back to its own destination.
+If the union is too large, three successive portions of the paths
+each allow enough mixing for a cyclic coupling. A gap after the first portion
+ensures that some walk actually changes. Truncated relative entropy
+allows one distribution on paths to work in all three portions.
+The switches and their coupling are used only to count arcs.
+
+Section~\ref{sec:diameter} proves~\eqref{eq:sparse}.
+For~\eqref{eq:dense}, Section~\ref{sec:selection} chooses the
+distribution, Sections~\ref{sec:switches} and~\ref{sec:mix} analyze
+the switches, and Section~\ref{sec:rerouting} closes the walks.
+
+\section{Counting arcs by their owners}\label{sec:records}
+
+Work inside an inclusion-minimal preserver. Any subgraph preserving
+its demand distances still preserves those in \(G\), so a union of
+one shortest path per reachable demand must contain every arc.
+This minimality observation is also made after
+\cite[Theorem~1.2]{gp}.
+
+Number the arcs by distinct nonnegative integers \(e\). Replace each
+length \(w_e\) by \(w_e+\varepsilon 2^e\), where \(\varepsilon>0\)
+is small enough to preserve all strict comparisons between simple
+paths with common endpoints. This is possible by finiteness.
+The new lengths are positive, so a shortest walk is simple. Two
+different simple paths with the same endpoints have different arc
+sets, which the binary sums distinguish. Each reachable pair thus
+has a unique shortest walk for the perturbed lengths, still shortest
+for the original lengths. Every subpath is the unique minimizer for
+its own endpoints, by substitution. Write \(d\) for the perturbed
+distance throughout the two proofs.
+
+Order the demands arbitrarily. For each reachable demand \(i\) take
+the chosen path \(\pi_i\). Assign each arc to the earliest path
+using it. In traversal order, record on \(L_i\) the head of every
+arc assigned to \(i\). A visit to a vertex need not give a record.
+Unreachable and trivial demands have empty lists. Each list has
+distinct entries and \(m=\sum_i |L_i|\).
+
+\begin{lemma}\label{lem:records}
+An ordered pair of distinct vertices occurs on at most one list.
+Two lists see their common entries in opposite orders, and three
+distinct lists have at most one entry in common. These assertions
+persist after arbitrary erasures of records.
+For \(U\subseteq V\), put \(u=|U|\) and \(r_i(U)=|L_i\cap U|\). Then
+\begin{equation}\label{eq:count}
+ \sum_i\binom{r_i(U)}2\le u(u-1),\qquad
+ \sum_{i:\,r_i(U)\ge2}r_i(U)^2\le4u^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If \(x,y\) occurred in that order on two lists, the paths would
+share the unique shortest subpath from \(x\) to \(y\). Its last
+arc would have two owners. This proves the order assertions since
+among three orders on two vertices at least two coincide.
+Count ordered pairs in \(U\), then use \(r^2\le4\binom r2\)
+for integers \(r\ge2\).
+\end{proof}
+
+For clarity, the two classical counts in the list formulation
+of~\cite[Appendix~D.1]{bht} are as follows. Separating singletons
+and applying Cauchy--Schwarz to~\eqref{eq:count} gives
+\begin{equation}\label{eq:elementary}
+                   m\le p+2n\sqrt p\le3n\sqrt p .
+\end{equation}
+If \(c_v\) lists contain \(v\), then
+\(\sum_v\binom{c_v}{3}\le\binom p3\).
+Using \(\max\{c_v-2,0\}^3\le6\binom{c_v}{3}\) and
+H\"older's inequality yields \(m\le2n+n^{2/3}p\).
+We will use the restriction on triples locally, at the meetings
+of two particular lists.
+
+\section{Descent in roundtrip diameter}\label{sec:diameter}
+
+Define \(R(x,y)=d(x,y)+d(y,x)\), possibly infinite. On the records
+common to two lists, \(R\) is a distance along a line. Indeed the
+two opposite orders give shortest subpaths in both directions.
+The following lemma controls how much of that line can lie beyond
+two prescribed records.
+
+\begin{lemma}[Anchored meetings]\label{lem:anchors}
+Let \(a,b\) be records on two different lists, respectively, with
+\(R(a,b)<\infty\). Let \(x_1,\ldots,x_t\), \(t\ge2\), be common
+records weakly after the respective anchors, in order on the first
+list. Then
+\begin{equation}\label{eq:anchor}
+ \sum_{j=1}^{t-1}R(x_j,x_{j+1})=R(x_1,x_t)\le R(a,b).
+\end{equation}
+The same assertion holds for two prefixes read backwards.
+\end{lemma}
+
+\begin{proof}
+The second path meets \(x_t,\ldots,x_1\) in that order. Shortest
+subpaths give the equality, also for any consecutive subinterval.
+Comparing the routes from the two anchors gives
+\begin{align*}
+ d(a,x_1)+d(x_1,x_t)&=d(a,x_t)\le d(a,b)+d(b,x_t),\\
+ d(b,x_t)+d(x_t,x_1)&=d(b,x_1)\le d(b,a)+d(a,x_1).
+\end{align*}
+Adding cancels both initial segments. For prefixes, reverse every
+arc and path while keeping the original marks. This transposes \(d\)
+and leaves \(R\) unchanged.
+\end{proof}
+
+The common side matters. On a bidirected line, take paths in
+opposite directions, each entering the line from a private source
+at its end. Both lists then record every vertex of the line.
+With both anchors at the midpoint, one suffix and the other prefix
+can share half the line even though the anchors have distance zero.
+
+\begin{proof}[Proof of \eqref{eq:sparse}]
+Suppose \(m>64\max\{n,(np)^{3/4},p\sqrt n\}\). In the incidence
+table with rows \(L_i\) and columns \(v\in V\), repeatedly delete
+any row of size less than \(L\) or column of size less than \(h\), where
+\[
+                 L=\frac{m}{4p},\qquad h=\frac{m}{4n}.
+\]
+Each kind of deletion costs at most \(m/4\) entries in total. In
+the remaining table every row has at least \(L\) records and each
+used vertex lies on at least \(h\) rows. The paths are unchanged.
+Set
+\[
+                 q=\lceil16n/L\rceil,\qquad k=L^2/(8n).
+\]
+Here \(h>16\), \(16\sqrt n<L\le n\), \(k>32\) and \(q\le17n/L\).
+Since \(hL^3=m^4/(256np^3)>65536n^2\), we have
+\begin{equation}\label{eq:recover}
+                  (h-2)k/4\ge hL^2/(64n)\ge q .
+\end{equation}
+
+\emph{Finding two rows.}
+Take \(r\) rows, possibly restricting their records further, each
+with at least \(b\) remaining entries. If the column counts \(c_v\)
+have sum \(T\ge2n\), then \(r\ge2\) and
+\[
+   \sum_v\binom{c_v}2\ge (T^2/n-T)/2\ge T^2/(4n).
+\]
+Dividing by \(\binom r2\) and using \(T\ge rb\) gives two rows
+with at least \(b^2/(2n)\) common entries.
+At any \(t\) common entries of two rows, at least \((h-2)t\)
+\emph{different} other rows of the pruned table occur. A repetition
+would put two entries on the same three rows, contrary to
+Lemma~\ref{lem:records}.
+
+\emph{Choosing anchors.}
+Apply the count to the whole pruned table, with \(b=L\) and
+\(T\ge m/2>2n\). Two rows share at least \(k\) records.
+Their common records have finite \(R\)-diameter by the opposite
+orders, and they meet at least \(q\) rows by~\eqref{eq:recover}.
+Among all vertex sets meeting at least \(q\) rows at records,
+choose one of minimum \(R\)-diameter \(H\). The minimum exists
+and is finite. Choose \(q\) such rows and an anchor in the set
+on each row.
+
+On each row, one of the two sides of the anchor, counting the
+anchor itself, contains at least \(L/2\) records. At least \(q/2\)
+rows have the same choice of side. Their chosen sides contain at
+least \(qL/4\ge4n\) entries in total. The count with \(b=L/2\)
+gives two rows with \(t\ge k\) common records on those sides.
+
+\emph{Decreasing the diameter.}
+Read the two sides away from their anchors \(a,b\).
+By~\eqref{eq:anchor} we have
+\(0<R(x_1,x_t)\le R(a,b)\le H\), using positivity of the perturbed
+lengths. Put \(x_j\) at position \(R(x_1,x_j)\) in \([0,H]\).
+The distance between any two marks is the difference of their
+positions in increasing order. Partition the interval into four
+parts of length \(H/4\), assigning each boundary point once.
+Some part contains at least \(t/4\) records. They meet at least
+\((h-2)t/4\ge q\) other rows but have diameter at most \(H/4<H\).
+This contradicts minimality.
+\end{proof}
+
+The scale \((np)^{3/4}\) comes from recovering order \(n/L\)
+rows from order \(hL^2/n\) incidences. The argument also needs
+two distinct meetings, which accounts for the condition on
+\(L/\sqrt n\) and hence the term \(p\sqrt n\).
+
+\section{Choosing the distribution on paths}\label{sec:selection}
+
+We turn to~\eqref{eq:dense}, independently of the diameter proof.
+Assume \(\sqrt n\le p\le n^2\), and put
+\begin{equation}\label{eq:constants}
+ \delta=2^{-65530},\qquad
+ \lambda=\delta/32=2^{-65535}=2\gamma,\qquad s=2^{-24000}.
+\end{equation}
+Our target is \(m\le8pD^{1-\lambda}\), since \(pD=n\sqrt p\).
+If \(D<2^{200000}\), then \(D^\lambda<2\) and
+\eqref{eq:elementary} suffices. Suppose henceforth that
+\begin{equation}\label{eq:contradiction}
+               D\ge2^{200000},\qquad m>8pD^{1-\lambda}.
+\end{equation}
+
+We will use three successive windows on each path. In a window the
+walk can switch paths at shared records. If every starting path can
+send mass to every ending path with probability greater than two
+thirds of its stationary probability, a simple formula will couple
+the three windows to return each walk to its own path. To achieve
+this, we need a distribution for which all three window centers
+are stable under bounded changes of density. We first control the
+whole lists, then select this distribution using entropy.
+
+\subsection{A restriction of the vertex set}
+
+Discard lists longer than \(D^{9/8}\). By~\eqref{eq:count} they
+cost at most \(4n^2/D^{9/8}=4pD^{7/8}\) records.
+Discard also the singletons, at cost at most \(p\).
+At least \(3pD^{1-\lambda}\) records remain.
+For the remaining lists maximize, over nonempty vertex sets \(U\),
+\[
+      F(U)=\frac{\sum_{i:\,r_i(U)\ge2}r_i(U)^2}{|U|^{2-\delta}} .
+\]
+Fix a maximizer and write \(u=|U|\), \(r_i=r_i(U)\).
+By~\eqref{eq:count} at \(U\) and Cauchy--Schwarz at \(V\),
+\[
+        4u^\delta\ge F(U)\ge F(V)\ge 9n^\delta D^{-2\lambda}.
+\]
+Thus \(u\ge n D^{-1/16}\), since~\eqref{eq:constants} gives
+\(2\lambda/\delta=1/16\).
+
+Retain the indices \(I=\{i:r_i\ge R_0\}\), where \(R_0=D^{1/2}\).
+The discarded fraction of the numerator of \(F(U)\) is at most
+\[
+ \frac{pD}{u^{2-\delta}F(U)}
+       \le \frac19D^{-1+1/8+2\lambda}\le D^{-3/4}.
+\]
+Set \(Z=\sum_{i\in I}r_i^2\) and \(q_i=r_i^2/Z\).
+Since \(F(U)u^{2-\delta}\ge9u^2D^{-2\lambda}\), we have
+\begin{equation}\label{eq:atoms}
+ Z\ge u^2D^{-2\lambda},\qquad
+ \max_{i\in I}q_i\le\frac{D^{3/8+2\lambda}}p
+                         \le D^{-1/4}<s .
+\end{equation}
+Here \(r_i^2\le D^{9/4}\), \(n^2=pD^2\), and \(p\ge\sqrt n\)
+gives \(p\ge D^{2/3}\). From now on we use only the \(r_i\)
+records of list \(i\) in \(U\), keeping the original paths.
+
+\begin{lemma}[Two bounds for a set of contacts]\label{lem:restriction}
+For \(B\subseteq U\) let \(\beta=|B|/u\) and
+\(f_i(B)=r_i(B)/r_i\). If \(w\) is a nonnegative measure of mass
+at most one on \(I\), with \(w_i\le Tq_i\) for \(T\ge1\), then
+\begin{align}
+ \sum_i w_i f_i(B)&\le \beta+\sqrt{5\delta T}, \label{eq:variance}\\
+ \sum_i w_i f_i(B)&\le \sqrt{2T}\,\beta^{1-\delta/2}+1/R_0 .
+                                                   \label{eq:smallset}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For \(B\ne\varnothing\), maximality and
+\((1-D^{-3/4})^{-1}\le1+\delta\) give
+\[
+  \sum_{i\in I:\,r_i(B)\ge2}q_i f_i(B)^2
+  \le\frac{F(U)|B|^{2-\delta}}{Z}
+  \le(1+\delta)\beta^{2-\delta}.
+\]
+This also holds for the empty set. The remaining indices contribute
+at most \(1/R_0^2\) to the full second moment. For \(0\le x\le1\)
+we have \(x^{2-\delta}\le x^2+\delta\), by differentiating
+\(x^a\) in \(a\ge1\). Thus \(\E_q f_i(B)^2\le\beta^2+5\delta\)
+since \(1/R_0^2\le\delta\). Apply this also to the complement and use
+\[
+ (f-\beta)^2=(1-\beta)f^2+\beta(1-f)^2-\beta(1-\beta)
+\]
+to get \(\E_q(f_i(B)-\beta)^2\le5\delta\).
+Cauchy--Schwarz with \(\sum_i w_i^2/q_i\le T\) proves
+\eqref{eq:variance}. For~\eqref{eq:smallset} apply Cauchy--Schwarz
+only on the indices with \(r_i(B)\ge2\). On the rest,
+\(f_i(B)\le1/R_0\), so the last error is independent of \(T\).
+\end{proof}
+
+\subsection{Local times and center distributions}\label{sec:times}
+
+Place record \(j\) of restricted list \(i\) at time
+\((j-1/2)/r_i\). All intervals are half-open, closed on the left.
+An interval of width \(b\) contains between \(br_i-1\) and \(br_i+1\)
+records. Times index records locally on each path and need not agree
+at a shared vertex. The successive widths in \([0,1)\) are
+\[
+ \begin{array}{c|cccc}
+  &\text{window 1}&\text{unchanged gap}&\text{window 2}&\text{window 3}\\
+  \hline
+  \text{width}&7/24&1/8&7/24&7/24
+ \end{array}
+\]
+Each window has a left side of width \(1/48\), a center of width
+\(1/4\), and a right side of width \(1/48\). The gap forces some
+rerouted walks to use an arc owned by a different path.
+
+Let \(C_i^t\) be the uniform law on the records of \(i\) in center
+\(t\in\{1,2,3\}\). Write \(C_w^t=\sum_i w_i C_i^t\) for a mixture.
+Since \(r_i/4-1\ge2r_i/9\),
+\begin{equation}\label{eq:center}
+                       C_i^t(B)\le(9/2)f_i(B).
+\end{equation}
+For probability laws \(X,Y\), let
+\(\TV(X,Y)=\max_B|X(B)-Y(B)|=\frac12\sum_v|X(v)-Y(v)|\).
+All inequalities between measures are coordinatewise.
+
+
+\subsection{Simultaneous selection by truncated relative entropy}
+
+An exceptional reweighting in one center should force an increase
+in an entropy functional. Ordinary relative entropy can be as large
+as \(\ln u\), which would make the retained mass depend on \(u\).
+We continue \(x\ln x\) linearly past a fixed threshold. The price
+is a loss of curvature in the tail, controlled by~\eqref{eq:variance}.
+
+\begin{lemma}\label{lem:selection}
+There is a measure \(0\le h\le q\) of mass \(|h|\ge4s\) such that
+\(\nu=h/|h|\) satisfies
+\begin{equation}\label{eq:stable}
+     \TV(C_w^t,C_\nu^t)\le 7/80
+     \quad(t=1,2,3)
+\end{equation}
+for every probability law \(w\le2^{40}\nu\) on \(I\).
+\end{lemma}
+
+\begin{proof}
+Use natural logarithms and write \(\int\) for integration against
+the uniform law on \(U\). With \(0\ln0=0\), put
+\[
+ \phi(x)=
+ \begin{cases}
+  x\ln x & 0\le x\le5,\\
+  (1+\ln5)x-5 & x>5,
+ \end{cases}
+ \qquad
+ \mathcal E(w)=\sum_{t=1}^3\int\phi(u C_w^t).
+\]
+For a probability law \(w\), the function \(v\mapsto u C_w^t(v)\)
+has integral one. Jensen's inequality and the linear upper bound
+on \(\phi\) give \(0\le\mathcal E(w)\le3(1+\ln5)<8\).
+Choose \(h\) maximizing
+\begin{equation}\label{eq:objective}
+                 \mathcal E(h/|h|)+\frac{\ln |h|}{2000}
+ \quad\text{over }0\le h\le q,\quad |h|>0 .
+\end{equation}
+The objective tends uniformly to \(-\infty\) as the mass tends
+to zero, so a maximum exists by compactness away from zero.
+Comparison with \(q\) yields \(|h|\ge e^{-16000}>4s\).
+Here and below it suffices to use \(0.69<\ln2<0.70\) and
+\(\ln5<5/3\). Set \(\nu=h/|h|\).
+
+\emph{The clipped tail.}
+Let \(\clip(x)=\min\{x,5\}\). For every probability law
+\(w\le(2^{40}/s)q\), every center density \(x=u C_w^t\) satisfies
+\begin{equation}\label{eq:tail}
+       \int (x-\clip(x))
+       \le \tfrac92\sqrt{5\delta\,2^{40}/s}\le2^{-11}.
+\end{equation}
+Indeed on \(B=\{x>5\}\) the left side is \(C_w^t(B)-5\beta\).
+Apply~\eqref{eq:center} and~\eqref{eq:variance} and use
+\((9/2)\beta\le5\beta\).
+
+\emph{Curvature after clipping.}
+For probability densities \(x,y\) with \(x\) supported on the
+support of \(y\), we claim
+\begin{equation}\label{eq:curvature}
+ \int\bigl(\phi(x)-\phi(y)-\phi'(y)(x-y)\bigr)
+ \ \ge\ \frac12\left(\int|\clip(x)-\clip(y)|\right)^2 .
+\end{equation}
+Use zero at common zeros. Pointwise, replacing both inputs on the
+left by their clipped values can only decrease the integrand.
+For \(y\ge5\) the supporting line at \(y\) is the line at \(5\).
+For \(y<5<x\) the integrand is increasing in \(x\).
+Put \(X=\clip(x)\), \(Y=\clip(y)\), \(z_r=(1-r)Y+rX\).
+On the clipped segment the second derivative is \(1/z_r\).
+For \(0<r<1\), Cauchy--Schwarz and \(\int z_r\le1\) give
+\[
+       \int\frac{(X-Y)^2}{z_r}\ge\left(\int|X-Y|\right)^2.
+\]
+Integrate in \(r\) with weight \(1-r\) from zero to one.
+Taylor's formula with integral remainder gives~\eqref{eq:curvature},
+by a limit at a zero endpoint.
+
+\emph{Splitting the maximizing measure.}
+Suppose \(w\le2^{40}\nu\) violates~\eqref{eq:stable} in some center.
+Write \(a=2^{-40}\) and \(\nu=aw+(1-a)w'\) for a probability law
+\(w'\). Both \(|h|aw\) and \(|h|(1-a)w'\) are feasible in
+\eqref{eq:objective}. The densities of \(w\) and \(\nu\) in that
+center differ in \(L^1\) by more than \(7/40\). Both laws satisfy
+the hypothesis of~\eqref{eq:tail}, so the clipped distance exceeds
+\(7/40-2^{-10}\). Apply~\eqref{eq:curvature} to each child relative
+to the parent. In the weighted average the linear terms cancel,
+and the other centers contribute nonnegative differences. Hence
+\[
+   a\mathcal E(w)+(1-a)\mathcal E(w')-\mathcal E(\nu)
+        \ge \tfrac a2(7/40-2^{-10})^2>3a/200 .
+\]
+The corresponding loss from the logarithmic term is
+\[
+     \frac{-a\ln a-(1-a)\ln(1-a)}{2000}
+     \le\frac{a(1+40\ln2)}{2000}<3a/200 .
+\]
+One child would improve~\eqref{eq:objective}. Allowing fractions
+of atoms in \(h\) is what makes this split feasible for every
+bounded reweighting.
+\end{proof}
+
+
+\section{Switching at shared records}\label{sec:switches}
+
+\subsection{A schedule and a common set of paths}
+
+Fix \(\nu\) from Lemma~\ref{lem:selection}. On each of the six
+sides of the windows put consecutive intervals in the order given
+below, proceeding from the outside towards the center. Set
+\(J=\lceil(\log_2 D)/32\rceil\). In addition to the width \(b\),
+the table specifies a tolerance \(e\) and a load parameter \(c\).
+\begin{equation}\label{eq:schedule}
+\begin{array}{lccc}
+ \text{intervals on one side}&b&e&c\\ \hline
+ \text{two initial intervals}&2^{-7}&2^{-11}&2^{-16}\\
+ \text{one for each }j=J,\ldots,1&2^{-8-j}&2^{-10-j}&2^{-14-2j}
+\end{array}
+\end{equation}
+Their total width is at most \(5/256<1/48\). Leave the unused
+space on the outside. Even the smallest width has \(bR_0\ge2\)
+since \(J\le1+(\log_2 D)/32\) and \(\log_2 D\ge200000\).
+For a given interval let \(P_i\) be the uniform law on its record
+vertices on list \(i\), called its contact law. Then
+\begin{equation}\label{eq:contact}
+             P_i(B)\le(2/b) f_i(B),\qquad P_i(v)\le2/(br_i).
+\end{equation}
+
+Start with the support of \(\nu\). For each interval
+in~\eqref{eq:schedule}, a vertex is
+\emph{light} if its load \(\sum_i\nu_iP_i(v)\) over the remaining
+indices is less than \(c/u\). Whenever some index puts more than
+\(e\) of its contact law on light vertices in some interval, delete
+it and charge that interval. Keep the original weights until the
+deletions end. More explicitly, charge \(\nu_iP_i(v)\) at each
+light vertex of the offending interval when deleting \(i\).
+For each interval and vertex, all charges from the time it first
+becomes light sum to at most \(c/u\), since the loads only decrease.
+Hence the mass of indices deleted on account of one interval is at
+most \(c/e\). The sum of these bounds over all six sides is
+\[
+       6\left(2\cdot2^{-5}+\sum_{j\ge1}2^{-4-j}\right)=3/4 .
+\]
+
+Let \(H\) be the surviving indices, and let \(\mu\) be \(\nu\)
+conditioned on \(H\), extended by zero on \(I\setminus H\). Then
+\begin{equation}\label{eq:survive}
+        \mu\le4\nu\le q/s,\qquad |H|\ge2,
+\end{equation}
+by \(|h|\ge4s\) and the strict atom bound~\eqref{eq:atoms}.
+In each side interval put \(P=\sum_{i\in H}\mu_iP_i\).
+Normalization only increases the loads on the remaining support,
+so for each \(i\in H\)
+\begin{equation}\label{eq:light}
+                     P_i\{v:P(v)<c/u\}\le e .
+\end{equation}
+
+\subsection{One switch and its arc loads}
+
+Use one switch per scheduled interval and one per center, with
+\(P_i=C_i^t\) in center \(t\). Given the current label \(i\), choose a
+contact \(v\) with law \(P_i\), then choose the new label \(k\)
+with probability \(\mu_k P_k(v)/P(v)\), where \(P\) is the mixture
+for this interval. The transition matrix is
+\begin{equation}\label{eq:switch}
+ K(i,k)=\sum_{v:\,P(v)>0} P_i(v)\frac{\mu_kP_k(v)}{P(v)} .
+\end{equation}
+Its rows sum to one, and \(\mu_iK(i,k)=\mu_kK(k,i)\).
+In particular \(\mu\) is stationary. On unused intervals and the
+gap the path label stays fixed.
+
+To interpret the switches as directed walks, cut each path at every
+time boundary immediately after the entering arc of its last
+restricted record strictly before the boundary. If there is no such
+record use the path's initial vertex. Append the suffix from the cut
+at time one to the destination. In a switching interval follow path
+\(i\) from its initial cut to \(v\), then path \(k\) from \(v\)
+to its final cut. On both paths the contact is after the initial
+cut and no later than the final cut. Successive pieces thus join
+even when the contact has different local times on the two lists.
+
+\begin{lemma}\label{lem:loads}
+With input law \(\mu\), the expected number of traversals of each
+arc during a switch equals its load from traversing the original
+pieces with masses \(\mu_i\).
+\end{lemma}
+
+\begin{proof}
+The mass arriving at contact \(v\) on \(i\) is \(\mu_iP_i(v)\).
+The mass leaving \(v\) on \(i\), summed over incoming labels, is
+\(P(v)\mu_iP_i(v)/P(v)=\mu_iP_i(v)\) whenever \(P(v)>0\).
+For each such \(v\) the prefix through \(v\) and suffix from \(v\)
+partition the original piece of \(i\). Summing over contacts gives
+mass \(\mu_i\) on each arc occurrence of that piece. Summing over
+labels counts shared arcs with their full multiplicities.
+\end{proof}
+
+\section{From a single label to a whole window}\label{sec:mix}
+
+Starting at a particular label can give a very high density relative
+to \(\mu\). Two contacts control this density in terms of \(D\)
+alone. The shorter intervals then lower the bound by a fixed factor
+at each step. We estimate a part of the probability law from below,
+keeping the full stochastic process for Lemma~\ref{lem:loads}.
+
+\begin{lemma}\label{lem:side}
+Traverse either side of a window from its outside to its center,
+using reverse time on the right. From any one starting label in \(H\) the
+resulting law \(f\) dominates a subprobability \(f_0\) satisfying
+\[
+             |f_0|\ge1-3/1024,\qquad f_0\le2^{38}\mu .
+\]
+\end{lemma}
+
+\begin{proof}
+Each switch is reversible, so on the right the individual matrices
+are used in reverse chronological order. In the estimate discard
+transitions through light vertices at every step. By~\eqref{eq:light}
+this costs at most \(e\) per interval for any input of mass at most
+one. Subsequent discards only decrease the resulting measure because
+the kernels are nonnegative.
+
+\emph{The first two contacts.}
+Write \(P_i,Q_i\) for their contact laws, \(P,Q\) for the respective
+mixtures, and \(c=2^{-16}\). Expanding~\eqref{eq:switch} twice,
+the retained mass at \(k\) starting from \(i\), divided by \(\mu_k\),
+is at most
+\begin{align}
+ \left(\frac uc\right)^2\sum_{v,w}P_i(v)Q_k(w)
+             \sum_{\ell\in H}\mu_\ell P_\ell(v)Q_\ell(w)
+ &\le \frac{2^{48}u^2}{s Z}
+ \le \frac{2^{48}D^{2\lambda}}s .
+ \label{eq:two}
+\end{align}
+Indeed the retained terms have \(P(v),Q(w)\ge c/u\).
+For given \(v,w\), a contributing intermediate list \(\ell\)
+contains \(v,w\) in that order in the direction of traversal.
+The intervals are disjoint, so \(v\ne w\). In reverse time all
+candidate lists have the opposite original order. In either case
+Lemma~\ref{lem:records} permits at most one such \(\ell\).
+By~\eqref{eq:contact} and~\eqref{eq:survive} its contribution is
+at most
+\[
+          \frac{r_\ell^2}{sZ}\left(\frac{2^8}{r_\ell}\right)^2
+          =\frac{2^{16}}{sZ}.
+\]
+Now use \(\sum_{v,w}P_i(v)Q_k(w)=1\) and~\eqref{eq:atoms}.
+
+\emph{Reducing the density.}
+Set \(M_j=2^{38+32j}\) for \(0\le j\le J\).
+The last bound of~\eqref{eq:two} is at most \(M_J\), since
+\(32J\ge\log_2 D\) and \((1-2\lambda)\log_2 D\ge24010\).
+At interval \(j\), suppose the incoming subprobability satisfies
+\(w\le M_j\mu\). Let \(X=\sum_i w_iP_i\) and \(P=\sum_i\mu_iP_i\).
+Besides light vertices discard the contacts in
+\[
+        B=\{v:P(v)\ge c/u,\ X(v)>M_{j-1}P(v)\},
+              \qquad c=2^{-14-2j}.
+\]
+By \(|X|\le1\), their fraction satisfies
+\begin{equation}\label{eq:beta}
+         \beta=|B|/u\le (cM_{j-1})^{-1}=2^{8-30j}.
+\end{equation}
+On all remaining vertices \(X(v)\le M_{j-1}P(v)\).
+Multiplying by \(\mu_kP_k(v)/P(v)\) and summing shows that
+the outgoing mass at \(k\) is at most \(M_{j-1}\mu_k\).
+
+
+\emph{Cost of the additional discard.}
+By~\eqref{eq:contact}, \(X(B)\) is at most \(2^{9+j}\) times
+either right side of Lemma~\ref{lem:restriction}, with
+\(T=M_j/s\) by~\eqref{eq:survive}. We bound each of the two terms
+in the chosen estimate by \(2^{-20-2j}\).
+
+If \(1\le j\le1100\), use~\eqref{eq:variance}.
+By~\eqref{eq:beta}, \(\beta\le2^{-20-2j}\), and
+\[
+          \sqrt{5\delta T}\le2^{-20744+16j}\le2^{-20-2j}.
+\]
+If \(j>1100\), use~\eqref{eq:smallset}. Since
+\(1-\delta/2\ge31/32\), we have
+\[
+ \sqrt{2T}\,\beta^{1-\delta/2}
+  \le 2^{12020+16j+(31/32)(8-30j)}\le2^{-20-2j}.
+\]
+The last exponent comparison holds at \(1101\) and improves as
+\(j\) increases. Also \(R_0^{-1}\le2^{-20-2j}\) because
+\(j\le1+(\log_2D)/32\).
+
+In either case \(X(B)\le2^{-10-j}=e\).
+Descending induction now gives the cap \(M_0\). The two initial
+intervals lose mass only at light vertices. The total loss is at most
+\[
+                2\cdot2^{-11}+2\sum_{j\ge1}2^{-10-j}=3/1024 .
+\]
+\end{proof}
+
+
+\begin{lemma}\label{lem:window}
+For \(t=1,2,3\) let \(W_t\) be the product of the full switch
+matrices of window \(t\) in chronological order, acting on row laws.
+For every \(i,k\in H\),
+\begin{equation}\label{eq:window}
+                         W_t(i,k)>\tfrac23\mu_k .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write \(W_t=A K B\), with \(K\) the center switch.
+Run the left side forward from \(i\) and the right side backward
+from \(k\). The resulting probability laws are
+\[
+             f_\ell=A(i,\ell),\qquad
+             g_\ell=\mu_\ell B(\ell,k)/\mu_k .
+\]
+The second identity follows by reversing each switch in the product.
+Lemma~\ref{lem:side} gives \(f_0\le f\) of mass at least
+\(1-3/1024\) and \(f_0\le2^{38}\mu\le2^{40}\nu\).
+Normalizing \(f_0\) could violate this last cap on a tight coordinate.
+Instead, extending \(f_0\) by zero from \(H\) to \(I\), fill the
+unused capacity by taking
+\[
+   f'=f_0+\frac{1-|f_0|}{2^{40}-|f_0|}\,(2^{40}\nu-f_0).
+\]
+Then \(f'\) is a probability law on \(I\) with \(f'\le2^{40}\nu\).
+It shares \(f_0\) with \(f\), so \(\TV(f,f')\le3/1024\).
+Do the same for \(g\).
+
+The actual center contact laws \(X=C_f^t\) and \(Y=C_g^t\) are
+each within \(7/80+3/1024\) of \(C_\nu^t\) in total variation,
+by Lemma~\ref{lem:selection} and contraction under the contact map.
+Indeed, mixing the \(C_i^t\) cannot increase the sum of absolute
+differences of two laws. Let \(P=C_\mu^t\). Both \(X\) and \(Y\)
+vanish off its support. Expanding~\eqref{eq:switch} at the center,
+then applying Cauchy--Schwarz with weights \(P(v)\), gives
+\begin{align*}
+ \frac{W_t(i,k)}{\mu_k}
+ &=\sum_{v:\,P(v)>0}\frac{X(v)Y(v)}{P(v)}
+   \ \ge\ \left(\sum_v\sqrt{X(v)Y(v)}\right)^2\\
+ &\ge \bigl(1-\TV(X,Y)\bigr)^2
+ \ \ge\ \bigl(1-2(7/80+3/1024)\bigr)^2
+ =\frac{4397409}{6553600}>\frac23 .
+\end{align*}
+The second inequality uses \(\sqrt{xy}\ge\min\{x,y\}\).
+\end{proof}
+
+\section{A cyclic coupling of three windows}\label{sec:rerouting}
+
+The three window products are stochastic with common stationary
+law \(\mu\). Using fresh randomness in each window need not
+return a walk to its starting label. We instead prescribe all three
+boundary labels at once, keeping the required joint law of the two
+labels of each window.
+
+\begin{lemma}\label{lem:cycle}
+There is a strictly positive law on \(H^3\) whose successive cyclic
+pairs \((i,j),(j,k),(k,i)\) have masses
+\(\mu_iW_1(i,j),\mu_jW_2(j,k),\mu_kW_3(k,i)\), respectively.
+\end{lemma}
+
+\begin{proof}
+Start with the product law and add the three deviations of the
+desired pair densities from one. This gives the mass
+\begin{equation}\label{eq:cycle}
+ \mu_i\mu_j\mu_k
+ \left(\frac{W_1(i,j)}{\mu_j}+\frac{W_2(j,k)}{\mu_k}
+                  +\frac{W_3(k,i)}{\mu_i}-2\right).
+\end{equation}
+By~\eqref{eq:window} each ratio exceeds \(2/3\), so the mass is
+positive. Summing in \(k\), the second
+ratio averages to one by stochasticity and the third by stationarity.
+This leaves \(\mu_i W_1(i,j)\). The two other identities follow
+by cycling the indices, and the first gives total mass one.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:dense}]
+Draw a triple from~\eqref{eq:cycle}. In the three windows run the
+original switches conditional on the respective transitions
+\(i\to j\), \(j\to k\) and \(k\to i\).
+All these conditioning events have positive probability.
+Follow \(j\) in the unchanged gap after window one, and follow \(i\)
+on the initial and final pieces. The cuts of Section~\ref{sec:switches}
+make this a walk between the endpoints of demand \(i\). Its initial
+label has law \(\mu\).
+
+Lemma~\ref{lem:cycle} restores in each window exactly the full
+unconditional law with input \(\mu\), including the internal contacts.
+By stationarity each individual switch therefore receives \(\mu\).
+The gap and the end pieces also have label law \(\mu\).
+Lemma~\ref{lem:loads} shows that the expected arc loads of the
+resulting walks are exactly those of the original paths with masses
+\(\mu_i\).
+
+Take the earliest \(i\in H\) in the ownership order and any
+\(j\in H\setminus\{i\}\), possible by~\eqref{eq:survive}.
+The gap of \(j\) contains at least \(r_j/8-1>0\) restricted records.
+The entering arc of any such record belongs to \(j\), so it cannot
+lie on the earlier path \(\pi_i\). The gap traverses that arc.
+Since~\eqref{eq:cycle} is positive, a positive mass of walks for
+demand \(i\) thus differs from \(\pi_i\).
+
+Every walk has perturbed length at least the shortest length for
+its own endpoints. By uniqueness this inequality is strict on the
+positive mass just found. But expected length is the scalar product
+of the perturbed lengths with the expected arc loads, which did
+not change. This contradiction rules out~\eqref{eq:contradiction}
+and completes the proof of Theorem~\ref{thm:full}.
+\end{proof}
+
+
+\section{Extensions and lower bounds}\label{sec:extensions}
+
+\subsection{Arc lengths of either sign}
+
+\begin{corollary}\label{cor:real}
+For arbitrary real arc lengths, with distance defined as the
+infimum of walk lengths in the extended reals, both parts of
+Theorem~\ref{thm:full} hold up to absolute constant factors.
+If there is no negative cycle, the stated constants suffice.
+\end{corollary}
+
+\begin{proof}
+In a graph without negative cycles add a temporary source joined
+to every vertex by a zero-length arc. Its finite distances \(a(v)\)
+give nonnegative lengths \(w(x,y)+a(x)-a(y)\) on the original
+arcs. The change in length telescopes on every walk, hence preserves
+all comparisons and the preserver property in every subgraph.
+Remove the source before applying Theorem~\ref{thm:full}.
+
+For the general case work inside a minimal preserver. Call a
+strongly connected component bad if it contains a negative cycle.
+In each bad component choose one simple negative cycle and a vertex
+\(z\) on it. Keep these cycles at a total cost of at most \(n\)
+arcs. A pair has distance \(-\infty\) exactly when it can reach
+and leave such a component on a walk from its source to its target.
+Indeed a negative cycle can be repeated, and in the absence of
+such a cycle all cycles on relevant walks can be removed without
+increasing their length.
+
+For each demand \((x,y)\) of distance \(-\infty\), choose one such
+component and its \(z\). Preserve reachability for the pairs
+\((x,z)\) and \((z,y)\) by two applications of the theorem to the
+whole graph with unit lengths. Restore the original lengths.
+The retained cycles and walks realize the required infima.
+For finite demands no walk between the endpoints visits a bad
+component. Isolate all bad components' vertices by removing their
+incident arcs, and apply the first paragraph to the remaining
+graph on the same \(n\) vertices. Each application uses at most
+\(p\) pairs, which can be padded to \(p\) if needed. Unreachable
+pairs stay unreachable. The union preserves every demand and so
+equals the original minimal preserver. The extra \(n\) arcs are
+absorbed in both bounds, since \(D^{2\gamma}\le\sqrt p\) for
+\(p\ge\sqrt n\).
+\end{proof}
+
+\subsection{Undirected edges and roundtrips}
+
+For an inclusion-minimal undirected preserver with nonnegative
+lengths, replace each edge by two opposite arcs and orient each
+demand once. Take a minimal directed preserver and project its
+arcs back to edges. The projection retains a shortest path for
+each reachable pair, hence by minimality contains every original
+edge. Thus the same bounds hold for the undirected edge count.
+
+\begin{corollary}\label{cor:roundtrip}
+For any \(p\) unordered pairs in a nonnegatively weighted digraph,
+one can preserve all the roundtrip distances
+\(d_G(x,y)+d_G(y,x)\) using at most twice the applicable bounds in
+Theorem~\ref{thm:full}.
+\end{corollary}
+
+\begin{proof}
+Preserve the two orientations in separate applications and take the
+union. Every summand is preserved, including infinite distances.
+\end{proof}
+
+For \(\sqrt n\le p\le n^{3/2}\), we have \(D\ge n^{1/4}\), so
+\eqref{eq:dense} gives \(8n^{1-\gamma/2}\sqrt p\) arcs.
+In particular, with \(\varepsilon=\gamma/4\) and sufficiently
+large \(n\), the directed and roundtrip bounds in this range are
+at most \(3n^{1-\varepsilon}\sqrt p\) and
+\(6n^{1-\varepsilon}\sqrt p\), respectively.
+
+\subsection{A benchmark for weighted digraphs}
+
+For perspective we give a direct construction for the classical
+lower bound \(\Omega(n+(np)^{2/3})\)~\cite{ce06,bodwin}.
+A single path with its endpoint demand forces \(n-1\) arcs.
+Let \(n\ge4\), \(q=\lfloor\sqrt n\rfloor\). For \(p<2q\) the
+path suffices. Otherwise take a \(q\times q\) grid and isolated
+vertices, and set
 \[
  r=\min\{\lfloor q/2\rfloor,\lfloor(p/(2q))^{1/3}\rfloor\}
      =\Theta((p/q)^{1/3}).
 \]
-For every coprime pair \(1\le a,b\le r\), include all steps
-\((a,b)\) within the grid, with their Euclidean lengths. At least
+For each coprime pair \(1\le a,b\le r\), include all steps
+\((a,b)\) within the grid with their Euclidean lengths. At least
 \(r^2/4\) directions qualify, since the number of excluded pairs
-is at most \(r^2\sum_{d\ge2}d^{-2}<3r^2/4\). In each direction
-demand the endpoints of every maximal nontrivial chain of steps.
-Its start lies in the first \(a\) columns or first \(b\) rows,
-so there are at most \(2qr^3\le p\) demands in total.
-Equality in the triangle inequality forces a shortest path to use
-only this direction, and coprimality leaves only one step of that
-slope. Each direction contributes \((q-a)(q-b)\ge q^2/4\)
-arcs, forcing \(\Omega(q^2r^2)=\Omega((np)^{2/3})\) arcs in total. We can pad either demand set to size \(p\).
-For \(p<2q\) the path alone suffices. Thus the lower bound's
-second term is \(n\sqrt p/D^{1/3}\), compared with our
-\(n\sqrt p/D^\gamma\).
+is at most \(r^2\sum_{d\ge2}d^{-2}<3r^2/4\).
+In each direction demand the endpoints of every maximal nontrivial
+chain of steps. Its start lies in the first \(a\) columns or first
+\(b\) rows, giving at most \(2qr^3\le p\) demands in total.
+
+Equality in the triangle inequality forces a shortest path to
+use only that direction, and coprimality leaves only one step of
+that slope. Each direction contributes
+\((q-a)(q-b)\ge q^2/4\) forced arcs. Together they give
+\(\Omega(q^2r^2)=\Omega((np)^{2/3})\) arcs. Pad either demand
+set to size \(p\). In particular, at \(p=n\) the lower exponent
+is \(4/3\) and the upper exponent is \(3/2-\gamma\).
 
-\subsection{Why switching paths helps}
-
-Assign each selected path a positive mass. Moving mass to different
-walks with the same endpoints increases total length after tie breaking.
-Keeping the total mass traversing each arc fixes that length.
-This rigidity principle is related to Bodwin's characterization by
-multicommodity flows~\cite[Sections~1.4 and 3]{bodwin19}. Patel~\cite[Definition~6 and
-Theorem~2]{patel20} studied reroutings by path swaps for acyclic
-systems of edge-disjoint paths. Here the rerouting is fractional.
-Paths may share arcs and may visit common vertices in opposite orders.
-We prove the required rigidity directly.
-
-The challenge is to conserve arc loads and return mass to the right
-demand \emph{simultaneously}. Assign each arc to its first path and
-record its head. On each list we use four windows in the local order
-of its records. At a shared vertex, a switch can change the path label
-without changing aggregate arc loads. A common distribution on paths
-makes every window mix well enough that we can couple two windows
-to choose a middle label independently of the initial one. Two more
-windows bring the walk back. The middle path contributes an arc that
-the initial path need not contain.
-
-The main estimate is pointwise. From every initial label, a window
-ends at any given label with probability at least three quarters of
-its stationary mass. Maximizing a weighted count of records gives
-control of small sets, and a single selection works for all four
-centers. On the sides of a window, successive switches spread a
-concentrated distribution until the center can compare it with one
-coming from the other side.
-
-The \href{https://doi.org/10.5281/zenodo.25700456}{first release}
-established Theorem~\ref{thm:main} below, including the saving at
-\(p=n\). We first treat that range, where the retained lists are long
-enough to start the spreading argument from a point mass.
-Section~\ref{sec:all} removes this restriction. Two extra switches
-suffice because an ordered pair of contacts determines at most one
-intermediate list. The number of subsequent switches then depends on
-\(D\) alone, even if the number of paths is much larger than any
-fixed power of \(D\). Section~\ref{sec:fault} gives two applications
-under a single failure. Both reduce to preserving linearly many
-distances, one via detours and the other via exchange cycles.
-
-\subsection{An explicit bound in the middle range}
-
-\begin{theorem}\label{thm:main}
-There are absolute constants \(\eps>0\) and \(n_0\) with the following
-property. If \(n\ge n_0\) and \mbox{\(n^{1/2}\le p\le n^{3/2}\)}, then
-\(G\) has an exact distance preserver for \(\mathcal P\) with at most
-\[
-                         3n^{1-\eps}\sqrt p
-\]
-arcs. For arbitrary \(n\) and the same range of \(p\), the bound is
-\(O(n^{1-\eps}\sqrt p)\).
-\end{theorem}
-
-For the proof through Section~\ref{sec:rerouting}, take
-\begin{equation}\label{eq:constants}
- \eta=2^{-280},\quad M=2^{1142},\quad s=2^{-300(M+1)},\quad
- \delta=s^{24},\quad \eps=\delta/24 .
-\end{equation}
-Section~\ref{sec:all} gives an explicit \(\gamma\) for
-Theorem~\ref{thm:full}. Both exponent savings are extremely small.
-We bound the number of arcs. All maximizations and random choices
-below serve only to analyze the union. No time or bit complexity bound
-is asserted.
-
-Exact preservation also suffices for any multiplicative stretch at
-least one or nonnegative additive error on the specified pairs.
-For roundtrip distance we use \(d_G(x,y)+d_G(y,x)\), infinite if
-either summand is infinite.
-
-\begin{corollary}\label{cor:roundtrip}
-For \(n\ge n_0\) and \(n^{1/2}\le p\le n^{3/2}\), the roundtrip distances
-of any \(p\) specified unordered pairs can be preserved exactly with at
-most \(6n^{1-\eps}\sqrt p\) arcs.
-\end{corollary}
-
-\begin{proof}
-Orient each pair once and apply Theorem~\ref{thm:main} to these \(p\)
-demands. Apply it again to their reversals. Each application stays within
-the pair range, even at its upper endpoint. The union contains a
-shortest path in each reachable direction. Passing to a subgraph
-cannot decrease any distance, so infinite distances also persist.
-\end{proof}
-
-\section{Counting arcs by their owners}\label{sec:records}
-
-\subsection{Consistent paths and ordered lists}
-
-Number the arcs consecutively by nonnegative integers \(e\). For tie breaking,
-assign arc \(e\) the vector length \((w_e,1,2^e)\). Add these vectors
-coordinatewise along a walk and compare the sums lexicographically.
-Deleting a nonempty cycle strictly decreases this length, including
-when its original weight is zero. Thus a minimizing walk is simple.
-Between fixed endpoints a simple directed path is determined by its
-arc set, and the binary sum in the last coordinate separates distinct
-such sets. It follows that every reachable pair has a unique minimizing
-walk. This walk is a shortest path for the original lengths. Each
-subpath is itself the unique minimizer for its endpoints, since replacing
-it by an equally good or better competing walk would contradict uniqueness
-or minimality.
-
-For the next two counts we use the path-list formulation
-of Bodwin, Hoppenworth and Trabelsi~\cite[Appendix~D.1]{bht23}.
-Order the demands arbitrarily and write \(\pi_i\) for the selected path
-of demand \(i\) when it exists. Take their union, keeping all vertices.
-This is a preserver. Assign each arc of the union to the smallest index
-using it. In traversal order, record on list \(L_i\) the head of each arc
-assigned to \(i\). Unreachable and trivial demands have empty lists and
-still count toward \(p\). Each list has distinct entries. The arc count
-of the union is \(m=\sum_i |L_i|\).
-
-If distinct vertices \(x,y\) occurred in that order on two lists, the
-paths would share the unique subpath from \(x\) to \(y\). Its last arc
-would have two owners. Thus every ordered pair occurs at most once,
-and this property persists when we restrict the lists to \(U\subseteq V\),
-retaining their order. With \(u=|U|\) and \(r_i(U)=|L_i\cap U|\), we have
-\begin{equation}\label{eq:count}
- \sum_i \binom{r_i(U)}{2}\le u(u-1),\qquad
- \sum_{i:\,r_i(U)\ge 2} r_i(U)^2\le 4u^2 .
-\end{equation}
-The second bound uses \(r^2\le 4\binom r2\) for integers \(r\ge2\).
-At \(U=V\), Cauchy--Schwarz gives \(m\le p+2n\sqrt p\).
-
-For the complementary count of Bodwin~\cite{bodwin17}, let \(d_v\)
-count lists containing \(v\). Three lists cannot share two vertices,
-since two of the lists would order them alike. Hence
-\(\sum_v\binom{d_v}{3}\le\binom p3\). Using
-\((d_v-2)_+^3\le6\binom{d_v}{3}\), where \(x_+=\max\{x,0\}\),
-and H\"older's inequality gives
-\begin{equation}\label{eq:triple}
-               m=\sum_v d_v\le 2n+n^{2/3}p .
-\end{equation}
-To go further we use rigidity.
-
-\subsection{An extremal weight}
-
-Until the end of Section~\ref{sec:rerouting} assume
-\(n^{1/2}\le p\le n^{3/2}\) and
-\begin{equation}\label{eq:threshold}
-             n\ge 2^{2048},\qquad n^{-\delta/16}\le \delta/16 .
-\end{equation}
-These conditions hold above an absolute threshold, uniformly in \(p\).
-For the finitely many smaller orders, \(m\le p(n-1)\) gives the claimed
-big-\(O\) bound after increasing its constant. Put
-\[
- k=2+\delta,\quad h=2-\delta,\quad D=n/\sqrt p,\quad
- T=D^\delta n^{-\delta/8},\quad R=n^{1/16}.
-\]
-The pair range gives \(n^{1/4}\le D\le n^{3/4}\), so \(T\ge n^{\delta/8}\).
-For nonempty \(U\) define
-\[
- W_i(U)=
- \begin{cases}
- \displaystyle\min\left\{\frac{r_i(U)^k}{u^2},
-              \frac{r_i(U)^h}{p^\delta u^{2-2\delta}}\right\},
-                   & r_i(U)\ge2,\\[6pt]
- 0,                & r_i(U)<2,
- \end{cases}
- \qquad F(U)=\sum_{i=1}^p W_i(U).
-\]
-The first term rewards lists that are long on the scale of \(U\).
-The second caps the weight of any single list at \((u/p)^\delta\).
-We will prove the following assertion by contradiction.
-
-\begin{proposition}\label{prop:extremal}
-For the lists of owned heads, \(\max_{\varnothing\ne U\subseteq V} F(U)<T\).
-\end{proposition}
-
-\begin{proof}[Deduction of Theorem~\ref{thm:main} from Proposition~\ref{prop:extremal}]
-Normalize list lengths by writing \(x_i=r_i(V)/D\). For
-\(r_i(V)\ge2\), the contribution to \(F(V)\) is
-\(D^\delta\min\{x_i^k,x_i^h\}/p\). Let \(v_i\) be this minimum
-and put \(v_i=0\) for lists of length at most one.
-The proposition gives \(p^{-1}\sum_i v_i<z^k\) for
-\(z=n^{-\delta/(8k)}\).
-
-A single tangent line handles both powers. Whenever \(k\ge2\),
-\(1\le h\le k\), \(z>0\), \(kz^{k-1}\le1\) and \(D^{-1}\le z/2\),
-\begin{equation}\label{eq:tangent}
-             v_i\ge k z^{k-1}x_i-(k-1)z^k .
-\end{equation}
-For \(0\le x_i\le1\), convexity bounds the right side by
-\(x_i^k\le x_i^h\). For \(x_i\ge1\) it is at most
-\(x_i\le\min\{x_i^k,x_i^h\}\). For a list of length at most one,
-\(x_i\le1/D\le z/2\) makes it nonpositive since \(k/2\le k-1\).
-Here \(z\le(\delta/16)^{2/k}\le1/4\) by~\eqref{eq:threshold}
-and \(D^{-1}\le n^{-1/4}\le z/2\). Averaging yields
-\[
-           m\le pDz=n\sqrt p\,n^{-\delta/(8k)} .
-\]
-Since \(k<3\) this implies the stated bound. In particular the same
-argument in both directions gives a roundtrip bound of
-\(2n^{1-\delta/(8k)}\sqrt p\) under~\eqref{eq:threshold}.
-\end{proof}
-
-\subsection{The distribution at a maximizer}\label{sec:maximizer}
-
-Suppose, towards a contradiction, that \(F=F(U)\ge T\) at a maximizing
-nonempty set \(U\). Fix this \(U\) for the rest of the proof and now write
-\(r_i=r_i(U)\). Keep the indices \(I=\{i:r_i\ge R\}\) and let
-\(F_*=\sum_{i\in I} W_i(U)\). The first term in the minimum and
-\eqref{eq:count} give
-\[
- F-F_*\le 4R^\delta\le 4n^{-\delta/16}F\le (\delta/4)F .
-\]
-In particular \(F_*\ge F/(1+\delta)>0\). The probabilities
-\(q_i=W_i(U)/F_*\) on \(I\) satisfy
-\begin{equation}\label{eq:atoms}
-                   n^{-4}\le q_i\le 2n^{-\delta/8}<s .
-\end{equation}
-Indeed, \(F\le4n^\delta\) by~\eqref{eq:count}. Both terms defining
-a retained weight are at least \(n^{-2}\), since
-\(p^{-\delta}u^{-2+2\delta}\ge n^{-2+\delta/2}\). This gives the lower
-bound. For the upper bound, use \(r_i\le u\) in the second term to get
-\[
- q_i\le \frac{(1+\delta)(n/p)^\delta}{T}
-      =(1+\delta)n^{\delta/8}p^{-\delta/2}
-      \le 2n^{-\delta/8}.
-\]
-By~\eqref{eq:threshold} this is at most \(\delta^2/128<s\).
-
-For an index set \(A\subseteq I\) put \(q(A)=\sum_{i\in A}q_i\), and
-when \(q(A)>0\) write \(q_A\) for the conditional law on \(A\). For
-\(B\subseteq U\) let \(\beta=|B|/u\) and \(f_i(B)=r_i(B)/r_i\).
-The next two estimates serve different purposes. The first controls
-indices in sets of arbitrarily small mass. The second gives a sharper
-average estimate for sets of appreciable mass.
-
-\begin{lemma}\label{lem:restriction}
-For every \(A\subseteq I\) and \(B\subseteq U\),
-\begin{align}
- \sum_{i\in A}q_i f_i(B)^k
-       &\le (1+\delta)\beta^{2-2\delta}+q(A)R^{-k},
-          \label{eq:restriction}\\
- \E_q\bigl|f_i(B)-\beta\bigr| &\le s^8 .\label{eq:deviation}
-\end{align}
-\end{lemma}
-
-\begin{proof}
-The first claim is immediate for \(B=\varnothing\). Otherwise, when
-\(r_i(B)\ge2\), restricting from \(U\) to \(B\) multiplies the two
-terms defining \(W_i\) by \(f_i(B)^k\beta^{-2}\) and
-\(f_i(B)^h\beta^{-2+2\delta}\), respectively. Both multipliers are at
-least \(f_i(B)^k\beta^{-2+2\delta}\), even if the smaller term changes.
-Summing over these indices and using \(F(B)\le F\) bounds their
-contribution to the left side of~\eqref{eq:restriction} by
-\((F/F_*)\beta^{2-2\delta}\). The remaining indices have
-\(f_i(B)\le R^{-1}\), giving the residual term.
-
-For \(0\le x\le1\) and \(a\ge1\) we have \(x^a|\log x|\le1\), with
-the value at zero taken by continuity. Differentiation in \(a\) gives
-\(x^2-x^k\le\delta\) and \(x^{2-2\delta}-x^2\le2\delta\).
-By~\eqref{eq:threshold}, \(R^{-k}\le n^{-\delta/16}\le\delta/16\).
-Applying~\eqref{eq:restriction} with \(A=I\) therefore yields
-\(\E_q f_i(B)^2\le\beta^2+5\delta\). Apply the same estimate to
-\(U\setminus B\), observing that \(f_i(U\setminus B)=1-f_i(B)\).
-The identity
-\[
- (1-\beta)x^2+\beta(1-x)^2-\beta(1-\beta)=(x-\beta)^2
-\]
-now gives \(\E_q(f_i(B)-\beta)^2\le5\delta\). Cauchy--Schwarz proves
-\eqref{eq:deviation}, since \(\sqrt{5\delta}=\sqrt5\,s^{12}\le s^8\).
-\end{proof}
-
-\section{Four windows on the path lists}\label{sec:windows}
-
-Give the \(t\)-th record of \(L_i\cap U\) local time
-\((t-1/2)/r_i\), for \(1\le t\le r_i\). An interval \([a,a+b)\)
-in \([0,1)\) contains between \(br_i-1\) and \(br_i+1\) records, by
-counting integers in a half-open interval. Use the four windows
-\[
- \left[0,\tfrac18\right),\quad
- \left[\tfrac18,\tfrac14\right),\quad
- \left[\tfrac34,\tfrac78\right),\quad
- \left[\tfrac78,1\right).
-\]
-Each has a central interval of length \(1/16\) with a side of length
-\(1/32\) on either end. We will switch at one record in the center and
-in a sequence of intervals on either side. The middle half of the list stays
-intact, as shown in Figure~\ref{fig:windows}.
-
-\begin{figure}[htb]
-\centering
-\setlength{\unitlength}{1pt}
-\begin{picture}(416,54)(-8,0)
- \put(0,24){\line(1,0){400}}
- \multiput(0,19)(50,0){3}{\line(0,1){10}}
- \multiput(300,19)(50,0){3}{\line(0,1){10}}
- \multiput(12.5,22)(50,0){2}{\rule{25pt}{4pt}}
- \multiput(312.5,22)(50,0){2}{\rule{25pt}{4pt}}
- \put(25,42){\makebox(0,0){\(K_1\)}}
- \put(75,42){\makebox(0,0){\(K_2\)}}
- \put(200,42){\makebox(0,0){\small Follow one path through the gap}}
- \put(325,42){\makebox(0,0){\(K_3\)}}
- \put(375,42){\makebox(0,0){\(K_4\)}}
- \put(0,7){\makebox(0,0){\small \(0\)}}
- \put(50,7){\makebox(0,0){\small \(1/8\)}}
- \put(100,7){\makebox(0,0){\small \(1/4\)}}
- \put(300,7){\makebox(0,0){\small \(3/4\)}}
- \put(350,7){\makebox(0,0){\small \(7/8\)}}
- \put(400,7){\makebox(0,0){\small \(1\)}}
-\end{picture}
-\caption{Local time on a restricted list. Thick segments mark the central
-intervals. Each \(K_d\) includes the switches on both sides of its center.}
-\label{fig:windows}
-\end{figure}
-
-For \(i\in I\) and \(1\le d\le4\), let \(P_i^d\) be uniform on the
-vertices recorded in the center of window \(d\) on list \(i\).
-Each center contains
-at least \(r_i/16-1\ge r_i/32\) records, so \(P_i^d(B)\le32 f_i(B)\).
-For nonempty \(H\subseteq I\), put \(P_H^d=\E_{q_H}P_i^d\). We need
-a single set of indices on which all four central laws have small
-correlation with every index subset when tested on any vertex set.
-
-\begin{lemma}[Common selection]\label{lem:selection}
-There is \(S\subseteq I\) with \(q(S)\ge2s\) such that for every
-\(d\in\{1,2,3,4\}\), \(A\subseteq S\) and \(B\subseteq U\),
-\begin{equation}\label{eq:selection}
- \left|\E_{q_S}\!\left[\ind_A(i)\bigl(P_i^d(B)-P_S^d(B)\bigr)\right]\right|
- \le \eta .
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-Integrate on \(U\) with the uniform probability measure. For a
-nonempty group \(H\) put \(w_H^d(v)=uP_H^d(v)\) and
-\(g_H^d(v)=\min\{w_H^d(v),32\}\), where \(P_H^d(v)\) is the mass
-of the singleton \(\{v\}\). For \(q(H)\ge s\), conditioning
-\eqref{eq:deviation} gives \(P_H^d(B)\le32(\beta+s^7)\).
-Taking \(B=\{v:w_H^d(v)>32\}\) shows that
-\begin{equation}\label{eq:clip}
-            \norm{w_H^d-g_H^d}_1\le32s^7 .
-\end{equation}
-
-We use an energy that is quadratic up to the cutoff and linear
-thereafter. For \(x\ge0\) write \(c(x)=\min\{x,32\}\) and put
-\[
- \phi(x)=2xc(x)-c(x)^2,\qquad
- \mathcal E(H)=\sum_{d=1}^4\int\phi(w_H^d)\le256 .
-\]
-The bound uses \(\phi(x)\le64x\). For all \(x,y\ge0\),
-\[
- \phi(x)-\phi(y)-2c(y)(x-y)
-   =(c(x)-c(y))^2+2(x-c(x))(c(x)-c(y))
-   \ge (c(x)-c(y))^2 .
-\]
-Choose a nonempty \(H\) maximizing
-\(\mathcal E(H)+4\eta^2\log_2 q(H)\).
-Comparison with \(I\) gives \(q(H)\ge 2^{-64/\eta^2}\).
-We use only the two numerical conditions
-\begin{equation}\label{eq:sel-budget}
-       s\le\eta\,2^{-64/\eta^2},\qquad 16s^7\le\eta ,
-\end{equation}
-both immediate from~\eqref{eq:constants}. Thus \(q(H)\ge2s\).
-
-Suppose \eqref{eq:selection} fails for \(S=H\) with witness
-\(d,A,B\). Put \(C=H\setminus A\), \(\lambda=q_H(A)\) and
-\(t=\lambda(1-\lambda)\). Then
-\(t|P_A^d(B)-P_C^d(B)|>\eta\), so both children have conditional
-mass greater than \(\eta\) and hence absolute mass at least \(s\).
-The two densities integrate to one. Their \(L^1\) distance is
-therefore at least twice the discrepancy on \(B\).
-By~\eqref{eq:clip},
-\[
- t\norm{g_A^d-g_C^d}_2
- \ge t\norm{g_A^d-g_C^d}_1>2\eta-64t s^7\ge\eta .
-\]
-In each window apply the inequality for \(\phi\) with \(y\) the
-parent density and \(x\) each child density in turn. Averaging cancels
-the linear terms. The weighted sum of squared differences from the
-parent's clipped density is at least the variance about the children's
-own clipped mean. Thus
-\[
- \lambda\mathcal E(A)+(1-\lambda)\mathcal E(C)-\mathcal E(H)
- \ge t\norm{g_A^d-g_C^d}_2^2>\eta^2/t\ge4\eta^2 .
-\]
-The average loss in the logarithmic term is at most \(4\eta^2\),
-since \(-\lambda\log_2\lambda-(1-\lambda)\log_2(1-\lambda)\le1\).
-Some child improves the objective, a contradiction.
-\end{proof}
-
-\section{Switching paths at shared vertices}\label{sec:switches}
-
-\subsection{One switch and its arc loads}
-
-Consider any set \(H\) of retained indices with a positive probability
-law \(\mu\). Fix a time interval containing at least one record on every
-list in \(H\). Let \(P_i\) be a probability law on its recorded vertices
-on list \(i\) and \(P=\sum_{i\in H}\mu_iP_i\). From \(i\), draw a vertex
-\(v\) using \(P_i\). At \(v\), choose an outgoing path \(j\) with
-probability \(\mu_jP_j(v)/P(v)\). The transition matrix is
-\begin{equation}\label{eq:switch}
- K(i,j)=\sum_{v:\,P(v)>0}P_i(v)\frac{\mu_jP_j(v)}{P(v)} .
-\end{equation}
-We use uniform laws unless specified otherwise. Each row sums to one.
-The symmetry of \(\mu_i K(i,j)\) in \(i,j\)
-gives reversibility and hence stationarity of \(\mu\). With
-\(\ip{x}{y}=\sum_i\mu_i x_i y_i\), the matrix is positive semidefinite,
-since
-\begin{equation}\label{eq:psd}
- \ip{x}{Kx}=
- \sum_{v:\,P(v)>0}
-       \frac{\bigl(\sum_i\mu_iP_i(v)x_i\bigr)^2}{P(v)}\ge0 .
-\end{equation}
-
-To realize the switches as walks, partition each path into pieces.
-At each time boundary place a cut on \(\pi_i\) just after the arc
-entering its last restricted record strictly before the boundary.
-Use the path's start if there is no such record. This convention
-assigns to an interval the piece between its two cuts, including the
-incoming arc of each record in the interval. Keep any tail after the
-last cut as a suffix. Cuts on the same path occur in order, and two
-consecutive cuts may coincide.
-
-For a transition through \(v\), traverse the piece of \(\pi_i\) up to
-and including the arc entering \(v\), then follow the rest of the piece
-of \(\pi_j\) starting at \(v\). With incoming masses \(\mu_i\), the
-mass choosing the outgoing contact \((j,v)\) for \(P(v)>0\) equals
-\[
-        \sum_i\mu_iP_i(v)\frac{\mu_jP_j(v)}{P(v)}
-          =\mu_jP_j(v).
-\]
-This is exactly the mass arriving at that same contact on path \(j\).
-For each possible contact of \(j\), its prefix and suffix partition the
-piece. Summing over contacts, every arc occurrence in this piece carries
-mass \(\sum_v\mu_jP_j(v)=\mu_j\). Adding occurrences accounts for arcs
-shared among paths and repeated traversals within a walk.
-
-Intervals with no scheduled switch just follow the current path. The cut
-at the end of a piece on label \(j\) is the start of the next piece on
-that label. Thus successive transitions give directed walks and preserve
-all aggregate arc loads, since each step restores the law \(\mu\).
-The two local times at a switch may differ within the same interval.
-
-\subsection{How to place the switches}
-
-The center of each window gets one switch. On each of its two sides
-we use a sequence of shorter intervals, each with one switch. Put
-\[
- J=\lceil4\log_2 n\rceil,\qquad b_j=2^{-26-\lfloor j/512\rfloor},
- \qquad \alpha_j=2^{-256-j}\qquad(j\ge0).
-\]
-On each of the eight sides allocate 512 consecutive intervals of length
-\(b_j\) for each \(0\le j\le J\), in order \(J,J-1,\ldots,0\) from the outside
-of the window towards its center. Place any unused length at the outside.
-On the right side, a forward walk therefore encounters the groups in
-the order \(0,1,\ldots,J\).
-
-The total length used on one side is at most
-\[
-              512\sum_{j\ge0} b_j
-             =512^2\sum_{t\ge0}2^{-26-t}=1/128<1/32 .
-\]
-Also \(J\le4\log_2 n+1\) implies
-\(b_J R\ge 2^{-27}n^{1/16-1/128}\ge32\) by~\eqref{eq:threshold}.
-Thus an allocated interval of length \(b=b_j\) contains at least
-\(br_i-1\ge br_i/2\) records on every retained list, giving
-\begin{equation}\label{eq:side-law}
-                      P_i(B)\le 2 f_i(B)/b .
-\end{equation}
-
-\subsection{Keeping the same paths for all intervals}\label{sec:pruning}
-
-Take \(S\) from Lemma~\ref{lem:selection}. Fix the masses
-\(\nu_i=q_S(i)\) throughout the following deletion procedure. Start
-with \(H=S\). For each side interval of length \(b\), call \(v\) light
-at the current \(H\) if
-\[
-                        \sum_{i\in H}\nu_iP_i(v)< b/u .
-\]
-If for some index \(i\in H\) and some such interval more than half of
-\(P_i\) lies on light vertices, remove \(i\). Choose one witnessing
-interval and charge \(\nu_iP_i(v)\) to it at each of its light vertices.
-Repeat until no deletion is possible.
-
-For a given interval and vertex, the load can only decrease. From the
-first time the vertex becomes light, all subsequent charges there,
-including the first, come from a remaining load of less than \(b/u\).
-Summing over vertices bounds the charge to this interval by \(b\).
-Summing over intervals on all eight sides gives at most \(8/128\).
-Each deleted index contributes more than half its mass to the charges.
-Thus the final set \(H\) satisfies
-\begin{equation}\label{eq:survival}
-                  \nu(H)\ge 7/8,\qquad q(H)\ge s .
-\end{equation}
-Use \(\mu=q_H=\nu(\,\cdot\mid H)\) for every switch, including the
-four centers. Normalizing the remaining masses only increases the
-loads. Hence in every allocated side interval each \(i\in H\) puts
-at least half of \(P_i\) on vertices for which \(P(v)\ge b/u\).
-
-\section{Mixing across a window}\label{sec:mix}
-
-Each side must spread out even a point mass before it reaches the
-center. We first prove that small sets of indices lose a fixed fraction
-of their mass in one step. The relevant size of a small set increases
-as we approach the center. We then use the central interval to compare
-the distributions coming from opposite sides.
-
-\subsection{Escape from small sets}
-
-\begin{lemma}\label{lem:escape}
-Let \(K\) be the switch in any allocated side interval of scale \(j\).
-For \(A\subseteq H\) with \(0<a=\mu(A)\le\alpha_j\),
-\begin{equation}\label{eq:escape}
-              \sum_{i\in A}\mu_i K(i,H\setminus A)\ge a/8,
-\end{equation}
-where \(K(i,C)=\sum_{\ell\in C}K(i,\ell)\).
-\end{lemma}
-
-\begin{proof}
-Put \(b=b_j\). Conditional on a chosen vertex \(v\) of positive load,
-the probability of switching to \(A\) is
-\(\sum_{i\in A}\mu_iP_i(v)/P(v)\). Define
-\[
- B=\left\{v\in U:P(v)\ge b/u,\quad
-                     \sum_{i\in A}\mu_iP_i(v)\ge P(v)/4\right\}.
-\]
-Each \(v\in B\) receives at least \(b/(4u)\) from \(A\), so
-\(\beta=|B|/u\le4a/b\). We claim
-\begin{equation}\label{eq:small}
-                        \E_{q_A}f_i(B)\le 8a^{1/4}/b+R^{-1}.
-\end{equation}
-
-Since \(q(A)=a q(H)\ge sa\), for \(a\ge s^4\) the deviation estimate
-\eqref{eq:deviation} gives
-\[
- \E_{q_A} f_i(B)\le \beta+s^8/(sa)\le4a/b+s^3\le8a^{1/4}/b .
-\]
-For \(a<s^4\), apply the power mean inequality and~\eqref{eq:restriction}
-to obtain
-\begin{align*}
- \E_{q_A}f_i(B)
- &\le \left(\frac{1+\delta}{sa}\,\beta^{2-2\delta}+R^{-k}\right)^{1/k}\\
- &\le 2(sa)^{-1/2}\beta^{9/10}+R^{-1}\\
- &\le 8s^{-1/2}a^{2/5}/b+R^{-1}
- \le 8a^{1/4}/b+R^{-1}.
-\end{align*}
-Here \((x+y)^{1/k}\le x^{1/k}+y^{1/k}\) for \(x,y\ge0\), as is seen
-by dividing by \((x+y)^{1/k}\) when the sum is positive. We used
-\(1/k\le1/2\), \((2-2\delta)/k\ge9/10\) and \(b\le1\).
-For the last step, \(s^{-1/2}\le a^{-1/8}\) and
-\(2/5-1/8=11/40>1/4\). This proves~\eqref{eq:small}.
-
-Start with the conditional distribution \(\mu(\,\cdot\mid A)=q_A\).
-By~\eqref{eq:side-law} and~\eqref{eq:small}, the probability of choosing
-a vertex of \(B\) is at most
-\[
- \frac{16\alpha_j^{1/4}}{b_j^2}+\frac{2}{b_j R}
- \le 2^{-8-j/4+2\lfloor j/512\rfloor}+\frac1{16}
- \le \frac1{256}+\frac1{16}<\frac18 .
-\]
-Vertices with \(P(v)<b/u\) have probability at most \(1/2\) by the
-deletion procedure. At every remaining vertex outside \(B\), the
-conditional return probability is at most \(1/4\). Thus the total
-return probability is at most \(1/2+1/8+1/4=7/8\). Multiplying the
-escape probability by \(a\) yields~\eqref{eq:escape}.
-\end{proof}
-
-\subsection{A norm bound from either side}\label{sec:norm}
-
-All norms in this section use \(\mu\). A density is a nonnegative
-function \(f\) on \(H\) with \(\E_\mu f=1\), representing the distribution
-with masses \(\mu_i f_i\). By reversibility, after a step with matrix
-\(K\) the new density is \(Kf\).
-
-\begin{lemma}\label{lem:side}
-Start from any one index and traverse the switches on a side from the
-outside towards the center. The resulting density satisfies
-\begin{equation}\label{eq:smooth}
-                              \norm f_2^2\le 2^{258}.
-\end{equation}
-On a right side the traversal uses the time reversal of the forward
-transition.
-\end{lemma}
-
-\begin{proof}
-For a switch \(K\) of scale \(j\), define the Dirichlet form
-\[
- \D_K(g)=\tfrac12\sum_{i,\ell}\mu_iK(i,\ell)(g_i-g_\ell)^2
-             =\norm g_2^2-\ip{g}{Kg}.
-\]
-We first show that every nonnegative \(g\) supported on a set of
-\(\mu\)-mass at most \(\alpha_j\) satisfies
-\begin{equation}\label{eq:sweep}
-                        \D_K(g)\ge \norm g_2^2/128 .
-\end{equation}
-For each \(t\ge0\), apply~\eqref{eq:escape} to
-\(A_t=\{i:g_i^2>t\}\) if it is nonempty. Reversibility gives equal
-crossing mass in the two directions. Integrating the sum of these
-masses and then applying Cauchy--Schwarz gives
-\begin{align*}
- \tfrac14\norm g_2^2
- &=\tfrac14\int_0^\infty \mu(A_t)\,dt\\
- &\le \sum_{i,\ell}\mu_iK(i,\ell)|g_i^2-g_\ell^2|\\
- &\le \sqrt{2\D_K(g)}
-       \left(\sum_{i,\ell}\mu_iK(i,\ell)(g_i+g_\ell)^2\right)^{1/2}
- \le \sqrt{2\D_K(g)}\,2\norm g_2 .
-\end{align*}
-The integral counts a pair for a length of time \(|g_i^2-g_\ell^2|\).
-The final bound uses stationarity and \((x+y)^2\le2x^2+2y^2\).
-This proves~\eqref{eq:sweep}, including the zero function.
-
-By~\eqref{eq:psd} we can apply Cauchy--Schwarz to the positive
-semidefinite form \(\ip{x}{Ky}\). Taking \(x=Kf\) and \(y=f\) yields
-\[
- \norm{Kf}_2^4\le \ip{Kf}{K(Kf)}\ip{f}{Kf}
-                  \le \norm{Kf}_2^2\ip{f}{Kf},
-\]
-where the second inequality uses \(\D_K(Kf)\ge0\). Consequently
-\begin{equation}\label{eq:decrease}
-               \norm{Kf}_2^2\le \norm f_2^2-\D_K(f) .
-\end{equation}
-In particular, no step increases the norm.
-
-Suppose \(\norm f_2^2\ge4/\alpha_j\). Truncate the density by putting
-\(g_i=\max\{f_i-1/\alpha_j,0\}\). Since \(f\) has mean one, the support
-of \(g\) has mass at most \(\alpha_j\), and
-\[
-             \norm{f-g}_2^2
-     =\sum_i\mu_i\min\{f_i,1/\alpha_j\}^2
-     \le\sum_i\mu_i f_i/\alpha_j=1/\alpha_j .
-\]
-Hence \(\norm g_2\ge\norm f_2/2\). Truncation can only decrease absolute
-differences, so \(\D_K(f)\ge\D_K(g)\). Equations~\eqref{eq:sweep}
-and~\eqref{eq:decrease} now give
-\[
-                   \norm{Kf}_2^2\le (1-1/512)\norm f_2^2 .
-\]
-
-In 512 steps at scale \(j\) the squared norm therefore falls to at most
-\(4/\alpha_j\) or decreases by at least a factor of two, since
-\((1-1/512)^{512}<1/2\). From a point mass at \(i\) the initial squared
-norm is \(1/\mu_i=q(H)/q_i\le n^4\le 2^J\) by~\eqref{eq:atoms}.
-This already lies below \(4/\alpha_J\). If the squared norm entering
-group \(j\) is at most \(4/\alpha_{j+1}=8/\alpha_j\), it is at most
-\(4/\alpha_j\) on leaving. Descending induction gives the final bound
-\(4/\alpha_0=2^{258}\). Each factor is reversible for the same \(\mu\),
-so reversing the right side uses these same factors in reverse order.
-This is precisely the order from the outside towards the center.
-\end{proof}
-
-\subsection{A pointwise lower bound}
-
-Let \(K_d\) be the product in chronological order of all switches in
-window \(d\), with one switch at the center using \(P_i^d\). We use
-row vectors for probability laws, so that \(AB\) means first \(A\)
-and then \(B\). Every \(K_d\) preserves \(\mu\).
-
-\begin{lemma}\label{lem:window}
-For each window \(d\) and every \(i,\ell\in H\),
-\begin{equation}\label{eq:window}
-                        K_d(i,\ell)\ge \tfrac34\mu_\ell .
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-Fix \(B\subseteq U\) and put \(z_i=P_i^d(B)-P_S^d(B)\) for \(i\in S\).
-Apply~\eqref{eq:selection} to \(\{i:z_i>0\}\) and \(\{i:z_i<0\}\).
-This gives \(\E_\nu|z_i|\le2\eta\), and hence
-\(\E_\mu z_i^2\le4\eta\) since \(|z_i|\le1\) and \(\nu(H)\ge1/2\).
-For any density \(f\) satisfying~\eqref{eq:smooth}, the law
-\(X(v)=\sum_{a\in H}\mu_a f_a P_a^d(v)\) thus satisfies
-\begin{equation}\label{eq:center}
- |X(B)-P_S^d(B)|=\left|\E_\mu[f_i z_i]\right|
-         \le\sqrt{2^{258}\cdot4\eta}=2^{-10}.
-\end{equation}
-This holds for every \(B\), with the same reference law \(P_S^d\)
-on both sides of the center.
-
-Write \(K_d=A K D'\), where \(A,D'\) are the left and right products
-in forward order and \(K\) is the central switch. Approach the center
-from \(i\) on the left and in reverse from \(\ell\) on the right.
-The respective densities just before the central switch are
-\[
-       f_a=\frac{A(i,a)}{\mu_a},\qquad
-       g_b=\frac{D'(b,\ell)}{\mu_\ell}.
-\]
-Indeed, the reversed right product sends \(\ell\) to \(b\) with probability
-\(\mu_bD'(b,\ell)/\mu_\ell\). Both densities satisfy~\eqref{eq:smooth}
-by Lemma~\ref{lem:side}. Form \(X\) from \(f\) as above, and \(Y\)
-from \(g\) in the same way. Both are supported where \(P=P_H^d\)
-is positive. Expanding~\eqref{eq:switch} at the center gives
-\begin{align*}
- \frac{K_d(i,\ell)}{\mu_\ell}
-   &=\sum_{v:\,P(v)>0}\frac{X(v)Y(v)}{P(v)}\\
-   &\ge\left(\sum_v\sqrt{X(v)Y(v)}\right)^2
-    \ge\left(\sum_v\min\{X(v),Y(v)\}\right)^2 .
-\end{align*}
-The first inequality is Cauchy--Schwarz with \(\sum_vP(v)=1\).
-For \(B=\{v:X(v)>Y(v)\}\), the overlap in the last sum equals
-\(1-X(B)+Y(B)\). By~\eqref{eq:center} this is at least \(1-2^{-9}\).
-Since \((1-2^{-9})^2>3/4\), the claim follows.
-\end{proof}
-
-\section{An exact rerouting}\label{sec:rerouting}
-
-\subsection{Coupling two consecutive windows}
-
-The pointwise lower bound lets us impose independence of the first
-and last labels of two windows while keeping both individual window
-laws exactly. This step permits dependence between successive switches
-once we condition on the endpoints.
-
-\begin{lemma}\label{lem:coupling}
-Let \(K,L\) be two consecutive window matrices. There exists a probability
-law \(C\) on triples \((i,j,\ell)\in H^3\) with marginals
-\begin{equation}\label{eq:marginals}
- \sum_\ell C_{ij\ell}=\mu_iK(i,j),\qquad
- \sum_i C_{ij\ell}=\mu_jL(j,\ell),\qquad
- \sum_j C_{ij\ell}=\mu_i\mu_\ell .
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-Set
-\[
- C_{ij\ell}=\mu_i\mu_j\mu_\ell
-       \left(\frac{K(i,j)}{\mu_j}+\frac{L(j,\ell)}{\mu_\ell}-1\right).
-\]
-By~\eqref{eq:window} the expression in parentheses is at least \(1/2\).
-On summing over \(\ell\), the second and third terms cancel because
-\(L\) is stochastic. On summing over \(i\), the first and third terms
-cancel by stationarity for \(K\). Finally,
-\[
- \sum_j C_{ij\ell}
-  =\mu_i\mu_\ell\left(\sum_j K(i,j)
-         +\frac{\sum_j\mu_jL(j,\ell)}{\mu_\ell}-1\right)
-  =\mu_i\mu_\ell .
-\]
-In particular the total mass is one.
-\end{proof}
-
-For a window with matrix \(K\), the switches of Section~\ref{sec:switches}
-define a distribution on directed walks, starting with label law \(\mu\).
-Condition this distribution on entry \(i\) and exit \(j\), which has
-positive probability by~\eqref{eq:window}. Whenever we use that window
-with those labels, sample its interior walk from this conditional law.
-By the first two identities of~\eqref{eq:marginals}, averaging over the
-triple restores the full walk law of each individual window. In particular
-every arc retains its aggregate load there.
-
-\subsection{Returning to the original demand}
-
-\begin{proof}[Proof of Proposition~\ref{prop:extremal}]
-Let \(C^{12}\) and \(C^{34}\) be the laws of Lemma~\ref{lem:coupling}
-for the first and last pairs of windows. Join the two triples in opposite
-endpoint orders. More explicitly, give the label sequence
-\[
- i \xrightarrow{K_1} j \xrightarrow{K_2} \ell
- \xrightarrow{\text{gap}} \ell
- \xrightarrow{K_3} a \xrightarrow{K_4} i
- \qquad\text{the mass}\qquad
-             \frac{C^{12}_{ij\ell}\,C^{34}_{\ell a i}}{\mu_i\mu_\ell}.
-\]
-Summing over \(a\) recovers \(C^{12}\) and summing over \(j\)
-recovers \(C^{34}\), by the last identity of~\eqref{eq:marginals}.
-Thus all four window laws are preserved. The initial and gap labels \(i,\ell\)
-have joint mass \(\mu_i\mu_\ell\).
-
-Use the conditional walks within the windows and follow \(\pi_\ell\)
-through the gap. Use \(\pi_i\) before the first window and after the
-last. The cuts match, so the resulting walks serve demand \(i\) with
-total mass \(\mu_i\). Since the gap label has law \(\mu\), its arc
-loads are unchanged, as are those of the prefix and suffix. Together
-with the four window laws this gives exactly the original aggregate
-arc loads of the paths in \(H\).
-
-By~\eqref{eq:atoms} and~\eqref{eq:survival}, \(q_i<s\le q(H)\) for
-each \(i\in H\), so \(H\) has at least two indices. Choose its smallest
-index \(i\) and any \(\ell\ne i\) in \(H\). The gap of \(\pi_\ell\)
-contains the entering arcs of at least \(r_\ell/2-1>0\) records in
-\([1/4,3/4)\). Each such arc belongs to \(\ell\) under the ownership
-rule. None can lie on \(\pi_i\), since \(i<\ell\). The positive mass
-\(\mu_i\mu_\ell\) for this pair of labels therefore uses walks different
-from \(\pi_i\).
-
-For each routed walk, subtract the vector length of its selected path
-from its vector length. Every difference is lexicographically
-nonnegative, and a positive mass of walks gives strictly positive
-differences. There are only finitely many choices of walks. At the
-first coordinate where any positive-mass difference is nonzero, all
-contributions are nonnegative and some are positive. Hence the weighted
-sum of the differences is strictly positive in lexicographic order.
-But equal aggregate arc loads make this sum zero in every coordinate.
-The contradiction proves Proposition~\ref{prop:extremal} and completes
-the proof of Theorem~\ref{thm:main}.
-\end{proof}
-
-\section{All demand sizes}\label{sec:all}
-
-In Lemma~\ref{lem:side}, the reciprocal of the smallest atom of
-\(\mu\) determines how many scales suffice. It can be large even
-when \(D=n/\sqrt p\) is small. To make the depth depend on \(D\)
-alone, we use the uniqueness of ordered pairs a second time, now to
-bound the joint law of two contacts relative to their marginals.
-
-Retain \(\eta=2^{-280}\) and set
-\begin{equation}\label{eq:full-parameters}
- \begin{gathered}
- \sigma=\eta\,2^{-64/\eta^2},\qquad
- \tau=\sigma^{16}/16,\qquad \rho=\frac{\tau}{512+\tau},\\
- \theta=512\rho=\tau(1-\rho),\qquad \gamma=\frac{\theta}{2+\tau}.
- \end{gathered}
-\end{equation}
-The two expressions for \(\theta\) balance the length of a list
-against the density after two switches. Keeping lists of length
-at least a constant times \(D^\rho\) allows \(512\rho\log_2 D\)
-scales. The discarded lists cost \(O(D^{\rho\tau})\) in the weight
-below, leaving a density bound of \(D^{\tau-\rho\tau}\) when
-the total weight is large.
-
-\subsection{Weights adapted to the demand count}
-
-For \(p<n^{1/3}\), \eqref{eq:triple} gives \(m\le3n\).
-Assume henceforth that \(p\ge n^{1/3}\).
-Write \(D_u=u/\sqrt p\), \(D=D_n\). For a nonempty \(U\) and
-\(r=r_i(U)\ge2\), use the weight
-\[
- \widehat W_i(U)=\left(\frac r u\right)^2
-              \min\{r^\tau,D_u^{6\tau}r^{-5\tau}\}.
-\]
-Use zero for shorter lists. The powers agree at \(r=D_u\).
-The first term in the minimum favors long lists. The second keeps
-even a list filling \(U\) under control. Since \(2-5\tau>0\),
-\begin{equation}\label{eq:two-caps}
- \widehat W_i(U)\le (u/p^3)^\tau\le1,\qquad
- \frac{u^2\widehat W_i(U)}{r^2}\le D_u^\tau\le D^\tau .
-\end{equation}
-The first cap bounds a single atom. The second will bound two
-successive switches.
-
-Put \(C_0=2^{100}/\tau^2\). We claim
-\begin{equation}\label{eq:all-score}
- \widehat F=\max_{\varnothing\ne U\subseteq V}\sum_i\widehat W_i(U)
-                  < C_0 D^{\rho\tau}=C_0 D^{\tau-\theta}.
-\end{equation}
-First see how this implies Theorem~\ref{thm:full}. At \(U=V\),
-normalize as in~\eqref{eq:tangent}, now with \(k'=2+\tau\),
-\(h'=2-5\tau\). The average of the resulting \(v_i\) is less than
-\(z^{k'}\), where \(z=C_0^{1/k'}D^{-\gamma}\).
-If \(z>1/4\), the elementary bound \(p+2n\sqrt p\le3n\sqrt p\)
-is \(O(pDz)\). Otherwise \(D\ge4\), and
-\(D^{-1}\le D^{-\gamma}/2\le z/2\) since \(\gamma<1/2\).
-Also \(k'z^{k'-1}\le3/4\). Thus~\eqref{eq:tangent} gives \(m\le pDz\).
-In both cases \(m=O(n\sqrt p/D^\gamma)\), as required in conjunction
-with~\eqref{eq:triple}.
-
-\subsection{The law and the side intervals}
-
-Suppose~\eqref{eq:all-score} fails. Fix a maximizing \(U\), write
-\(r_i=r_i(U)\), and take
-\[
- R=\frac{2^{32}}{\tau}D^\rho,\qquad
- J=\lceil\theta\log_2 D\rceil .
-\]
-As before, take \(I=\{i:r_i\ge R\}\) and normalize the retained
-weights, of total \(\widehat F_*\), to obtain \(q\). By~\eqref{eq:count},
-\[
- \widehat F-\widehat F_*\le4R^\tau
- \le 4(2^{32}/\tau)D^{\rho\tau}\le(\tau/4)\widehat F .
-\]
-Consequently \(\widehat F_*\ge\widehat F/(1+\tau)\).
-By~\eqref{eq:two-caps}, \(0<q_i\le(1+\tau)/C_0<\sigma\).
-We need no quantitative lower bound on these atoms.
-
-For \(A\subseteq I\), \(B\subseteq U\), use \(f_i(B)\) and
-\(\beta\) as in Lemma~\ref{lem:restriction}. Its restriction argument
-now gives
-\begin{equation}\label{eq:newrestriction}
- \sum_{i\in A}q_i f_i(B)^{2+\tau}
-       \le(1+\tau)\beta^{2-6\tau}+q(A)R^{-(2+\tau)}.
-\end{equation}
-Indeed, for \(r_i(B)\ge2\) the multipliers are
-\(f_i(B)^{2+\tau}\beta^{-2}\) and
-\(f_i(B)^{2-5\tau}\beta^{-2+6\tau}\). Both dominate
-\(f_i(B)^{2+\tau}\beta^{-2+6\tau}\). The residual term covers
-\(r_i(B)<2\), including \(B=\varnothing\).
-The second moment argument there costs at most \(\tau\) in lowering
-the left exponent to two, \(6\tau\) in raising the exponent of
-\(\beta\) to two, \(\tau\) from the prefactor and \(\tau\) from
-the residual. Applying the bound also to the complement gives
-\[
- \E_q(f_i(B)-\beta)^2\le9\tau,\qquad
- \E_q|f_i(B)-\beta|\le3\sqrt\tau\le\sigma^8 .
-\]
-Since \(\sigma\) satisfies~\eqref{eq:sel-budget} in place of \(s\),
-the proof of Lemma~\ref{lem:selection} yields the same simultaneous
-selection with \(q(S)\ge2\sigma\).
-
-Use the original four windows and the groups of 512 intervals at
-scales \(J,\ldots,0\) from outside to center, with \(b_j,\alpha_j\)
-unchanged. The shortest width satisfies
-\[
- b_J R\ge 2^{-27}D^{-\theta/512}R\ge32 .
-\]
-On each side put two more intervals of length \(1/128\) outside
-these groups. The total length per side is at most \(3/128<1/32\).
-In the pruning procedure of Section~\ref{sec:pruning} test these
-sixteen extra intervals as well, with lightness threshold \(2^{-8}/u\)
-for each. The total charge is at most
-\(8/128+16/256=1/8\), so \(\nu(H)\ge3/4\) and \(q(H)\ge\sigma\).
-Fix \(\mu=q_H\) as before.
-
-In the original groups the escape proof is unchanged with \(\sigma\)
-in place of \(s\). In its large-set case use the new deviation bound.
-In its small-set case use~\eqref{eq:newrestriction} and
-\((2-6\tau)/(2+\tau)\ge9/10\). The remaining estimates use only
-\(b_j R\ge32\), the unchanged widths and the pruning guarantee.
-
-\subsection{Two switches before the scale groups}
-
-In each extra interval, first form its uniform laws on \(H\) and their
-mixture under \(\mu\). Restrict each law to vertices where this mixture
-is at least \(2^{-8}/u\), and renormalize it separately. Each retains
-at least half its mass by pruning. For the resulting laws \(P_i\) and
-their new mixture \(P\),
-\begin{equation}\label{eq:heavy}
-      P_i(v)\le 2^9/r_i,\qquad P(v)>0\ \Longrightarrow\
-      P(v)\ge 2^{-8}/u .
-\end{equation}
-Indeed there were at least \(r_i/256\) records before restriction,
-and at each retained vertex every contribution can only increase.
-Use these new laws in~\eqref{eq:switch}. The proof of reversibility
-and arc-load conservation used only that each law is a probability
-on contacts within its interval.
-
-Approach a center from either side. Denote the two successive
-extra laws by \(P_i,Q_i\), their mixtures by \(P,Q\) and the
-switches by \(K_P,K_Q\). For \(i,\ell\in H\),
-\begin{align}
- \frac{(K_P K_Q)(i,\ell)}{\mu_\ell}
- &=\sum_{\substack{x,y\in U\\P(x)Q(y)>0}}
- P_i(x)Q_\ell(y)
- \frac{\sum_{a\in H}\mu_a P_a(x)Q_a(y)}{P(x)Q(y)} .
- \label{eq:double}
-\end{align}
-For fixed \(x,y\) the inner sum has at most one nonzero term.
-The intervals are disjoint, so a contributing list contains distinct
-\(x,y\) in that order when approaching from the left, and in the
-opposite order when approaching from the right. In either case the
-order is the same for every candidate list. The ordered-pair
-property of Section~\ref{sec:records} applies.
-
-By~\eqref{eq:heavy} the fraction on the right of~\eqref{eq:double}
-is therefore at most
-\[
- 2^{34}\max_{a\in H}\frac{u^2\mu_a}{r_a^2}
- \le\frac{2^{34}(1+\tau)D^\tau}{\sigma\widehat F}
- \le D^\theta\le 2^J .
-\]
-Here we used the second cap in~\eqref{eq:two-caps},
-\(\mu_a=\widehat W_a(U)/(q(H)\widehat F_*)\), and
-\(2^{34}(1+\tau)\le\sigma C_0\). The outer weights
-\(P_i(x)Q_\ell(y)\) sum to one. Hence after the two switches every
-starting label gives a density \(f\) with
-\(\norm f_2^2\le\norm f_\infty\E_\mu f\le2^J\).
-
-This is exactly the initial norm estimate needed for the descending
-induction in Lemma~\ref{lem:side}, including \(J=0\).
-Reversibility of the two new switches justifies the same approach
-from the right. The center comparison in Lemma~\ref{lem:window}
-needs only \(\nu(H)\ge1/2\), so it gives the same pointwise lower
-bound. Lemma~\ref{lem:coupling} and the rerouting of
-Section~\ref{sec:rerouting} now apply. Indeed \(q_i<\sigma\le q(H)\)
-leaves at least two labels, and \(r_i\ge R\) leaves an owned arc
-in every middle gap. The resulting contradiction proves
-\eqref{eq:all-score} and Theorem~\ref{thm:full}.
 
 \section{Applications under a single failure}\label{sec:fault}
 
@@ -1144,8 +999,9 @@ without failures. Splitting the vertices of one shortest path lets us
 handle vertex failures in the same subgraph.
 
 \begin{corollary}\label{cor:fault}
-For fixed vertices \(s,t\) there is a spanning subgraph with
-\(O(n^{3/2-\gamma/2})\) arcs that preserves \(d(s,t)\) exactly
+For fixed vertices \(s,t\) in a nonnegatively weighted digraph
+there is a spanning subgraph with
+\(O(n^{3/2-\gamma})\) arcs that preserves \(d(s,t)\) exactly
 with no failure and after deletion of any one arc or any one vertex
 other than \(s,t\). Each distance is compared with the distance in
 \(G\) after the same deletion.
@@ -1174,28 +1030,37 @@ replacement path, since these prefix and suffix segments are shortest
 even in \(G\).
 
 There are at most \(2n-3\) relevant failures and at most \(2n\)
-auxiliary vertices. Apply Theorem~\ref{thm:full} once to the set of
+auxiliary vertices. If the auxiliary demand set is empty, retain
+just \(P\); otherwise use~\eqref{eq:global} for the set of
 auxiliary pairs, project the preserver back and add \(P\).
+For \(N\) vertices and \(O(N)\) demands the second term in
+\eqref{eq:global} is \(O(N^{1-2\gamma}N^{1/2+\gamma})\).
 This gives the claimed bound. Unreachable distances remain infinite
 by subgraph inclusion.
 \end{proof}
 
 \subsection{Minimum-cost common independent sets}\label{sec:matroid}
 
-Liu~\cite[Theorems~1.1 and 1.2]{liu26} obtained size bounds of
-\(O(k^{3/2})\) for weighted matroid intersection and \(O(n^{3/2})\)
-for rooted arborescences under one deletion. We apply
-Theorem~\ref{thm:full} to Liu's split exchange graph. Scalar costs
-suffice because we only need the retained labels to contain an
-optimum. We make no assertion about the number of replacements,
-preprocessing time or reporting time.
+Liu~\cite[Lemma~2.1, Section~3, and Theorems~1.1, 1.2, and~5.1]{liu26}
+obtained size bounds of \(O(k^{3/2})\) for weighted matroid intersection
+and \(O(n^{3/2})\) for rooted arborescences under one deletion, giving
+the exchange argument, the split graph, and the explicit reduction
+\(A(n)\le n-1+D_{\mathrm{Liu}}(2n-2,n-1)\) in terms of the directed
+preserver size function. We include the self-contained exchange proof
+here and obtain the arborescence exponent by direct substitution of
+Theorem~\ref{thm:full} into Liu's split exchange graph. Scalar costs
+suffice because we only need the retained labels to contain some
+optimum even when labels repeat; the improvement is in retained size
+only, and the additional oracle, minimum-replacement, preprocessing,
+and reporting guarantees of~\cite{liu26} do not follow from this
+adaptation.
 
 \begin{corollary}\label{cor:matroid}
 Let two matroids on a finite set \(E\) with real costs admit a common
 independent set of size \(k\ge1\). One can retain
-\(O(k^{3/2-\gamma/2})\) elements containing a minimum-cost such set
+\(O(k^{3/2-\gamma})\) elements containing a minimum-cost such set
 before and after any single element deletion, whenever feasible.
-In particular, \(O(n^{3/2-\gamma/2})\) arcs suffice for minimum-cost
+In particular, \(O(n^{3/2-\gamma})\) arcs suffice for minimum-cost
 spanning arborescences from a fixed root under one arc deletion.
 \end{corollary}
 
@@ -1208,15 +1073,19 @@ Loops are allowed.
 
 \emph{Cycles and deletions.}
 For a simple directed cycle \(C\) of \(t\) arcs, average the incidence
-vectors of the \(t\) first-matroid exchanges along \(C\). The resulting
+vectors of the \(t\) first-matroid bases obtained by these
+individual exchanges. The resulting
 vector \(x\) is also the average for the second matroid, since the
 tails and heads form the same multiset. Thus \(x\) is a convex
-combination of common bases by matroid intersection~\cite{edmonds70}.
+combination of common bases by the matroid intersection polytope
+theorem~\cite{edmonds}.
 
-For completeness, consider \(x\ge0\), \(x(E)=k\) and
-\(x(S)\le r_j(S)\) for both rank functions and all \(S\subseteq E\).
-At a vertex of this polytope the tight rank rows span on the positive
-support. For each matroid the tight sets are closed under union and
+Here is the integrality argument. The average \(x\) lies in the
+bounded polytope defined by \(y\ge0\), \(y(E)=k\) and
+\(y(S)\le r_j(S)\) for both rank functions and all \(S\subseteq E\).
+At a vertex \(y\) the tight rank rows span on the positive support,
+since the other active constraints fix zero coordinates.
+For each matroid the tight sets are closed under union and
 intersection by submodularity. Take a maximal chain from
 \(\varnothing\) to \(E\) among them. Every tight set is a union of
 successive differences of the chain, since a set splitting a difference
@@ -1225,8 +1094,11 @@ the lower one. The two resulting partitions therefore still give
 spanning rows, with integral block sums. View positive coordinates as
 edges between their two blocks in a bipartite multigraph. A cycle
 would give an alternating dependence among columns, so this is a
-forest. Removing leaves proves integrality, hence every vertex is a
-common basis vector.
+forest. Each leaf fixes its incident coordinate to an integer.
+Removing it and subtracting this value from the opposite block sum
+proves integrality by induction. Singleton rank inequalities give
+\(y_e\le1\), so each vertex is a common basis vector. This gives
+the claimed decomposition of \(x\).
 
 The average excess cost at \(x\) over \(B\) is \(c(C)/t\), so cycles
 have nonnegative cost. For \(f\) on \(C\), the bases omitting \(f\)
@@ -1236,9 +1108,11 @@ so one omitting \(f\) has excess at most \(c(C)\). It uses only
 
 Conversely, given a common basis \(J\) omitting \(f\in B\), in each
 matroid match \(J\setminus B\) bijectively to exchangeable elements
-of \(B\setminus J\). Hall's condition holds since the neighbors of
-any subset together with \(B\cap J\) span that subset by the
-fundamental circuits, and \(J\) is independent. Pairing the two
+of \(B\setminus J\). For \(S\subseteq J\setminus B\), its neighbors
+\(N(S)\) together with \(B\cap J\) span \(S\) by the fundamental
+circuits of the elements of \(S\) with respect to \(B\).
+Independence of \(S\cup(B\cap J)\) gives \(|N(S)|\ge|S|\).
+Hall's theorem gives the matching. Pairing the two
 matches for each label gives disjoint cycles covering \(B\setminus J\)
 of total cost \(c(J)-c(B)\). The cycle through \(f\) costs at most
 this much. Thus a cheapest cycle through \(f\), when one exists,
@@ -1251,9 +1125,11 @@ There are no negative cycles. Distances \(d\) from a new source with
 zero-cost arcs to all vertices give nonnegative lengths
 \(w(x,y)+d(x)-d(y)\) for every arc of cost \(w(x,y)\), without
 changing the shortest paths. Discard the source. Apply
-Theorem~\ref{thm:full} to the \(k\) pairs \((f^+,f^-)\) on \(2k\)
+\eqref{eq:global} to the \(k\) pairs \((f^+,f^-)\) on \(2k\)
 vertices. A simple shortest path for a reachable pair projects to
-a cheapest cycle through \(f\). Keep \(B\) and the labels of all
+a cheapest cycle through \(f\), since each internal minus copy must
+be followed by its plus copy, and every simple cycle through \(f\)
+lifts to such a path. Keep \(B\) and the labels of all
 retained exchange arcs. Deletions outside \(B\) leave \(B\) intact.
 
 For arborescences, discard loops and arcs into the root, and take
@@ -1263,43 +1139,48 @@ exactly the rooted spanning arborescences. For \(n=1\) or an initially
 infeasible instance, no arcs are needed.
 \end{proof}
 
-\section*{Formalization}
+\section*{Scope of the verification}
 
-The companion archive contains Lean~4 proofs of
-Theorem~\ref{thm:main}, Corollary~\ref{cor:roundtrip},
-Proposition~\ref{prop:extremal} and Lemmas~\ref{lem:restriction}--\ref{lem:coupling}.
-It uses vertex potentials for the rerouting contradiction and the
-original lengths for both distance conclusions. The proof map in
-\texttt{SCOPE.md} describes the precise statements. The stronger
-estimate from~\eqref{eq:tangent}, Theorem~\ref{thm:full} and
-Corollaries~\ref{cor:fault} and~\ref{cor:matroid} have analytic proofs only.
+The general bounds and reductions have analytic proofs above.
+The accompanying Python program uses integer and rational arithmetic
+to check the exponent comparisons, the constants in the entropy
+argument using enclosures for logarithms, and the switch estimates
+at the first \(1100\) scales and by an affine inequality thereafter.
+It tests ownership and the anchored diameter inequality on small
+digraphs and a longer bidirected path. Other finite examples test
+the restriction and clipping estimates, the two-contact calculation
+and the completion of a subprobability.
+
+In a layered example with sixteen labels, the program enumerates
+all \(4096\) cyclic triples, checks the three pair marginals and
+recomputes every arc load, including those in the unchanged gap.
+The example allows tied shortest walks. It tests the coupling
+identity independently of the uniqueness contradiction.
+Further finite checks cover signed distances, roundtrips, detours
+and exchange cycles. These computations do not prove the universal
+claims.
 
 \section*{Author contributions and AI disclosure}
 
-Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean~4 formalization, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{99}
 \raggedright
 
-\bibitem{bodwin17}
+\bibitem{bodwin}
 Greg Bodwin.
-Linear size distance preservers.
-In \emph{Proceedings of the 2017 Annual ACM--SIAM Symposium
-on Discrete Algorithms} (SODA), pp.~600--615, 2017.
-\doi{10.1137/1.9781611974782.39}.
-See also \emph{New results on linear size distance preservers},
-\emph{SIAM Journal on Computing}, 50(2), 662--673, 2021. \doi{10.1137/19M123662X}.
-Numbering follows
-\href{https://arxiv.org/abs/1605.01106v4}{arXiv:1605.01106v4}.
+New results on linear size distance preservers.
+\emph{SIAM Journal on Computing}, 50(2), 662--673, 2021.
+\doi{10.1137/19M123662X}.
+Numbering follows \href{https://arxiv.org/abs/1605.01106v4}{arXiv:1605.01106}.
 
-\bibitem{bodwin19}
+\bibitem{bodwinflow}
 Greg Bodwin.
 On the structure of unique shortest paths in graphs.
-In \emph{Proceedings of the 2019 Annual ACM--SIAM Symposium
+In \emph{Proceedings of the Thirtieth Annual ACM--SIAM Symposium
 on Discrete Algorithms} (SODA), pp.~2071--2089, 2019.
 \doi{10.1137/1.9781611975482.125}.
-Section numbers refer to
-\href{https://arxiv.org/abs/1804.09745v3}{arXiv:1804.09745v3}.
+Full text \href{https://arxiv.org/abs/1804.09745v3}{arXiv:1804.09745}.
 
 \bibitem{bgpv17}
 Greg Bodwin, Fabrizio Grandoni, Merav Parter and Virginia Vassilevska Williams.
@@ -1307,20 +1188,14 @@ Preserving distances in very faulty graphs.
 In \emph{44th International Colloquium on Automata, Languages, and
 Programming} (ICALP), LIPIcs 80, pp.~73:1--73:14, 2017.
 \doi{10.4230/LIPIcs.ICALP.2017.73}.
-Full version \href{https://arxiv.org/abs/1703.10293v1}{arXiv:1703.10293v1}.
+Full text \href{https://arxiv.org/abs/1703.10293v1}{arXiv:1703.10293}.
 
-\bibitem{bht23}
+\bibitem{bht}
 Greg Bodwin, Gary Hoppenworth and Ohad Trabelsi.
 Bridge girth: a unifying notion in network design.
 In \emph{64th IEEE Symposium on Foundations of Computer Science}
 (FOCS), pp.~600--648, 2023. \doi{10.1109/FOCS57990.2023.00043}.
-Numbering follows \href{https://arxiv.org/abs/2212.11944v4}{arXiv:2212.11944v4}.
-
-\bibitem{ce05}
-Don Coppersmith and Michael Elkin.
-Sparse source-wise and pair-wise distance preservers.
-In \emph{Proceedings of the Sixteenth Annual ACM--SIAM Symposium on
-Discrete Algorithms} (SODA), pp.~660--669, 2005.
+Numbering follows \href{https://arxiv.org/abs/2212.11944v4}{arXiv:2212.11944}.
 
 \bibitem{ce06}
 Don Coppersmith and Michael Elkin.
@@ -1328,36 +1203,37 @@ Sparse sourcewise and pairwise distance preservers.
 \emph{SIAM Journal on Discrete Mathematics}, 20(2), 463--501, 2006.
 \doi{10.1137/050630696}.
 
-\bibitem{edmonds70}
+\bibitem{edmonds}
 Jack Edmonds.
 Submodular functions, matroids, and certain polyhedra.
-In \emph{Combinatorial Structures and Their Applications},
-pp.~69--87, 1970.
+Reprinted in \emph{Combinatorial Optimization --- Eureka, You Shrink!},
+Lecture Notes in Computer Science 2570, pp.~11--26, 2003.
+\doi{10.1007/3-540-36478-1_2}.
 
-\bibitem{gp26}
+\bibitem{gp}
 Naomi Green-Maimon and Merav Parter.
 Distance preservers of nearly conjectured size.
-Preprint, 2026. \href{https://arxiv.org/abs/2612.23379v1}{arXiv:2612.23379v1}.
+Preprint, 2026. \href{https://arxiv.org/abs/2612.23379v1}{arXiv:2612.23379}.
 
-\bibitem{hxx25}
+\bibitem{hxx}
 Gary Hoppenworth, Yinzhan Xu and Zixuan Xu.
 New separations and reductions for directed hopsets and preservers.
 In \emph{Proceedings of the 2025 Annual ACM--SIAM Symposium on
 Discrete Algorithms} (SODA), pp.~4405--4443, 2025.
 \doi{10.1137/1.9781611978322.150}.
-Theorem numbers refer to
-\href{https://arxiv.org/abs/2411.08151v2}{arXiv:2411.08151v2}.
+Numbering follows \href{https://arxiv.org/abs/2411.08151v2}{arXiv:2411.08151}.
 
 \bibitem{liu26}
 Yilin Liu.
 Exact minimum-cost arborescences under a single arc failure.
 Preprint, November 19, 2026.
-\href{https://hexagonmath.org/2611.00665v1}{hexagon:2611.00665v1}.
+\href{https://hexagonmath.org/2611.00665v1}{Hexagon 2611.00665}.
 
-\bibitem{patel20}
-Shyamal Patel.
-\href{https://repository.gatech.edu/server/api/core/bitstreams/9e861f50-53ac-4b36-9c45-9b6838314700/content}{\emph{Identity-Free Set Systems}}.
-Research capstone project, Georgia Tech, 2020.
+\bibitem{pwlower}
+Qian Peng and Peiwei Wu.
+A superlinear lower bound for unweighted directed distance preservers
+with \(\lfloor\sqrt n\rfloor\) pairs.
+Preprint, December 31, 2026. \doi{10.5281/zenodo.25830058}.
 
 \end{thebibliography}
 \end{document}

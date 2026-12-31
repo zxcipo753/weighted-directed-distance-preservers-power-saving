@@ -1,7 +1,9 @@
-cff-version: 1.2.0
+cff-version: "1.2.0"
 type: software
-message: "Please cite this work when using the verification software."
+message: "Please cite the accompanying preprint when using the results or the verification program."
 title: "A Power Saving for Exact Distance Preservers in Weighted Directed Graphs"
+version: "1.1.0"
+date-released: "2026-12-28"
 authors:
   - family-names: Peng
     given-names: Qian
@@ -10,10 +12,33 @@ authors:
   - family-names: Wu
     given-names: Peiwei
     orcid: "https://orcid.org/0009-0008-3096-1669"
-date-released: "2026-12-28"
 license: CC-BY-4.0
+repository-code: "https://github.com/zxcipo753/weighted-directed-distance-preservers-power-saving"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25700455"
+    description: "Zenodo concept DOI for all versions of the preprint."
 keywords:
   - distance preservers
   - weighted directed graphs
   - shortest paths
+  - graph sparsification
+  - relative entropy
   - exact arithmetic
+preferred-citation:
+  type: generic
+  title: "A Power Saving for Exact Distance Preservers in Weighted Directed Graphs"
+  authors:
+    - family-names: Peng
+      given-names: Qian
+      email: qianpeng@student.unimelb.edu.au
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+  publisher:
+    name: Zenodo
+  year: 2026
+  version: "1.1.0"
+  date-released: "2026-12-28"
+  url: "https://doi.org/10.5281/zenodo.25700455"
