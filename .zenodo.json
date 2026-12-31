@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-28",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -14,7 +14,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "First released on 2026-12-28 (v1 DOI: 10.5281/zenodo.25700456); expanded on 2026-12-31 with the sparse-regime bound O(n + (np)^{3/4}) and sharpened explicit exponent 2^{-65536}.<p>For p prescribed ordered pairs in an n-vertex weighted digraph, the sparse bound holds for 1 ≤ p ≤ n. In particular, O(n<sup>9/8</sup>) arcs suffice at p = ⌊√n⌋. The proof uses the opposite orders of common records on two shortest paths to find a smaller set of anchors in roundtrip distance.</p><p>For √n ≤ p ≤ n², put D = n/√p and γ = 2<sup>−65536</sup>. Truncated relative entropy and a cyclic coupling of three windows give O(n√p / D<sup>2γ</sup>) arcs, hence O(n<sup>3/2−γ</sup>) at p = n. Both bounds apply to every inclusion-minimal exact preserver. Applications include a fixed distance under one arc or vertex failure and minimum-cost matroid intersection under one element deletion.</p>",
+  "description": "First released on 2026-12-28 (v1 DOI: 10.5281/zenodo.25700456); expanded on 2026-12-31 with the sparse-regime bound O(n + (np)^{3/4}) and sharpened explicit exponent 2^{-65536}.<p>For p prescribed ordered pairs in an n-vertex weighted digraph, the sparse bound holds for 1 ≤ p ≤ n. In particular, O(n<sup>9/8</sup>) arcs suffice at p = ⌊√n⌋. The proof uses the opposite orders of common records on two shortest paths to find a smaller set of anchors in roundtrip distance.</p><p>For √n ≤ p ≤ n², put D = n/√p and γ = 2<sup>−65536</sup>. Truncated relative entropy and a cyclic coupling of three windows give O(n√p / D<sup>2γ</sup>) arcs, hence O(n<sup>3/2−γ</sup>) at p = n. Both bounds apply to every inclusion-minimal exact preserver. Applications include a fixed distance under one arc or vertex failure and minimum-cost matroid intersection under one element deletion.</p><p>An accompanying Lean 4 archive formalizes the numbered theorem, eight lemmas, and four corollaries of the manuscript, with the correspondence and verification boundary documented in SCOPE.md.</p>",
   "access_right": "open",
   "license": "cc-by-4.0",
   "language": "eng",
@@ -27,7 +27,12 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "10.5281/zenodo.25704866",
+      "identifier": "10.5281/zenodo.25700455",
+      "relation": "isVersionOf",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25846638",
       "relation": "isNewVersionOf",
       "scheme": "doi"
     },

@@ -48,7 +48,19 @@ The program uses only the Python standard library, with assertions enabled. It n
 | Signed distances | All 4,096 loopless three-vertex graphs with arcs absent or of length −1, 0 or 1, plus a multigraph with two negative-cycle components |
 | Single failures | 30,780 distance comparisons and exhaustive deletion and cost tests on four selected pairs of binary matroids |
 
-The general diameter argument, entropy selection, distribution bounds and rerouting contradiction are analytic. The finite tests do not exhaust demand families or prove the asymptotic results.
+The general diameter argument, entropy selection, distribution bounds and rerouting contradiction are proved in the manuscript and formalized in the accompanying Lean 4 archive. The finite tests do not exhaust demand families or prove the asymptotic results.
+
+## Lean 4 formalization
+
+The accompanying release archive `weighted-directed-distance-preservers-power-saving-lean4-v111.tar.gz` formalizes the numbered theorem, eight lemmas, and four corollaries of the manuscript (Theorem 1, Lemmas 2–9, and Corollaries 10–13) under the namespace `Preservers`, using Lean 4.35.0 and Mathlib. Its `SCOPE.md` maps each numbered result to its Lean declarations and records the verification boundary: Corollary 13 is proved in Lean by a direct exchange argument in place of the manuscript's polyhedral decomposition, and the unnumbered literature discussion, the separate undirected remark, the finite Python checks in `verify.py`, and the polyhedral proof variant lie outside the formalized scope.
+
+Because the archive unpacks directly into the current directory, extract it into a fresh subdirectory before checking its checksums and stored audit:
+
+~~~sh
+mkdir -p lean4 && tar -xzf weighted-directed-distance-preservers-power-saving-lean4-v111.tar.gz -C lean4 && (cd lean4 && shasum -a 256 -c SHA256SUMS && python3 -W error -IB audit.py && python3 -W error -IBO audit.py)
+~~~
+
+Running `bash replay.sh` inside a working copy reproduces a full Lean 4.35.0 kernel and Nanoda check from source.
 
 ## License
 

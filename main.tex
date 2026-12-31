@@ -1160,9 +1160,39 @@ Further finite checks cover signed distances, roundtrips, detours
 and exchange cycles. These computations do not prove the universal
 claims.
 
+\section*{Formalization}
+
+The accompanying Lean~4 archive
+\texttt{weighted-\allowbreak directed-\allowbreak distance-\allowbreak preservers-\allowbreak power-\allowbreak saving-\allowbreak lean4-\allowbreak v111.tar.gz}
+formalizes the numbered theorem, eight lemmas, and four corollaries
+of this manuscript (Theorem~\ref{thm:full},
+Lemmas~\ref{lem:records}--\ref{lem:cycle}, and
+Corollaries~\ref{cor:real}--\ref{cor:matroid}) in the namespace
+\texttt{Preservers}, using Lean~4.35.0 and Mathlib.
+The file \texttt{SCOPE.md} inside the archive maps each numbered
+statement to its Lean declarations and documents the verification
+boundary. In particular, the formal proof of Corollary~\ref{cor:matroid}
+replaces the manuscript's polyhedral decomposition by a direct
+exchange argument, and the unnumbered literature discussion, the
+separate undirected observation, the finite Python checks in
+\texttt{verify.py}, and the polyhedral proof variant lie outside the
+formalized scope.
+
+Because the archive extracts files directly into the target directory,
+unpack it into a fresh subdirectory before checking the checksums and
+the stored proof audit:
+\begin{quote}\scriptsize\ttfamily
+mkdir -p lean4 \&\& \textbackslash\\
+\hspace*{1em}tar -xzf weighted-directed-distance-preservers-power-saving-lean4-v111.tar.gz -C lean4 \&\& \textbackslash\\
+\hspace*{1em}(cd lean4 \&\& shasum -a 256 -c SHA256SUMS \&\& \textbackslash\\
+\hspace*{1.5em}python3 -W error -IB audit.py \&\& python3 -W error -IBO audit.py)
+\end{quote}
+Running \texttt{bash replay.sh} inside a working copy reproduces a
+full Lean~4.35.0 kernel and Nanoda check from source.
+
 \section*{Author contributions and AI disclosure}
 
-Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{99}
 \raggedright
