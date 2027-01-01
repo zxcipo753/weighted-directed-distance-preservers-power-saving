@@ -1,67 +1,76 @@
 # A Power Saving for Exact Distance Preservers in Weighted Directed Graphs
 
-[Qian Peng](https://orcid.org/0009-0009-2486-2485) and [Peiwei Wu](https://orcid.org/0009-0008-3096-1669)  
+Qian Peng and Peiwei Wu  
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-First released December 28, 2026 · Expanded December 31, 2026
+[Paper](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Citation](CITATION.cff) · [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25700455)
 
-[Manuscript source](main.tex) · [Verification program](verify.py) · [Citation](CITATION.cff) · [Zenodo record for all versions](https://doi.org/10.5281/zenodo.25700455)
+[First released December 28, 2026](https://doi.org/10.5281/zenodo.25700456). The [December 31 expansion](https://doi.org/10.5281/zenodo.25855520) gives the diameter and entropy bounds. The January 1, 2027 expansion (v1.2.0) adds Theorem A and Lemma A.1.
 
 ## Bounds
 
-Let $p$ distinct ordered pairs be specified in an $n$-vertex digraph with nonnegative real arc lengths. Every inclusion-minimal spanning subgraph preserving their distances exactly satisfies both applicable bounds below. Unreachable pairs, zero lengths, loops and parallel arcs are allowed.
+Let $G$ be a directed multigraph on $n\ge 1$ vertices with nonnegative real arc lengths. Specify $p$ distinct ordered pairs. A preserver is a spanning subgraph with the same shortest-walk distances on those pairs, including $+\infty$ when a target is unreachable. Each bound below holds for the number $m$ of arcs in **every inclusion-minimal exact preserver**. Loops, parallel arcs, zero lengths and diagonal pairs are allowed. For $p=0$ we have $m=0$.
 
-| Number of pairs | Upper bound on arcs | Example |
+| Demand range | Bound on the number of arcs | Result |
 | --- | --- | --- |
-| $1\le p\le n$ | $O(n+(np)^{3/4})$ | $O(n^{9/8})$ at $p=\lfloor\sqrt n\rfloor$ |
-| $\sqrt n\le p\le n^2$ | $O(n\sqrt p / D^{2\gamma})$ | $O(n^{3/2-\gamma})$ at $p=n$ |
+| $p\le K\sqrt n$, real $K\ge1$ | $m\le 2^{130}K n^{75/68}$ | Theorem A (1) |
+| $1\le p\le n^2$ | $m\le 2^{130}nD$ | Theorem A (2) |
+| $p\le n$ | $O(n+n^{2/3}p^{5/6}+n^{7/9}p^{2/3})$ | Theorem A (3) |
+| $1\le p\le n^2$ | $m\le64\max\{n,(np)^{3/4},p\sqrt n\}$ | Theorem 1 (4) |
+| $\sqrt n\le p\le n^2$ | $m\le8n\sqrt p\,\Delta^{-2\gamma}$ | Theorem 1 (5) |
 
-Here $D=n/\sqrt p$ and $\gamma=2^{-65536}$. The exponent on $D$ is $2\gamma=2^{-65535}$. Since $D\ge1$, this also gives $O(n^{1-\gamma}p^{(1+\gamma)/2})$. The gain at linear demand is asymptotic. The optimal exponent there remains open.
+For Theorem A, set $A_j=3-2^{1-j}$ and $B_j=5-(j+2)2^{1-j}$ for each positive integer $j$. Then
 
-The first proof gives the finite bound $64\max\{n,(np)^{3/4},p\sqrt n\}$ for every pair count. For $p\le n$ its last term is at most $(np)^{3/4}$. For $p=\Theta(n^a)$ with $1/3<a<1$, the gain in the exponent over Bodwin's weighted directed bound is $(3a-1)/12$. In unit-length digraphs the gain over the Hoppenworth–Xu–Xu bound is $(1-a)/12$ before logarithmic factors.
+$$
+D=\max\left\{1,\sup_{j\ge1}\left(\frac{p^{A_j}}{n}\right)^{1/B_j}\right\}.
+$$
 
-## Reading the proofs
+At $p=\sqrt n$ the fourth term attains the supremum and $D=n^{7/68}$. This gives the exponent $75/68$, saving $13/204$ over [Bodwin's weighted directed bound](https://doi.org/10.1137/19M123662X) at this demand size and $3/136$ over the $9/8$ exponent in (4). For $p=\Theta(n^a)$ with fixed $1/3<a<1$, even (3) saves a power over $(np)^{3/4}$.
 
-- Sections 2 and 3 assign each arc to its earliest selected path. Two paths see their shared records in opposite orders. Comparing the two routes from nearby anchors bounds the roundtrip diameter of subsequent meetings. A shorter interval of meetings then contradicts the choice of anchors.
-- Sections 4–7 select a path distribution by truncated relative entropy. Two contacts limit the concentration from a single starting path. A cyclic coupling across three windows restores each demand and every aggregate arc load. All switches remain in the walks, including those discarded when estimating concentration.
-- Sections 8 and 9 treat arbitrary real lengths with extended walk distances, undirected graphs, roundtrips, the lower-bound gap, and applications to single failures and weighted matroid intersection.
+Theorem 1 uses $\Delta=n/\sqrt p$ and $\gamma=2^{-65536}$. In particular, (5) gives $8n^{3/2-\gamma}$ at $p=n$. The saving at linear demand is asymptotic. The optimal exponent remains open.
 
-The [first release](https://doi.org/10.5281/zenodo.25700456) and the [preceding deposit](https://doi.org/10.5281/zenodo.25704866) give a fixed power saving in the middle range. At $p=n$ the earlier explicit saving on the exponent of $n$ was $2^{-7200(2^{1142}+1)}/24$. The expansion gives the sparse bound and replaces that saving by $2^{-65536}$. The manuscript contains the proofs in full.
+## Reading the proof
+
+- **Sections 2–3.** Assign each arc to the earliest chosen shortest path that uses it. Two paths read their common records in opposite orders. Measuring the roundtrip distance between their anchors bounds the span of later meetings and gives (4).
+- **Section 4.** Group the paths in order of increasing anchor diameter. A cut leaves many labels on both sides at the same vertices. The earlier labels form disjoint triples. Holding one label fixed through two changes of partners gives many distinct vertices with that label. The later labels bound the total number of vertices in the same balls. Summing the multiplicity bound proves (1)–(3).
+- **Sections 5–8.** Truncated relative entropy selects a distribution on paths. A cyclic coupling of three windows of switches restores the endpoints and preserves every aggregate arc load, contradicting uniqueness if (5) fails.
+- **Sections 9–10.** The paper treats signed lengths, undirected edges, roundtrips, lower bounds, single failures and weighted matroid intersection.
+
+## What is verified
+
+The [Lean 4 archive](weighted-directed-distance-preservers-power-saving-lean4-v111.tar.gz) is unchanged from v1.1.1. It covers the **v1.1.1 statements** numbered 1–13, including the $O(n+(np)^{3/4})$ bound for $p\le n$, the entropy bound and the structural theorems. Its scope guide maps the statements to declarations. The archive cites the v1.1.0 source of those statements. They keep the same numbering in this manuscript.
+
+The new **v1.2.0 multiscale disjoint-triple results**, Theorem A and Lemma A.1, include the $O(n^{75/68})$ and general-demand bounds. They are proved analytically and checked on finite models in [verify.py](verify.py). They are outside the scope of the Lean 4 archive. The finite computations test individual steps of the proof. The induction for arbitrary tables is analytic.
 
 ## Reproducing the finite checks
 
-From this directory, run the following command with Python 3.9 or later.
+Run the following command with Python 3.8 or later. The program uses only the standard library and generates all inputs locally.
 
 ~~~sh
 python3 -I -B -W error verify.py
 ~~~
 
-The program uses only the Python standard library, with assertions enabled. It needs no data files, network access or build step. All numerical comparisons use integers or rational numbers. A successful run ends with **PASS (finite checks only)**.
+The last line of a successful run is **PASS (finite checks only)**.
 
-| Check | Scope |
+| Test | Coverage |
 | --- | --- |
-| Constants | Exponent identities, rational enclosures for the logarithms, the first 1,100 scales, and the affine inequality for every larger scale |
-| Ownership and diameter | All 4,096 loopless labeled unit digraphs on four vertices and all 4,096 loopless three-vertex graphs with each arc absent or of length 0, 1 or 2, using specified demand orders. A bidirected spine brings the total to 1,207 same-side anchor tests. |
-| Ties and roundtrips | 160 seeded multigraphs and one example with tied parallel arcs, a loop and an unreachable vertex |
-| Selection and switches | Rescaled restriction examples, 16 clipped entropy comparisons, completion under a density cap, cascading deletions across two intervals, two ordered contacts in both directions and 69 one-step filtering tests |
-| Cyclic coupling | A 16-label layered example with tied routes. All 4,096 triples, three pair marginals and 400 directed arc loads are checked, including the unchanged gap. |
-| Signed distances | All 4,096 loopless three-vertex graphs with arcs absent or of length −1, 0 or 1, plus a multigraph with two negative-cycle components |
-| Single failures | 30,780 distance comparisons and exhaustive deletion and cost tests on four selected pairs of binary matroids |
+| Product and scale bounds | Partial sums through index 200, 2,628 parameter pairs in logarithmic coordinates, 30 rounding cases, 13,548 batch patterns and 697 scale profiles |
+| Disjoint triples | 3,072 restrictions and bin schedules on five labels, complete triple systems, cascading deletions and six directed cube models. The two-move tests check 221,008 oriented keys in total, counting each choice of a fixed label within a key. |
+| Nested balls | 90 transitions in cube products, with finite and infinite diameter thresholds. The examples use local thresholds and the elementary cubic bound from triple uniqueness. |
+| Ownership and anchors | All 4,096 loopless unit digraphs on four labeled vertices and all 4,096 three-vertex digraphs with each nonloop arc absent or of length 0, 1 or 2. The two sets of checks use specified demand orders. Other inputs test ties, loops, parallel arcs, disconnected components and a bidirected path. |
+| Minimality | All 4,096 combinations of a three-vertex loopless unit digraph and a subset of its six non-diagonal demands |
+| Entropy and switches | Rational logarithm enclosures, the first 1,100 scales and the affine estimate for the tail, 16 clipping comparisons, two ordered contacts in both directions and 69 filtering tests |
+| Cyclic coupling | All 4,096 triples in a 16-label example, the three pair marginals and 400 directed arc loads, including the unchanged gap |
+| Signed lengths and failures | All 4,096 loopless three-vertex graphs with arcs absent or of length −1, 0 or 1, a multigraph with two negative-cycle components, 30,780 comparisons under a single failure and deletion tests on four pairs of binary matroids |
 
-The general diameter argument, entropy selection, distribution bounds and rerouting contradiction are proved in the manuscript and formalized in the accompanying Lean 4 archive. The finite tests do not exhaust demand families or prove the asymptotic results.
-
-## Lean 4 formalization
-
-The accompanying release archive `weighted-directed-distance-preservers-power-saving-lean4-v111.tar.gz` formalizes the numbered theorem, eight lemmas, and four corollaries of the manuscript (Theorem 1, Lemmas 2–9, and Corollaries 10–13) under the namespace `Preservers`, using Lean 4.35.0 and Mathlib. Its `SCOPE.md` maps each numbered result to its Lean declarations and records the verification boundary: Corollary 13 is proved in Lean by a direct exchange argument in place of the manuscript's polyhedral decomposition, and the unnumbered literature discussion, the separate undirected remark, the finite Python checks in `verify.py`, and the polyhedral proof variant lie outside the formalized scope.
-
-Because the archive unpacks directly into the current directory, extract it into a fresh subdirectory before checking its checksums and stored audit:
+To compile the paper, run the following command in the same directory.
 
 ~~~sh
-mkdir -p lean4 && tar -xzf weighted-directed-distance-preservers-power-saving-lean4-v111.tar.gz -C lean4 && (cd lean4 && shasum -a 256 -c SHA256SUMS && python3 -W error -IB audit.py && python3 -W error -IBO audit.py)
+tectonic main.tex
 ~~~
 
-Running `bash replay.sh` inside a working copy reproduces a full Lean 4.35.0 kernel and Nanoda check from source.
+The [checksums](SHA256SUMS.txt) cover the manuscript, PDF, metadata, program, license and unchanged Lean archive.
 
 ## License
 
-[Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+The preprint is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The software carries the [MIT license](LICENSE).

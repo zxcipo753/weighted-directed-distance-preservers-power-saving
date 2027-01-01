@@ -2,7 +2,7 @@ cff-version: "1.2.0"
 type: software
 message: "Please cite the accompanying preprint when using the results or the verification program."
 title: "A Power Saving for Exact Distance Preservers in Weighted Directed Graphs"
-version: "1.1.1"
+version: "1.2.0"
 date-released: "2026-12-28"
 authors:
   - family-names: Peng
@@ -12,7 +12,7 @@ authors:
   - family-names: Wu
     given-names: Peiwei
     orcid: "https://orcid.org/0009-0008-3096-1669"
-license: CC-BY-4.0
+license: MIT
 repository-code: "https://github.com/zxcipo753/weighted-directed-distance-preservers-power-saving"
 identifiers:
   - type: doi
@@ -38,7 +38,8 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0008-3096-1669"
   publisher:
     name: Zenodo
+  license: CC-BY-4.0
   year: 2026
-  version: "1.1.1"
+  version: "1.2.0"
   date-released: "2026-12-28"
   url: "https://doi.org/10.5281/zenodo.25700455"

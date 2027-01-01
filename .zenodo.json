@@ -3,18 +3,20 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-28",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "creators": [
     {
       "name": "Peng, Qian",
-      "orcid": "0009-0009-2486-2485"
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
     },
     {
       "name": "Wu, Peiwei",
-      "orcid": "0009-0008-3096-1669"
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
     }
   ],
-  "description": "First released on 2026-12-28 (v1 DOI: 10.5281/zenodo.25700456); expanded on 2026-12-31 with the sparse-regime bound O(n + (np)^{3/4}) and sharpened explicit exponent 2^{-65536}.<p>For p prescribed ordered pairs in an n-vertex weighted digraph, the sparse bound holds for 1 ≤ p ≤ n. In particular, O(n<sup>9/8</sup>) arcs suffice at p = ⌊√n⌋. The proof uses the opposite orders of common records on two shortest paths to find a smaller set of anchors in roundtrip distance.</p><p>For √n ≤ p ≤ n², put D = n/√p and γ = 2<sup>−65536</sup>. Truncated relative entropy and a cyclic coupling of three windows give O(n√p / D<sup>2γ</sup>) arcs, hence O(n<sup>3/2−γ</sup>) at p = n. Both bounds apply to every inclusion-minimal exact preserver. Applications include a fixed distance under one arc or vertex failure and minimum-cost matroid intersection under one element deletion.</p><p>An accompanying Lean 4 archive formalizes the numbered theorem, eight lemmas, and four corollaries of the manuscript, with the correspondence and verification boundary documented in SCOPE.md.</p>",
+  "description": "First released on 2026-12-28 (v1 DOI: 10.5281/zenodo.25700456; expanded on 2026-12-31 in v1.1.0/v1.1.1 and on 2027-01-01 in v1.2.0 with the O(n^{75/68}) and general-demand directed distance preserver bounds).<p>Let p ordered pairs be prescribed in an n-vertex directed multigraph with nonnegative real arc lengths. Every inclusion-minimal exact distance preserver has at most 2<sup>130</sup> K n<sup>75/68</sup> arcs for p ≤ K√n and K ≥ 1. At square-root demand the exponent improves on 7/6 by 13/204 and on 9/8 by 3/136.</p><p>For 1 ≤ p ≤ n² we prove the finite bound m ≤ 2<sup>130</sup> nD, where D is the maximum of 1 and the supremum of (p<sup>Aⱼ</sup>/n)<sup>1/Bⱼ</sup> over positive integers j, with Aⱼ = 3 − 2<sup>1−j</sup> and Bⱼ = 5 − (j + 2)2<sup>1−j</sup>. For p ≤ n this gives O(n + n<sup>2/3</sup> p<sup>5/6</sup> + n<sup>7/9</sup> p<sup>2/3</sup>) arcs.</p><p>Common records of two shortest paths lie on a line in the roundtrip metric. Disjoint triples of path labels at several scales allow us to count the occurrences of a fixed label inside nested balls. A separate entropy and coupling argument gives O(n<sup>3/2−γ</sup>) arcs for p = n, with γ = 2<sup>−65536</sup>.</p><p>The accompanying Lean 4 archive covers the v1.1.1 statements, including the O(n + (np)^{3/4}) bound for p ≤ n, the entropy bound and the structural theorems (statements 1–13). The new v1.2.0 multiscale disjoint-triple results (Theorem A and Lemma A.1), including the O(n^{75/68}) and general-demand bounds, are proved analytically and checked on finite models in verify.py. They are outside the scope of the Lean 4 archive.</p>",
   "access_right": "open",
   "license": "cc-by-4.0",
   "language": "eng",
@@ -27,12 +29,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "10.5281/zenodo.25700455",
-      "relation": "isVersionOf",
-      "scheme": "doi"
-    },
-    {
-      "identifier": "10.5281/zenodo.25846638",
+      "identifier": "10.5281/zenodo.25855520",
       "relation": "isNewVersionOf",
       "scheme": "doi"
     },

@@ -9,6 +9,10 @@
   pdfborder={0 0 0},
   linkbordercolor={0 0 0},citebordercolor={0 0 0},urlbordercolor={0 0 0}
 }
+\newtheorem{mainresult}{Theorem}
+\renewcommand{\themainresult}{\Alph{mainresult}}
+\newtheorem{tablelemma}{Lemma}
+\renewcommand{\thetablelemma}{\themainresult.\arabic{tablelemma}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -18,184 +22,214 @@
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{\textup{doi:}\nolinkurl{#1}}}
 \setlength{\parindent}{1.4em}
 \setlength{\emergencystretch}{1.5em}
+\setlength{\skip\footins}{18pt plus 3pt minus 2pt}
 \clubpenalty=10000
 \widowpenalty=10000
 \displaywidowpenalty=10000
 
 \title{A Power Saving for Exact Distance Preservers\\
        in Weighted Directed Graphs}
-\author{Qian Peng\thanks{Corresponding author. Email: \href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}.} \and Peiwei Wu}
-\date{2026-12-28; expanded 2026-12-31}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 28, 2026}
 
 \begin{document}
 \maketitle
+\vspace{-1.2em}
 
 \begin{abstract}
-How many arcs are needed to preserve the distances of \(p\) ordered
-pairs in an \(n\)-vertex weighted digraph? For \(1\le p\le n\) we
-prove an upper bound of \(O(n+(np)^{3/4})\), giving \(O(n^{9/8})\)
-arcs at \(p=\lfloor\sqrt n\rfloor\). For \(\sqrt n\le p\le n^2\)
-we obtain \(O(n\sqrt p\,(\sqrt p/n)^{2\gamma})\), where
-\(\gamma=2^{-65536}\). In particular, \(p=n\) requires at most
-\(O(n^{3/2-\gamma})\) arcs. Both bounds hold for every
-inclusion-minimal exact preserver.
-
-The first proof uses two shortest paths that visit their common
-marked vertices in opposite orders. Anchoring both paths in a set of
-small roundtrip diameter bounds the span of their subsequent meetings.
-The second proof uses truncated relative entropy to select a common
-distribution on paths. A coupling of three successive groups of
-switches then produces alternative walks with the same endpoints and
-the same aggregate arc loads, contradicting uniqueness after tie breaking.
+For \(p\) prescribed ordered pairs in an \(n\)-vertex directed
+multigraph with nonnegative real arc lengths, how many arcs can
+an inclusion-minimal exact distance preserver have?
+We prove a bound of \(O(n^{75/68})\) for \(p=O(\sqrt n)\).
+For \(p\le n\) a general bound gives
+\(O(n+n^{2/3}p^{5/6}+n^{7/9}p^{2/3})\) arcs.
+We assign each arc to one shortest path and record its head.
+Two paths read their common records in opposite orders, so these
+records lie on a line in the roundtrip metric. By grouping paths
+and retaining disjoint triples of their labels at several scales,
+we bound the number of vertices that carry many labels.
+For \(\sqrt n\le p\le n^2\), a separate argument using truncated
+relative entropy and a cyclic coupling gives
+\(O(n\sqrt p\,(\sqrt p/n)^{2\gamma})\) arcs,
+where \(\gamma=2^{-65536}\). At \(p=n\) this yields
+\(O(n^{3/2-\gamma})\) arcs.
 \end{abstract}
 
 \section{Results and context}\label{sec:result}
 
-Let \(G=(V,E)\) be a finite directed graph with \(n\ge1\) vertices
-and nonnegative real arc lengths. We allow loops and parallel arcs.
-Write \(d_G(x,y)\) for the minimum length of a walk from \(x\) to \(y\),
-with value \(+\infty\) when \(y\) is unreachable from \(x\).
-For a set \(\mathcal P\subseteq V\times V\) of \(p\) demands, an
-\emph{exact distance preserver} is a spanning subgraph with the
-original lengths and with the same distances as \(G\) on \(\mathcal P\).
-It is \emph{inclusion-minimal} if deleting any one of its arcs destroys
-this property. Such a preserver exists by successive deletion.
+Let \(G=(V,E)\) be a finite directed multigraph with \(n\ge1\)
+vertices and nonnegative real arc lengths. Loops and parallel arcs
+are allowed. Write \(d_G(x,y)\) for the minimum length of a walk
+from \(x\) to \(y\), with value \(+\infty\) if \(y\) is unreachable
+from \(x\). The empty walk has length zero.
+For a set \(\mathcal P\subseteq V\times V\) of \(p\) demands,
+an \emph{exact distance preserver} is a spanning subgraph with
+the inherited lengths and the same distances as \(G\) on
+\(\mathcal P\). It is \emph{inclusion-minimal} if deleting any
+one of its arcs destroys this property. Such a preserver exists
+by successive deletion. Write \(m\) for the number of arcs of
+any such preserver. For \(p=0\) we have \(m=0\).
+
+\begin{mainresult}\label{thm:multiscale}
+For every real \(K\ge1\),
+\begin{equation}\label{eq:square}
+            p\le K\sqrt n \quad\Longrightarrow\quad
+            m\le 2^{130}K n^{75/68}.
+\end{equation}
+More generally, for \(1\le p\le n^2\) put
+\[
+ A_j=3-2^{1-j},\qquad B_j=5-(j+2)2^{1-j},\qquad
+ D=\max\left\{1,\sup_{j\ge1}
+              \left(\frac{p^{A_j}}{n}\right)^{1/B_j}\right\},
+\]
+where the supremum is over integers. Then
+\begin{equation}\label{eq:general}
+                         m\le 2^{130}nD .
+\end{equation}
+In particular,
+\begin{equation}\label{eq:short}
+ m=O\!\left(n+n^{2/3}p^{5/6}+n^{7/9}p^{2/3}\right)
+                    \qquad (p\le n).
+\end{equation}
+\end{mainresult}
+
+At \(p=\sqrt n\) the fourth term attains the supremum and
+\(D=n^{7/68}\). Thus the full estimate~\eqref{eq:general} gives
+\eqref{eq:square} with \(K=1\), whereas~\eqref{eq:short} gives
+\(O(n^{10/9})\) at this demand size. There is no restriction on
+the aspect ratio or the number of distinct lengths.
+
+We also give two complementary bounds. The first has a smaller
+constant and a short proof. The second saves a power even for
+linearly many demands, where~\eqref{eq:general} gives only
+\(O(n^{3/2})\).
 
 \begin{theorem}\label{thm:full}
-Let \(1\le p\le n^2\) and let \(m\) be the number of arcs of any
-inclusion-minimal exact distance preserver. Put
-\[
-              D=\frac{n}{\sqrt p},\qquad \gamma=2^{-65536}.
-\]
-Then
+Let \(1\le p\le n^2\) and put
+\(\Delta=n/\sqrt p\) and \(\gamma=2^{-65536}\). Then
 \begin{align}
  m &\le 64\max\{n,(np)^{3/4},p\sqrt n\}
                   &&(1\le p\le n^2), \label{eq:sparse}\\
- m &\le 8n\sqrt p\,D^{-2\gamma}
+ m &\le 8n\sqrt p\,\Delta^{-2\gamma}
                   &&(\sqrt n\le p\le n^2). \label{eq:dense}
 \end{align}
 \end{theorem}
 
-The first estimate gives \(O(n+(np)^{3/4}+p\sqrt n)\) arcs.
-For \(1\le p\le n\) this simplifies to \(O(n+(np)^{3/4})\)
-because \(p\sqrt n\le(np)^{3/4}\).
-For \(p\ge\sqrt n\), the saving in~\eqref{eq:dense} is a factor
-\(D^{2\gamma}\) over \(n\sqrt p\), where
-\[
-               D^{-2\gamma}=\left(\frac{p}{n^2}\right)^{\!\gamma}.
-\]
-In particular it gives the bound
-\(O(n^{1-\gamma}p^{(1+\gamma)/2})\), since \(D\ge1\).
-At \(p=n\) one has \(D=\sqrt n\), so the exponent saved on \(n\)
-is exactly \(\gamma\). This saving is asymptotic and extremely small.
-Combined with~\eqref{eq:sparse}, the worst-case ratio \(m/(n\sqrt p)\)
-tends to zero along a sequence \(n\to\infty\) if and only if
-\(p\to\infty\) and \(p=o(n^2)\).
-For \(p=\Theta(n^2)\) even the complete unit-length digraph can
-require \(\Theta(n^2)\) arcs, one for each specified nonloop pair.
-The empty demand set requires no arcs.
+For \(p\le n\), \(p\sqrt n\le(np)^{3/4}\), so~\eqref{eq:sparse}
+gives \(O(n+(np)^{3/4})\) arcs. In~\eqref{eq:dense} the gain
+over \(n\sqrt p\) is a factor of \(\Delta^{2\gamma}\), since
+\(\Delta^{-2\gamma}=(p/n^2)^\gamma\). Since \(\Delta\ge1\),
+this also implies \(m=O(n^{1-\gamma}p^{(1+\gamma)/2})\).
+For \(p=\Theta(n^a)\)
+with \(1\le a<2\), the exponent saved on \(n\) is
+\((2-a)\gamma\). In particular, the saving at \(p=n\) is positive
+but extremely small.
 
-Both estimates apply to the same preserver, so one may take the
-smaller in the overlap. For all \(1\le p\le n^2\) they imply
+The bounds apply to the same preserver. For use in the applications,
+Theorem~\ref{thm:full} gives, for \(1\le p\le n^2\),
 \begin{equation}\label{eq:global}
- m=O\!\left(n+\min\{(np)^{3/4}+p\sqrt n,\ n\sqrt p\,D^{-2\gamma}\}\right).
+ m=O\!\left(n+\min\{(np)^{3/4}+p\sqrt n,\
+                             n\sqrt p\,\Delta^{-2\gamma}\}\right).
 \end{equation}
-Indeed, for \(p\le\sqrt n\) we have
-\((np)^{3/4}/(n\sqrt p)=(p/n)^{1/4}\le n^{-1/8}\le D^{-2\gamma}\).
-Section~\ref{sec:extensions} gives extensions to real lengths of
-either sign, undirected graphs and roundtrip distances.
-Section~\ref{sec:fault} treats a single failure.
+Indeed, for \(p\le\sqrt n\),
+\((np)^{3/4}/(n\sqrt p)=(p/n)^{1/4}\le n^{-1/8}
+\le\Delta^{-2\gamma}\).
+It follows that the worst-case ratio \(m/(n\sqrt p)\) tends to zero
+along a sequence \(n\to\infty\) exactly when \(p\to\infty\) and
+\(p=o(n^2)\). A directed path with its endpoint demand shows the
+necessity of the first condition. For the second, in a complete
+unit-length digraph each demanded nonloop pair forces its own arc.
 
 \subsection{Comparison with earlier bounds}
 
 Coppersmith and Elkin studied sparse pairwise distance
-preservers~\cite{ce06}. For weighted directed graphs the classical
-upper bounds are \(O(n\sqrt p)\) and Bodwin's
-\(O(n+n^{2/3}p)\)~\cite[Table~1 and Theorem~1]{bodwin}.
-We recall the counting arguments in Section~\ref{sec:records}.
-For directed graphs with unit lengths, Hoppenworth, Xu and Xu
+preservers~\cite{ce06}. In weighted digraphs the classical upper
+bounds are \(O(n\sqrt p)\) and Bodwin's \(O(n+n^{2/3}p)\)
+\cite[Table~1 and Theorem~1]{bodwin}.
+We recall both counts in Section~\ref{sec:records}.
+For unit-length digraphs, Hoppenworth, Xu and Xu
 \cite[Theorem~5.1]{hxx} proved
 \(\widetilde O(n+n^{5/6}p^{2/3})\), where the tilde suppresses
-logarithmic factors. Their weighted reduction from undirected
-preservers~\cite[Theorem~1.4]{hxx} includes a term \(p\sqrt n\) and
-would match the nontrivial terms of~\eqref{eq:sparse} if an
-\(O(n+(np)^{2/3})\) bound were known for weighted undirected graphs.
-Green-Maimon and Parter~\cite[Theorem~1.2]{gp} obtain
-\(O(n+(np\log n)^{2/3})\) only for unweighted undirected graphs,
-with a logarithmic loss; forgetting orientations can also shorten
-distances, so neither yields a weighted directed bound and the direct
-proof here is needed.
-
-Take \(p=\Theta(n^a)\) for fixed \(1/3<a<1\).
-Subtracting \(3(1+a)/4\) from the two earlier exponents gives
+logarithmic factors. At \(p=\Theta(\sqrt n)\) the last two
+estimates have exponent \(7/6\). The one-step diameter argument
+in~\eqref{eq:sparse} gives \(9/8\). The gains in~\eqref{eq:square}
+are therefore
 \[
- \begin{aligned}
- \tfrac23+a-\tfrac34(1+a)&=\tfrac{3a-1}{12},\\
- \tfrac56+\tfrac23a-\tfrac34(1+a)&=\tfrac{1-a}{12}.
- \end{aligned}
+           \frac76-\frac{75}{68}=\frac{13}{204},
+           \qquad
+           \frac98-\frac{75}{68}=\frac3{136}.
 \]
-Both differences are positive. Thus~\eqref{eq:sparse} improves
-Bodwin's bound for arbitrary nonnegative lengths and improves both
-comparisons for unit lengths. At \(a=1/2\) the earlier exponents
-coincide at \(7/6\), and the new one is \(9/8\), a gain of \(1/24\).
-Even with unit lengths, a linear bound at \(p=\lfloor\sqrt n\rfloor\)
-is ruled out by the separate construction of Peng and Wu~\cite{pwlower}.
-For \(1\le a<2\), \eqref{eq:dense} saves \((2-a)\gamma\)
-in the exponent relative to \(n\sqrt p\).
-The optimal order at \(p=n\) remains open.
 
-\subsection{Two obstacles to a large preserver}
+The improvement extends across the sparse range. For
+\(p=\Theta(n^a)\) with fixed \(1/3<a<1\), the exponent
+\(3(1+a)/4\) in~\eqref{eq:sparse} is smaller than
+\(2/3+a\) and \(5/6+2a/3\) by \((3a-1)/12\) and
+\((1-a)/12\), respectively. The two nonlinear terms
+in~\eqref{eq:short} improve further, since
+\[
+ \tfrac34(1+a)-(\tfrac23+\tfrac56a)=\tfrac{1-a}{12},
+ \qquad
+ \tfrac34(1+a)-(\tfrac79+\tfrac23a)=\tfrac{3a-1}{36}.
+\]
+Both differences are positive, and \(3(1+a)/4>1\).
 
-A consistent choice of paths uses the same subpath between any
-two vertices met in the same order. Consistency alone allows unions
-of size \(\Theta(\min\{n+n^{2/3}p,n\sqrt p\})\) in digraphs.
-See Bodwin, Hoppenworth and Trabelsi~\cite[Theorem~11]{bht}
-for the associated ordered-pair problem, and
-Hoppenworth, Xu and Xu~\cite[Theorem~1.2 and Open Question~1]{hxx}
-for consistent tiebreaking. Our two arguments exploit additional
-constraints imposed by simultaneous unique shortestness under a
-common length function (after a common tie-breaking perturbation);
-ties under a common length function alone still permit zero-length
-consistent examples.
+Hoppenworth, Xu and Xu also give a reduction from weighted
+undirected preservers~\cite[Theorem~1.4]{hxx}. Substituting a
+hypothetical \(O(n+(np)^{2/3})\) undirected bound in that
+reduction would give the order of~\eqref{eq:sparse}.
+The \(O(n+(np\log n)^{2/3})\) bound of Green-Maimon and
+Parter~\cite[Theorem~1.2]{gp} applies to unweighted undirected
+graphs. Dropping the orientations of a digraph can shorten a
+demanded distance.
 
-First, suppose that many paths pass through a small region.
-Mark the heads of arcs newly contributed by each path.
-Two paths see their common marks in opposite orders. The reverse
-order and the use of close pairs are familiar from
-\cite[Claim~4.1 and Section~5.5]{hxx}. A bound on the number of
-arcs of a path, however, gives no control over its weighted length.
-We compare the two paths from marks in the region. The lengths
-from these anchors to the first meetings cancel in two triangle
-inequalities. The remaining meetings fit on an interval no longer
-than the roundtrip diameter of the region. A short subinterval
-then meets enough paths to repeat the argument. Choosing a region of
-minimum diameter makes a single repetition impossible.
+\subsection{What shortest paths contribute to the count}
 
-Second, for \(p\) near or above \(n\) one can no longer count on
-two paths having many common marks. We use the rigidity of unique
-shortest paths under fractional rerouting, related to the
-multicommodity flow characterization of Bodwin~\cite[Section~3]{bodwinflow}.
-Imagine sending mass along each chosen path. At shared marks we can
-exchange the continuing walks while conserving the total load on every
-arc. The difficulty is to bring each walk back to its own destination.
-If the union is too large, three successive portions of the paths
-each allow enough mixing for a cyclic coupling. A gap after the first portion
-ensures that some walk actually changes. Truncated relative entropy
-allows one distribution on paths to work in all three portions.
-The switches and their coupling are used only to count arcs.
+A consistent family uses the same subpath between two vertices
+met in the same order. Its union in a digraph can have
+\(\Theta(\min\{n+n^{2/3}p,n\sqrt p\})\) arcs
+\cite[Theorem~1.2 and Open Question~1]{hxx}. The related extremal
+problem for ordered pairs was settled by Bodwin, Hoppenworth
+and Trabelsi~\cite[Theorem~11]{bht}. Zero lengths would make
+all paths shortest. We use uniqueness under a common perturbation.
 
-Section~\ref{sec:diameter} proves~\eqref{eq:sparse}.
-For~\eqref{eq:dense}, Section~\ref{sec:selection} chooses the
-distribution, Sections~\ref{sec:switches} and~\ref{sec:mix} analyze
-the switches, and Section~\ref{sec:rerouting} closes the walks.
+A bidirected path illustrates the difficulty. Its two endpoint
+demands in opposite directions force every arc. The paths meet
+at every vertex, yet no two meetings occur in the same order.
+In general, mark the head of each arc on the first path that
+uses it. Common marks on two paths occur in reverse order, an
+observation also used in~\cite[Claim~4.1 and Section~5.5]{hxx}.
+The roundtrip distance makes these marks a subset of a line.
+If both paths have anchors in a small region, two triangle
+inequalities bound the span of all their common marks beyond
+the anchors. Section~\ref{sec:diameter} uses this fact once to
+prove~\eqref{eq:sparse}.
+
+To improve the exponent, we must count many occurrences of a
+\emph{specified} path label. One triple of labels at a vertex
+may account for only a small fraction of the paths recorded there.
+In Section~\ref{sec:multi} we split the labels into two classes.
+On the same set of vertices, the earlier labels supply disjoint
+triples and the later labels bound the number of vertices in
+small balls. Keeping one label fixed through two changes of
+triple produces the square in a recurrence for this number.
+Applying the recurrence across nested balls gives
+Theorem~\ref{thm:multiscale}.
+
+For \(p\) near or above \(n\), two paths need not have many
+common marks. Switching paths at a mark can preserve aggregate
+arc loads, but each walk must return to its own destination.
+This is related to Bodwin's multicommodity flow characterization
+\cite[Theorem~3.5]{bodwinflow}. Sections~\ref{sec:selection}--\ref{sec:rerouting}
+use truncated relative entropy to choose a path distribution and
+couple three windows of switches to prove~\eqref{eq:dense}.
+Sections~\ref{sec:extensions} and~\ref{sec:fault} treat extensions,
+lower bounds and applications to single failures.
 
 \section{Counting arcs by their owners}\label{sec:records}
 
-Work inside an inclusion-minimal preserver. Any subgraph preserving
-its demand distances still preserves those in \(G\), so a union of
-one shortest path per reachable demand must contain every arc.
-This minimality observation is also made after
-\cite[Theorem~1.2]{gp}.
+Work inside an inclusion-minimal preserver. A union of one shortest
+path per reachable demand preserves the same distances, so it
+contains every arc. See also~\cite[Theorem~1.2 and discussion]{gp}.
 
 Number the arcs by distinct nonnegative integers \(e\). Replace each
 length \(w_e\) by \(w_e+\varepsilon 2^e\), where \(\varepsilon>0\)
@@ -203,11 +237,11 @@ is small enough to preserve all strict comparisons between simple
 paths with common endpoints. This is possible by finiteness.
 The new lengths are positive, so a shortest walk is simple. Two
 different simple paths with the same endpoints have different arc
-sets, which the binary sums distinguish. Each reachable pair thus
+sets, which the binary sums distinguish. In the original lengths
+we can delete cycles without increasing cost. Each reachable pair thus
 has a unique shortest walk for the perturbed lengths, still shortest
 for the original lengths. Every subpath is the unique minimizer for
-its own endpoints, by substitution. Write \(d\) for the perturbed
-distance throughout the two proofs.
+its own endpoints, by substitution. Write \(\rho\) for the perturbed distance.
 
 Order the demands arbitrarily. For each reachable demand \(i\) take
 the chosen path \(\pi_i\). Assign each arc to the earliest path
@@ -252,10 +286,18 @@ of two particular lists.
 
 \section{Descent in roundtrip diameter}\label{sec:diameter}
 
-Define \(R(x,y)=d(x,y)+d(y,x)\), possibly infinite. On the records
+Define \(R(x,y)=\rho(x,y)+\rho(y,x)\), possibly infinite.
+This is a metric in each strongly connected component and is
+infinite across components. On the records
 common to two lists, \(R\) is a distance along a line. Indeed the
 two opposite orders give shortest subpaths in both directions.
-The following lemma controls how much of that line can lie beyond
+Thus even without any anchors, for common records \(x_1,\ldots,x_t\)
+in the order of the first list,
+\[
+ R(x_i,x_k)=\sum_{\ell=i}^{k-1} R(x_\ell,x_{\ell+1})<\infty
+                         \qquad(1\le i<k\le t).
+\]
+The next lemma controls how much of this line can lie beyond
 two prescribed records.
 
 \begin{lemma}[Anchored meetings]\label{lem:anchors}
@@ -274,11 +316,11 @@ The second path meets \(x_t,\ldots,x_1\) in that order. Shortest
 subpaths give the equality, also for any consecutive subinterval.
 Comparing the routes from the two anchors gives
 \begin{align*}
- d(a,x_1)+d(x_1,x_t)&=d(a,x_t)\le d(a,b)+d(b,x_t),\\
- d(b,x_t)+d(x_t,x_1)&=d(b,x_1)\le d(b,a)+d(a,x_1).
+ \rho(a,x_1)+\rho(x_1,x_t)&=\rho(a,x_t)\le \rho(a,b)+\rho(b,x_t),\\
+ \rho(b,x_t)+\rho(x_t,x_1)&=\rho(b,x_1)\le \rho(b,a)+\rho(a,x_1).
 \end{align*}
 Adding cancels both initial segments. For prefixes, reverse every
-arc and path while keeping the original marks. This transposes \(d\)
+arc and path while keeping the original marks. This transposes \(\rho\)
 and leaves \(R\) unchanged.
 \end{proof}
 
@@ -356,19 +398,391 @@ rows from order \(hL^2/n\) incidences. The argument also needs
 two distinct meetings, which accounts for the condition on
 \(L/\sqrt n\) and hence the term \(p\sqrt n\).
 
+\section{Disjoint triples at several scales}\label{sec:multi}
+
+Here we prove Theorem~\ref{thm:multiscale}. Think of a list as a
+row of the table and its index as its label. At each vertex the
+labels present are the rows recording that vertex. A restriction
+may delete rows, vertices or individual incidences. The underlying
+paths and the roundtrip metric stay fixed, so
+Lemmas~\ref{lem:records} and~\ref{lem:anchors} continue to apply.
+
+\subsection{A bound for high multiplicities}
+
+Suppose \(N\) vertices each carry \(d\) labels drawn from \(P\)
+rows. Put \(r=P/d\). Grouping the rows in sets of order \(r\)
+gives \(O(dr^2)\) pairs within groups. We will select
+\(\Omega(Nd)\) triples, each within one group. Thus the number
+of occurrences to seek per pair is of order \(N/r^2\).
+Starting with one label and changing its partners twice will
+square this quantity. We will compare the result with a bound
+on the same counting problem with only \(O(r)\) rows. The
+following product is chosen for precisely this change of parameters.
+
+For real \(P\ge1\) and \(d>1\), put
+\[
+ w_1=2,\qquad w_i=2^{1-i}\quad(i\ge2),\qquad
+ F(P,d)=\prod_{i\ge1}\max\{1,P/d^i\}^{w_i}.
+\]
+All but finitely many factors are one. Summing the weights and
+their first moments gives
+\[
+       \sum_{i=1}^j w_i=A_j,\qquad
+       \sum_{i=1}^j i w_i=B_j,
+\]
+as is seen by taking successive differences in the formulas of
+Theorem~\ref{thm:multiscale}. Their limits are \(3\) and \(5\).
+The untruncated partial products therefore give
+\(F(P,d)\ge P^3/d^5\). We will use
+\begin{align}
+ F(u,d)&\le (u/v)^2 F(v,d)
+                         &&(d\le u\le v),\label{eq:ratio}\\
+ F(bP,d/c)&\le b^3 c^5 F(P,d)
+                         &&(b,c\ge1,\ d/c>1),\label{eq:rescale}\\
+ F(P,d)^2&=r^4\,\frac{F(r,d)}{\max\{1,r/d\}}
+                         &&(r=P/d\ge1).\label{eq:shift}
+\end{align}
+For~\eqref{eq:ratio}, the first factor gives the displayed ratio
+and all later factors are monotone in the row count.
+In~\eqref{eq:rescale}, the base of factor \(i\) increases by a
+factor at most \(bc^i\). For~\eqref{eq:shift}, remove \(r^4\)
+from the square and shift the indices by one. The weight on
+\(\max\{1,r/d\}\) becomes one, whereas it is two in \(F(r,d)\).
+All later weights agree.
+
+\begin{tablelemma}\label{lem:multiplicity}
+In any restriction with at most \(P\) rows, suppose each of the
+\(N\) retained vertices has at least \(d\) distinct labels, where
+\(P\ge d\ge3\) are integers. Then
+\begin{equation}\label{eq:table}
+                      N\le C F(P,d),\qquad C=2^{256}.
+\end{equation}
+\end{tablelemma}
+
+We prove Lemma~\ref{lem:multiplicity} by strong induction on \(d\).
+Assume \(N>0\), and keep exactly \(d\) labels at each vertex.
+If \(d<2^{24}\), select one triple there. These triples are all
+distinct by Lemma~\ref{lem:records}, so
+\(N\le P^3\le d^5 F(P,d)\le C F(P,d)\).
+
+Suppose now that \(d\ge2^{24}\) and \(N>C F(P,d)\).
+Drop empty rows and reduce \(P\) to the number left. The strict
+inequality persists by monotonicity. Set
+\[
+            r=P/d,\qquad Q=\lceil64r\rceil,\qquad B=2^{12}.
+\]
+
+\subsection{One cut for many vertices}
+
+While at least \(Q\) rows remain, choose a vertex set of minimum
+\(R\)-diameter meeting at least \(Q\) of them at records. Take
+\(Q\) such rows as a group, choose an anchor in the set on each,
+and remove the group from the available rows. The minima exist
+by finiteness, with \(+\infty\) allowed. They are nondecreasing,
+since the eligible sets can only decrease. Put any leftover rows
+in a last group. There are \(g=\lceil P/Q\rceil\) groups, and
+\(64r\le Q\le65r\) gives
+\[
+                B\le d/65\le g\le d/64+1\le d/32 .
+\]
+
+Split this ordered sequence into \(B\) consecutive batches whose
+numbers of groups differ by at most one. Each batch has at most
+\(2gQ/B\le4P/B\) labels, since \(gQ\le P+Q\le2P\).
+For a batch with \(u\) labels, consider the vertices receiving at
+least \(d/2\) labels from it. There are none if \(u<\lceil d/2\rceil\).
+Otherwise induction on this batch with~\eqref{eq:ratio}
+and~\eqref{eq:rescale} bounds their number by
+\[
+ C F(u,\lceil d/2\rceil)
+ \le C(u/P)^2 F(P,d/2)
+ \le C(4/B)^2\,2^5 F(P,d)<512N/B^2.
+\]
+Summing over all batches excludes at most \(512N/B=N/8\)
+vertices.
+
+At each remaining vertex, stop at the first batch boundary by
+which at least \(d/4\) labels have appeared. The last batch added
+fewer than \(d/2\) labels, so fewer than \(3d/4\) have appeared.
+This is an interior boundary. One boundary therefore works for a
+set \(W\) of at least \(N/(2B)\) vertices. Call the rows before
+and after it \emph{earlier} and \emph{later}, respectively.
+Every vertex of \(W\) has at least \(d/4\) labels of each kind.
+
+Let \(H\) be the minimizing diameter for the last earlier group.
+This group was full, since another batch follows. Every earlier
+group has anchor diameter at most \(H\). All later rows were
+available when the last earlier group was chosen. Consequently
+\begin{equation}\label{eq:cut}
+ \operatorname{diam}_R X<H\quad\Longrightarrow\quad
+       X\text{ meets fewer than }Q\text{ later rows at records}.
+\end{equation}
+This refers to the table before grouping. The later records will
+stay available even as we thin the earlier ones.
+
+\subsection{Keeping triples at all scales}
+
+At each vertex of \(W\), sort the earlier labels by group and
+by side of the corresponding anchor. Use the strict prefix and
+the weak suffix, so the sides partition the row. In each part
+make disjoint triples of labels and leave at most two unused.
+There are at most \(2g\) parts per vertex, so at most
+\(4g\le d/8\) labels go unused there. The total number \(M\)
+of triples satisfies
+\begin{equation}\label{eq:supply}
+ M\ge |W|\,(d/4-d/8)/3\ge Nd/(48B)>2^{-18}Nd .
+\end{equation}
+A vertex can carry several triples, but each of its labels occurs
+in at most one of them. This disjointness will let us count
+vertices even when the number of triples at a vertex varies.
+
+For each pair in a triple, remember the unordered pair of labels
+and their common side. There are at most \(PQ\) choices, since
+twice the sum of \(\binom{|G'|}{2}\) over the earlier groups
+\(G'\) is at most \(PQ\). For a given choice, the vertices
+carrying that pair lie on its roundtrip line. When \(H<\infty\),
+Lemma~\ref{lem:anchors} puts them in an interval of length at
+most \(H\). If \(H=0\), each pair with its side occurs at just
+one vertex, since distinct marks on the line have positive
+distance. This gives \(M\le PQ\le65dr^2\), contradicting
+\eqref{eq:supply} and \(N>C F(P,d)\ge Cr^2\).
+
+Suppose \(0<H<\infty\). For each pair and side place the first
+of its vertices in one row's order at zero, and place the others
+at their roundtrip distances from it. At level \(j\ge1\), divide
+\([0,H]\) into \(2^{j+4}\) equal intervals. Assign a boundary
+point to the interval on its right, except that \(H\) belongs to
+the last interval. For \(H=\infty\) use a single interval at
+every level. In this case any two vertices of the pair are still
+at finite roundtrip distance, by the opposite orders.
+
+At a fixed level call the pair, side and interval a \emph{key}.
+Each triple belongs to three keys at that level. The assignments
+are fixed before any deletion. There are at most
+\begin{equation}\label{eq:keys}
+                 2^{j+4}PQ\le 2^{11+j}dr^2
+\end{equation}
+keys at level \(j\). Put
+\[
+ S=2^{-36}N/r^2,\qquad s_j=S\,2^{-2j},\qquad
+ d_0=\lceil d/2^{21}\rceil .
+\]
+\begin{samepage}
+Repeat either of the following operations as long as possible.
+\begin{enumerate}
+\item If a nonempty key at level \(j\) occurs in fewer than
+      \(s_j\) remaining triples, erase all those triples.
+\item If a vertex carries fewer than \(d/2^{21}\) remaining
+      triples, erase that vertex and all its triples.
+\end{enumerate}
+\end{samepage}
+Only the finitely many levels with \(s_j>1\) can trigger the
+first operation. A key is emptied at most once. By~\eqref{eq:keys},
+the first operation thus costs at most
+\[
+              2^{11}dr^2 S\sum_{j\ge1}2^{-j}=2^{-25}Nd
+\]
+triples. The second costs at most \(2^{-21}Nd\). Their sum is
+less than~\eqref{eq:supply}, so some triples survive. Write
+\(V_*\) for the surviving vertices. Each has at least \(d_0\)
+earlier labels in surviving triples, and at least \(d/4\ge d_0\)
+later labels. In particular \(3\le d_0<d\).
+
+\subsection{Two moves that retain a specified label}
+
+A move at level \(j\) selects a pair in the current triple and
+passes to any surviving triple with the same key for that pair.
+It may stay put. The distance moved is at most \(H/2^{j+4}\)
+when \(H\) is finite, and is finite in the other case.
+
+Fix a surviving triple at \(x\) and a label \(a\) in it.
+Choose a second label \(b\) in the triple. The key of
+\(\{a,b\}\) gives at least \(s_j\) choices for a first move,
+at distinct vertices by disjointness. Their third labels \(c\)
+are distinct, since three rows meet at most once. From each
+resulting triple use the key of \(\{a,c\}\) for a second move.
+Again there are at least \(s_j\) choices.
+
+At a final vertex there is a unique surviving triple containing
+\(a\). Its two other labels give at most two possibilities for
+\(c\), each determining the intermediate triple \(\{a,b,c\}\)
+and its vertex. Thus two moves reach at least
+\begin{equation}\label{eq:moves}
+                             s_j^2/2
+\end{equation}
+distinct vertices carrying the specified \(a\) in a surviving
+triple. This remains true when \(s_j<1\).
+
+To see the role of the factor two, let \(s\) be a positive
+integer and give each triple on \(s+2\)
+labels its own vertex and use just one interval per pair. Every
+pair has \(s\) choices. The two moves from \(\{a,b\}\) reach
+exactly the \(\binom{s+1}{2}\) triples containing \(a\), since at
+least one of their two other labels differs from \(b\). This
+example concerns only the count of triples and requires no graph
+realization.
+
+\subsection{Counting in nested balls}
+
+Fix \(z\in V_*\). For \(j\ge0\), let \(V_j\) be the vertices in
+\(V_*\) at roundtrip distance at most \(H/2^{j+3}\) from \(z\)
+if \(H<\infty\). When \(H=\infty\), take those at finite distance
+from \(z\) at every level. In either case \(z\in V_j\) and
+\(\operatorname{diam}_R V_j<H\). For finite \(H\) this follows
+from the triangle inequality, and for infinite \(H\) we also use
+the finiteness of \(V_j\).
+
+Write \(x_j=|V_j|\) and let \(a_j\) count the distinct earlier
+labels in surviving triples there. On these same vertices apply
+induction twice, first to the earlier incidences in surviving
+triples and then to the later incidences. By~\eqref{eq:cut} there
+are fewer than \(Q\) later labels, so in particular \(Q\ge d_0\).
+Writing \(U=C F(Q,d_0)\), we obtain
+\begin{equation}\label{eq:balls}
+       x_j\le\min\{C F(a_j,d_0),U\},\qquad
+       a_j\ge Q\sqrt{x_j/U}.
+\end{equation}
+For the second inequality use~\eqref{eq:ratio} if \(a_j\le Q\)
+and \(x_j\le U\) otherwise.
+
+For \(j\ge1\), start from one occurrence in \(V_j\) of each of
+the \(a_j\) labels. Two level-\(j\) moves end in \(V_{j-1}\),
+since for finite \(H\)
+\[
+             H/2^{j+3}+2H/2^{j+4}=H/2^{j+2},
+\]
+and in the infinite case both moves have finite length.
+Count incidences of a label with a final vertex. Even when
+different labels reach the same vertex, it contributes at most
+\(d\) incidences. By~\eqref{eq:moves},
+\begin{equation}\label{eq:endpoints}
+                       d x_{j-1}\ge a_j s_j^2/2 .
+\end{equation}
+
+The sizes of concentric balls need not be comparable at a
+prescribed scale. For instance, at the center of a bidirected
+unit star the ball of radius one contains only the center, while
+the ball of radius two contains the entire star. We can choose a
+scale after the deletions because~\eqref{eq:endpoints} holds
+simultaneously at every level. Set \(y_j=x_j/U\) and
+\(T=S^2Q/(2dU)\). Equations~\eqref{eq:balls} and~\eqref{eq:endpoints}
+give
+\begin{equation}\label{eq:iteration}
+  1/U\le y_j\le1,\qquad
+  y_{j-1}\ge T\,2^{-4j}\sqrt{y_j}\quad(j\ge1).
+\end{equation}
+Choose \(k\ge0\) minimizing \(2^{8k}y_k\). The minimum is
+attained since \(y_k\ge1/U\). Comparing with \(k+1\) and with
+zero gives \(y_{k+1}\ge2^{-8}y_k\) and
+\(2^{8k}y_k\le y_0\le1\). Hence~\eqref{eq:iteration} at \(k+1\)
+implies
+\[
+            T\le 2^{4(k+1)+4}\sqrt{y_k}\le 2^8 .
+\]
+
+\emph{Closing the induction.}
+Substituting for \(S\) and \(U\) now gives
+\[
+             N^2\le 2^{81}r^4(d/Q)\,C F(Q,d_0).
+\]
+Since \(Q\le2^7r\) and \(d_0\ge d/2^{21}\), monotonicity and
+\eqref{eq:rescale} yield
+\(F(Q,d_0)\le 2^{7\cdot3+21\cdot5}F(r,d)=2^{126}F(r,d)\).
+Also
+\[
+             \frac dQ\le\frac{2^{21}}{\max\{1,r/d\}},
+\]
+using \(Q\ge r\) for \(r\ge d\) and \(Q\ge d_0\) for \(r<d\).
+Applying the shift identity~\eqref{eq:shift}, we conclude that
+\[
+ N^2\le 2^{228} C F(P,d)^2<C^2 F(P,d)^2.
+\]
+This contradicts \(N>C F(P,d)\) and proves
+Lemma~\ref{lem:multiplicity}.\hfill\(\square\)
+
+\subsection{From multiplicities to arcs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:multiscale}]
+For \(p=0\) there is nothing to prove. Let \(1\le p\le n^2\).
+For \(1<h\le p\) the untruncated factors \(p/h^i\) decrease
+through one. Thus the largest partial product of their weighted
+powers is the product of the factors at least one. This gives
+\begin{equation}\label{eq:max}
+                   F(p,h)=\max_{j\ge1}p^{A_j}h^{-B_j}.
+\end{equation}
+Here and in evaluating \(D\), we may take \(p\ge1\) real.
+Since \(2\le A_j\le B_j\), we have \(1\le D\le p\).
+
+\emph{The general bound.}
+Let \(N_h\) count the vertices with at least \(h\) labels in
+the original table. For integers \(3\le h\le p\) with \(h>D\),
+Lemma~\ref{lem:multiplicity} and~\eqref{eq:max} imply
+\[
+       N_h\le C F(p,h)
+       \le Cn\max_{j\ge1}(D/h)^{B_j}\le Cn(D/h)^2,
+\]
+since \(p^{A_j}\le nD^{B_j}\). Put
+\(J=\lceil 2^{128}D\rceil\). A vertex with \(q\) labels counts
+once in each of \(N_1,\ldots,N_q\). Use \(N_h\le n\) up to \(J\)
+and \(1/h^2\le 1/(h-1)-1/h\) beyond \(J\), obtaining
+\[
+ m=\sum_{h=1}^p N_h
+   \le nJ+CnD^2/J
+   \le (2^{129}+1)nD\le 2^{130}nD .
+\]
+This proves~\eqref{eq:general}, including \(p=1,2\) and all
+cases where the tail is empty.
+
+\emph{Square-root demand.}
+For \(n>1\) evaluate~\eqref{eq:max} at
+\(p_0=\sqrt n\) and \(h=n^{7/68}\). Precisely the first four
+bases exceed one because \(4\cdot7<34<5\cdot7\). Hence
+\[
+   F(p_0,h)=p_0^{23/8}h^{-17/4}=n,\qquad
+   \frac{A_4}{2}-\frac7{68}B_4=\frac{23}{16}
+                      -\frac7{68}\cdot\frac{17}4=1 .
+\]
+Every term in the supremum defining \(D\) at \(p_0\) is at
+most \(h\), with equality at \(j=4\). For \(p\le Kp_0\) each
+term is therefore at most \(K^{A_j/B_j}h\le Kh\).
+Thus \(D\le K n^{7/68}\), proving~\eqref{eq:square}. For
+\(n=1\) all demands are diagonal and \(m=0\).
+
+\emph{A simpler estimate.}
+The total weight after the second factor is \(1/2\). Replacing
+all bases from the third onwards by the third one gives, for
+\(1<h\le p\),
+\begin{align*}
+ F(p,h)
+ &\le (p/h)^2\max\{1,p/h^2\}^{1/2}
+              \max\{1,p/h^3\}^{1/2}\\
+ &=\max\{p^2/h^2,\ p^{5/2}/h^3,\ p^3/h^{9/2}\}.
+\end{align*}
+The equality follows by splitting at \(p=h^2\) and \(p=h^3\).
+Set
+\[
+       D_*=\max\{1,\ p/\sqrt n,\ p^{5/6}/n^{1/3},\
+                                     p^{2/3}/n^{2/9}\}.
+\]
+Each of the three terms in the maximum for \(F\) is at most
+\(n(D_*/h)^2\) when \(h>D_*\). The same tail sum thus gives
+\(m\le2^{130}nD_*\). For \(p\le n\), the term \(p\sqrt n\)
+is at most \(n^{2/3}p^{5/6}\). This proves~\eqref{eq:short}.
+\end{proof}
+
 \section{Choosing the distribution on paths}\label{sec:selection}
 
-We turn to~\eqref{eq:dense}, independently of the diameter proof.
+We turn to~\eqref{eq:dense}, independently of the diameter estimates.
 Assume \(\sqrt n\le p\le n^2\), and put
 \begin{equation}\label{eq:constants}
  \delta=2^{-65530},\qquad
  \lambda=\delta/32=2^{-65535}=2\gamma,\qquad s=2^{-24000}.
 \end{equation}
-Our target is \(m\le8pD^{1-\lambda}\), since \(pD=n\sqrt p\).
-If \(D<2^{200000}\), then \(D^\lambda<2\) and
+Our target is \(m\le8p\Delta^{1-\lambda}\), since \(p\Delta=n\sqrt p\).
+If \(\Delta<2^{200000}\), then \(\Delta^\lambda<2\) and
 \eqref{eq:elementary} suffices. Suppose henceforth that
 \begin{equation}\label{eq:contradiction}
-               D\ge2^{200000},\qquad m>8pD^{1-\lambda}.
+               \Delta\ge2^{200000},\qquad m>8p\Delta^{1-\lambda}.
 \end{equation}
 
 We will use three successive windows on each path. In a window the
@@ -382,37 +796,37 @@ whole lists, then select this distribution using entropy.
 
 \subsection{A restriction of the vertex set}
 
-Discard lists longer than \(D^{9/8}\). By~\eqref{eq:count} they
-cost at most \(4n^2/D^{9/8}=4pD^{7/8}\) records.
+Discard lists longer than \(\Delta^{9/8}\). By~\eqref{eq:count} they
+cost at most \(4n^2/\Delta^{9/8}=4p\Delta^{7/8}\) records.
 Discard also the singletons, at cost at most \(p\).
-At least \(3pD^{1-\lambda}\) records remain.
+At least \(3p\Delta^{1-\lambda}\) records remain.
 For the remaining lists maximize, over nonempty vertex sets \(U\),
 \[
-      F(U)=\frac{\sum_{i:\,r_i(U)\ge2}r_i(U)^2}{|U|^{2-\delta}} .
+      \Phi(U)=\frac{\sum_{i:\,r_i(U)\ge2}r_i(U)^2}{|U|^{2-\delta}} .
 \]
 Fix a maximizer and write \(u=|U|\), \(r_i=r_i(U)\).
 By~\eqref{eq:count} at \(U\) and Cauchy--Schwarz at \(V\),
 \[
-        4u^\delta\ge F(U)\ge F(V)\ge 9n^\delta D^{-2\lambda}.
+        4u^\delta\ge \Phi(U)\ge \Phi(V)\ge 9n^\delta \Delta^{-2\lambda}.
 \]
-Thus \(u\ge n D^{-1/16}\), since~\eqref{eq:constants} gives
+Thus \(u\ge n \Delta^{-1/16}\), since~\eqref{eq:constants} gives
 \(2\lambda/\delta=1/16\).
 
-Retain the indices \(I=\{i:r_i\ge R_0\}\), where \(R_0=D^{1/2}\).
-The discarded fraction of the numerator of \(F(U)\) is at most
+Retain the indices \(I=\{i:r_i\ge R_0\}\), where \(R_0=\Delta^{1/2}\).
+The discarded fraction of the numerator of \(\Phi(U)\) is at most
 \[
- \frac{pD}{u^{2-\delta}F(U)}
-       \le \frac19D^{-1+1/8+2\lambda}\le D^{-3/4}.
+ \frac{p\Delta}{u^{2-\delta}\Phi(U)}
+       \le \frac19\Delta^{-1+1/8+2\lambda}\le \Delta^{-3/4}.
 \]
 Set \(Z=\sum_{i\in I}r_i^2\) and \(q_i=r_i^2/Z\).
-Since \(F(U)u^{2-\delta}\ge9u^2D^{-2\lambda}\), we have
+Since \(\Phi(U)u^{2-\delta}\ge9u^2\Delta^{-2\lambda}\), we have
 \begin{equation}\label{eq:atoms}
- Z\ge u^2D^{-2\lambda},\qquad
- \max_{i\in I}q_i\le\frac{D^{3/8+2\lambda}}p
-                         \le D^{-1/4}<s .
+ Z\ge u^2\Delta^{-2\lambda},\qquad
+ \max_{i\in I}q_i\le\frac{\Delta^{3/8+2\lambda}}p
+                         \le \Delta^{-1/4}<s .
 \end{equation}
-Here \(r_i^2\le D^{9/4}\), \(n^2=pD^2\), and \(p\ge\sqrt n\)
-gives \(p\ge D^{2/3}\). From now on we use only the \(r_i\)
+Here \(r_i^2\le \Delta^{9/4}\), \(n^2=p\Delta^2\), and \(p\ge\sqrt n\)
+gives \(p\ge \Delta^{2/3}\). From now on we use only the \(r_i\)
 records of list \(i\) in \(U\), keeping the original paths.
 
 \begin{lemma}[Two bounds for a set of contacts]\label{lem:restriction}
@@ -428,10 +842,10 @@ at most one on \(I\), with \(w_i\le Tq_i\) for \(T\ge1\), then
 
 \begin{proof}
 For \(B\ne\varnothing\), maximality and
-\((1-D^{-3/4})^{-1}\le1+\delta\) give
+\((1-\Delta^{-3/4})^{-1}\le1+\delta\) give
 \[
   \sum_{i\in I:\,r_i(B)\ge2}q_i f_i(B)^2
-  \le\frac{F(U)|B|^{2-\delta}}{Z}
+  \le\frac{\Phi(U)|B|^{2-\delta}}{Z}
   \le(1+\delta)\beta^{2-\delta}.
 \]
 This also holds for the empty set. The remaining indices contribute
@@ -586,7 +1000,7 @@ bounded reweighting.
 Fix \(\nu\) from Lemma~\ref{lem:selection}. On each of the six
 sides of the windows put consecutive intervals in the order given
 below, proceeding from the outside towards the center. Set
-\(J=\lceil(\log_2 D)/32\rceil\). In addition to the width \(b\),
+\(J=\lceil(\log_2 \Delta)/32\rceil\). In addition to the width \(b\),
 the table specifies a tolerance \(e\) and a load parameter \(c\).
 \begin{equation}\label{eq:schedule}
 \begin{array}{lccc}
@@ -597,7 +1011,7 @@ the table specifies a tolerance \(e\) and a load parameter \(c\).
 \end{equation}
 Their total width is at most \(5/256<1/48\). Leave the unused
 space on the outside. Even the smallest width has \(bR_0\ge2\)
-since \(J\le1+(\log_2 D)/32\) and \(\log_2 D\ge200000\).
+since \(J\le1+(\log_2 \Delta)/32\) and \(\log_2 \Delta\ge200000\).
 For a given interval let \(P_i\) be the uniform law on its record
 vertices on list \(i\), called its contact law. Then
 \begin{equation}\label{eq:contact}
@@ -676,7 +1090,7 @@ labels counts shared arcs with their full multiplicities.
 \section{From a single label to a whole window}\label{sec:mix}
 
 Starting at a particular label can give a very high density relative
-to \(\mu\). Two contacts control this density in terms of \(D\)
+to \(\mu\). Two contacts control this density in terms of \(\Delta\)
 alone. The shorter intervals then lower the bound by a fixed factor
 at each step. We estimate a part of the probability law from below,
 keeping the full stochastic process for Lemma~\ref{lem:loads}.
@@ -707,7 +1121,7 @@ is at most
  \left(\frac uc\right)^2\sum_{v,w}P_i(v)Q_k(w)
              \sum_{\ell\in H}\mu_\ell P_\ell(v)Q_\ell(w)
  &\le \frac{2^{48}u^2}{s Z}
- \le \frac{2^{48}D^{2\lambda}}s .
+ \le \frac{2^{48}\Delta^{2\lambda}}s .
  \label{eq:two}
 \end{align}
 Indeed the retained terms have \(P(v),Q(w)\ge c/u\).
@@ -727,7 +1141,7 @@ Now use \(\sum_{v,w}P_i(v)Q_k(w)=1\) and~\eqref{eq:atoms}.
 \emph{Reducing the density.}
 Set \(M_j=2^{38+32j}\) for \(0\le j\le J\).
 The last bound of~\eqref{eq:two} is at most \(M_J\), since
-\(32J\ge\log_2 D\) and \((1-2\lambda)\log_2 D\ge24010\).
+\(32J\ge\log_2 \Delta\) and \((1-2\lambda)\log_2 \Delta\ge24010\).
 At interval \(j\), suppose the incoming subprobability satisfies
 \(w\le M_j\mu\). Let \(X=\sum_i w_iP_i\) and \(P=\sum_i\mu_iP_i\).
 Besides light vertices discard the contacts in
@@ -763,7 +1177,7 @@ If \(j>1100\), use~\eqref{eq:smallset}. Since
 \]
 The last exponent comparison holds at \(1101\) and improves as
 \(j\) increases. Also \(R_0^{-1}\le2^{-20-2j}\) because
-\(j\le1+(\log_2D)/32\).
+\(j\le1+(\log_2\Delta)/32\).
 
 In either case \(X(B)\le2^{-10-j}=e\).
 Descending induction now gives the cap \(M_0\). The two initial
@@ -927,7 +1341,7 @@ graph on the same \(n\) vertices. Each application uses at most
 \(p\) pairs, which can be padded to \(p\) if needed. Unreachable
 pairs stay unreachable. The union preserves every demand and so
 equals the original minimal preserver. The extra \(n\) arcs are
-absorbed in both bounds, since \(D^{2\gamma}\le\sqrt p\) for
+absorbed in both bounds, since \(\Delta^{2\gamma}\le\sqrt p\) for
 \(p\ge\sqrt n\).
 \end{proof}
 
@@ -952,7 +1366,7 @@ Preserve the two orientations in separate applications and take the
 union. Every summand is preserved, including infinite distances.
 \end{proof}
 
-For \(\sqrt n\le p\le n^{3/2}\), we have \(D\ge n^{1/4}\), so
+For \(\sqrt n\le p\le n^{3/2}\), we have \(\Delta\ge n^{1/4}\), so
 \eqref{eq:dense} gives \(8n^{1-\gamma/2}\sqrt p\) arcs.
 In particular, with \(\varepsilon=\gamma/4\) and sufficiently
 large \(n\), the directed and roundtrip bounds in this range are
@@ -1031,7 +1445,7 @@ even in \(G\).
 
 There are at most \(2n-3\) relevant failures and at most \(2n\)
 auxiliary vertices. If the auxiliary demand set is empty, retain
-just \(P\); otherwise use~\eqref{eq:global} for the set of
+just \(P\). Otherwise use~\eqref{eq:global} for the set of
 auxiliary pairs, project the preserver back and add \(P\).
 For \(N\) vertices and \(O(N)\) demands the second term in
 \eqref{eq:global} is \(O(N^{1-2\gamma}N^{1/2+\gamma})\).
@@ -1041,19 +1455,15 @@ by subgraph inclusion.
 
 \subsection{Minimum-cost common independent sets}\label{sec:matroid}
 
-Liu~\cite[Lemma~2.1, Section~3, and Theorems~1.1, 1.2, and~5.1]{liu26}
-obtained size bounds of \(O(k^{3/2})\) for weighted matroid intersection
-and \(O(n^{3/2})\) for rooted arborescences under one deletion, giving
-the exchange argument, the split graph, and the explicit reduction
-\(A(n)\le n-1+D_{\mathrm{Liu}}(2n-2,n-1)\) in terms of the directed
-preserver size function. We include the self-contained exchange proof
-here and obtain the arborescence exponent by direct substitution of
-Theorem~\ref{thm:full} into Liu's split exchange graph. Scalar costs
-suffice because we only need the retained labels to contain some
-optimum even when labels repeat; the improvement is in retained size
-only, and the additional oracle, minimum-replacement, preprocessing,
-and reporting guarantees of~\cite{liu26} do not follow from this
-adaptation.
+Liu~\cite[Theorems~1.1, 1.2 and~5.1]{liu26} obtained
+\(O(k^{3/2})\) elements for weighted matroid intersection and
+\(O(n^{3/2})\) arcs for rooted arborescences under one deletion.
+The reduction bounds the latter size by \(n-1\) plus the directed
+preserver size for \(n-1\) pairs on \(2n-2\) vertices.
+We apply Theorem~\ref{thm:full} to Liu's split exchange graph
+\cite[Lemma~2.1 and Section~3]{liu26}. We give the scalar-cost
+argument in full, allowing repeated labels. We improve only the
+size bound and make no claim on query time or the number of replacements.
 
 \begin{corollary}\label{cor:matroid}
 Let two matroids on a finite set \(E\) with real costs admit a common
@@ -1141,59 +1551,50 @@ infeasible instance, no arcs are needed.
 
 \section*{Scope of the verification}
 
-The general bounds and reductions have analytic proofs above.
-The accompanying Python program uses integer and rational arithmetic
-to check the exponent comparisons, the constants in the entropy
-argument using enclosures for logarithms, and the switch estimates
-at the first \(1100\) scales and by an affine inequality thereafter.
-It tests ownership and the anchored diameter inequality on small
-digraphs and a longer bidirected path. Other finite examples test
-the restriction and clipping estimates, the two-contact calculation
-and the completion of a subprobability.
-
-In a layered example with sixteen labels, the program enumerates
-all \(4096\) cyclic triples, checks the three pair marginals and
-recomputes every arc load, including those in the unchanged gap.
-The example allows tied shortest walks. It tests the coupling
-identity independently of the uniqueness contradiction.
-Further finite checks cover signed distances, roundtrips, detours
-and exchange cycles. These computations do not prove the universal
-claims.
-
-\section*{Formalization}
-
-The accompanying Lean~4 archive
-\texttt{weighted-\allowbreak directed-\allowbreak distance-\allowbreak preservers-\allowbreak power-\allowbreak saving-\allowbreak lean4-\allowbreak v111.tar.gz}
-formalizes the numbered theorem, eight lemmas, and four corollaries
-of this manuscript (Theorem~\ref{thm:full},
+% The v1.1.1 Lean 4 archive covers statements 1--13, including the
+% O(n+(np)^{3/4}) bound. The v1.2.0 multiscale disjoint-triple results
+% (Theorem A and Lemma A.1) have analytic proofs and finite tests in verify.py.
+The title date is the date of first release. The accompanying
+Lean~4 archive covers the thirteen statements of the December~31
+revision, which retain their numbering here. These are
+Theorem~\ref{thm:full}, including the \(O(n+(np)^{3/4})\) bound
+for \(p\le n\) and the entropy bound, the structural
 Lemmas~\ref{lem:records}--\ref{lem:cycle}, and
-Corollaries~\ref{cor:real}--\ref{cor:matroid}) in the namespace
-\texttt{Preservers}, using Lean~4.35.0 and Mathlib.
-The file \texttt{SCOPE.md} inside the archive maps each numbered
-statement to its Lean declarations and documents the verification
-boundary. In particular, the formal proof of Corollary~\ref{cor:matroid}
-replaces the manuscript's polyhedral decomposition by a direct
-exchange argument, and the unnumbered literature discussion, the
-separate undirected observation, the finite Python checks in
-\texttt{verify.py}, and the polyhedral proof variant lie outside the
-formalized scope.
+Corollaries~\ref{cor:real}--\ref{cor:matroid}. In particular,
+\texttt{Preservers.full\_pairs} proves both inequalities of
+Theorem~\ref{thm:full} for the same inclusion-minimal preserver.
+The archive writes \(D\) for the quantity \(\Delta=n/\sqrt p\)
+in Theorem~\ref{thm:full}. Its scope guide identifies the declarations
+and explains differences between the proofs. In Lean the graph
+argument derives the geodesic, contact and stationarity hypotheses
+of the intermediate lemmas. For matroid intersection the matroid
+axioms are assumptions on the input, and for the arborescence
+specialization they are proved.
 
-Because the archive extracts files directly into the target directory,
-unpack it into a fresh subdirectory before checking the checksums and
-the stored proof audit:
-\begin{quote}\scriptsize\ttfamily
-mkdir -p lean4 \&\& \textbackslash\\
-\hspace*{1em}tar -xzf weighted-directed-distance-preservers-power-saving-lean4-v111.tar.gz -C lean4 \&\& \textbackslash\\
-\hspace*{1em}(cd lean4 \&\& shasum -a 256 -c SHA256SUMS \&\& \textbackslash\\
-\hspace*{1.5em}python3 -W error -IB audit.py \&\& python3 -W error -IBO audit.py)
-\end{quote}
-Running \texttt{bash replay.sh} inside a working copy reproduces a
-full Lean~4.35.0 kernel and Nanoda check from source.
+Theorem~\ref{thm:multiscale} and Lemma~\ref{lem:multiplicity}
+were added on January~1, 2027. The multiscale argument with
+disjoint triples, including the \(O(n^{75/68})\) bound and the
+general estimate~\eqref{eq:general}, is proved analytically in
+Section~\ref{sec:multi} and is outside the Lean~4 archive.
+The program \texttt{verify.py} checks the exponent identities
+and tests the argument on finite models. It checks the two moves
+for \(221{,}008\) choices of a key and a retained label and tests
+the nested-ball inequalities on products of directed cubes.
+These tests do not establish the induction for arbitrary tables.
+
+The program also checks ownership and anchor inequalities on
+small digraphs, rational bounds on the entropy constants and
+the estimates for the switch probabilities. In a layered example
+with sixteen labels it enumerates all \(4096\) cyclic triples,
+checks the three pair marginals and recomputes the arc loads.
+Further examples test signed distances, roundtrips, detours and
+matroid exchange cycles.
 
 \section*{Author contributions and AI disclosure}
 
 Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
+\clearpage
 \begin{thebibliography}{99}
 \raggedright
 
@@ -1258,12 +1659,6 @@ Yilin Liu.
 Exact minimum-cost arborescences under a single arc failure.
 Preprint, November 19, 2026.
 \href{https://hexagonmath.org/2611.00665v1}{Hexagon 2611.00665}.
-
-\bibitem{pwlower}
-Qian Peng and Peiwei Wu.
-A superlinear lower bound for unweighted directed distance preservers
-with \(\lfloor\sqrt n\rfloor\) pairs.
-Preprint, December 31, 2026. \doi{10.5281/zenodo.25830058}.
 
 \end{thebibliography}
 \end{document}
