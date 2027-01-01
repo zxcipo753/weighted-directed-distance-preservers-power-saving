@@ -1551,44 +1551,41 @@ infeasible instance, no arcs are needed.
 
 \section*{Scope of the verification}
 
-% The v1.1.1 Lean 4 archive covers statements 1--13, including the
-% O(n+(np)^{3/4}) bound. The v1.2.0 multiscale disjoint-triple results
-% (Theorem A and Lemma A.1) have analytic proofs and finite tests in verify.py.
-The title date is the date of first release. The accompanying
-Lean~4 archive covers the thirteen statements of the December~31
-revision, which retain their numbering here. These are
-Theorem~\ref{thm:full}, including the \(O(n+(np)^{3/4})\) bound
-for \(p\le n\) and the entropy bound, the structural
+{\emergencystretch=3em
+The title date is the date of first release. The December~31, 2026
+revision contains the results numbered 1--13.
+Theorem~\ref{thm:multiscale} and Lemma~\ref{lem:multiplicity} were
+added on January~1, 2027. The accompanying Lean~4 archive
+(\texttt{weighted-\allowbreak directed-\allowbreak distance-\allowbreak
+preservers-\allowbreak 75-68-\allowbreak lean4.tar.gz})
+covers the fifteen numbered results of this manuscript:
+Theorem~\ref{thm:multiscale} (\texttt{Preservers.multiscale}, including
+the \(O(n^{75/68})\) bound and the general estimate~\eqref{eq:general}),
+Lemma~\ref{lem:multiplicity} (\texttt{Preservers.multiplicity}),
+Theorem~\ref{thm:full} (\texttt{Preservers.full\_pairs}),
 Lemmas~\ref{lem:records}--\ref{lem:cycle}, and
-Corollaries~\ref{cor:real}--\ref{cor:matroid}. In particular,
-\texttt{Preservers.full\_pairs} proves both inequalities of
-Theorem~\ref{thm:full} for the same inclusion-minimal preserver.
-The archive writes \(D\) for the quantity \(\Delta=n/\sqrt p\)
-in Theorem~\ref{thm:full}. Its scope guide identifies the declarations
-and explains differences between the proofs. In Lean the graph
-argument derives the geodesic, contact and stationarity hypotheses
-of the intermediate lemmas. For matroid intersection the matroid
-axioms are assumptions on the input, and for the arborescence
-specialization they are proved.
+Corollaries~\ref{cor:real}--\ref{cor:matroid}. The bounds in
+Theorems~\ref{thm:multiscale} and~\ref{thm:full} hold simultaneously
+for every inclusion-minimal exact distance preserver in their common
+range. The archive's scope guide maps each statement to its formal
+declaration and notes proof-level differences from the prose exposition
+(for example, ordered partner choices and finite comparison scales in
+the multiscale argument, internal derivation of the intermediate
+geodesic, contact, and stationarity hypotheses, and treating the
+matroid axioms as input assumptions for general matroid intersection
+while proving them for arborescences). Subdirectory extraction and
+offline verification instructions are documented in the repository
+\texttt{README.md}.
+\par}
 
-Theorem~\ref{thm:multiscale} and Lemma~\ref{lem:multiplicity}
-were added on January~1, 2027. The multiscale argument with
-disjoint triples, including the \(O(n^{75/68})\) bound and the
-general estimate~\eqref{eq:general}, is proved analytically in
-Section~\ref{sec:multi} and is outside the Lean~4 archive.
-The program \texttt{verify.py} checks the exponent identities
-and tests the argument on finite models. It checks the two moves
-for \(221{,}008\) choices of a key and a retained label and tests
-the nested-ball inequalities on products of directed cubes.
-These tests do not establish the induction for arbitrary tables.
-
-The program also checks ownership and anchor inequalities on
-small digraphs, rational bounds on the entropy constants and
-the estimates for the switch probabilities. In a layered example
-with sixteen labels it enumerates all \(4096\) cyclic triples,
-checks the three pair marginals and recomputes the arc loads.
-Further examples test signed distances, roundtrips, detours and
-matroid exchange cycles.
+The program \texttt{verify.py} is independent of Lean and checks
+finite models of the exponent identities, multiscale moves
+(\(221{,}008\) oriented key and retained-label choices), nested-ball
+inequalities on products of directed cubes, ownership and anchor
+inequalities on small digraphs, rational bounds on the entropy
+constants, switch probabilities, all \(4096\) cyclic triples in a
+sixteen-label layered example, signed distances, roundtrips,
+detours, and matroid exchange cycles.
 
 \section*{Author contributions and AI disclosure}
 

@@ -2,7 +2,7 @@ cff-version: "1.2.0"
 type: software
 message: "Please cite the accompanying preprint when using the results or the verification program."
 title: "A Power Saving for Exact Distance Preservers in Weighted Directed Graphs"
-version: "1.2.0"
+version: "1.2.1"
 date-released: "2026-12-28"
 authors:
   - family-names: Peng
@@ -40,6 +40,6 @@ preferred-citation:
     name: Zenodo
   license: CC-BY-4.0
   year: 2026
-  version: "1.2.0"
+  version: "1.2.1"
   date-released: "2026-12-28"
   url: "https://doi.org/10.5281/zenodo.25700455"

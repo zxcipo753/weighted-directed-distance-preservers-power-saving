@@ -5,7 +5,7 @@ Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
 [Paper](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Citation](CITATION.cff) · [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25700455)
 
-[First released December 28, 2026](https://doi.org/10.5281/zenodo.25700456). The [December 31 expansion](https://doi.org/10.5281/zenodo.25855520) gives the diameter and entropy bounds. The January 1, 2027 expansion (v1.2.0) adds Theorem A and Lemma A.1.
+[First released December 28, 2026](https://doi.org/10.5281/zenodo.25700456). The [December 31 expansion](https://doi.org/10.5281/zenodo.25855520) gives the diameter and entropy bounds. The [January 1, 2027 expansion](https://doi.org/10.5281/zenodo.25858808) (v1.2.0) adds Theorem A and Lemma A.1; v1.2.1 replaces the earlier v1.1.1 Lean archive with the full 15-statement Lean 4 formalization archive covering Theorem A, Lemma A.1, and statements 1–13.
 
 ## Bounds
 
@@ -38,9 +38,15 @@ Theorem 1 uses $\Delta=n/\sqrt p$ and $\gamma=2^{-65536}$. In particular, (5) gi
 
 ## What is verified
 
-The [Lean 4 archive](weighted-directed-distance-preservers-power-saving-lean4-v111.tar.gz) is unchanged from v1.1.1. It covers the **v1.1.1 statements** numbered 1–13, including the $O(n+(np)^{3/4})$ bound for $p\le n$, the entropy bound and the structural theorems. Its scope guide maps the statements to declarations. The archive cites the v1.1.0 source of those statements. They keep the same numbering in this manuscript.
+The accompanying Zenodo and GitHub Release Lean 4 archive `weighted-directed-distance-preservers-75-68-lean4.tar.gz` covers the fifteen numbered results of the manuscript: **Theorem A** (`Preservers.multiscale`, including the $O(n^{75/68})$ bound and the general-demand bound $2^{130}nD$), **Lemma A.1** (`Preservers.multiplicity`), **Theorem 1** (`Preservers.full_pairs`, both the $O(n+(np)^{3/4})$ bound for $p\le n$ and the entropy bound), **Lemmas 2–9**, and **Corollaries 10–13**. The bounds in Theorems A and 1 hold simultaneously for every inclusion-minimal exact distance preserver in their common range. Its scope guide maps every statement to its Lean declaration and notes structural differences from the prose proof (such as ordered partner choices and finite comparison scales in the multiscale argument).
 
-The new **v1.2.0 multiscale disjoint-triple results**, Theorem A and Lemma A.1, include the $O(n^{75/68})$ and general-demand bounds. They are proved analytically and checked on finite models in [verify.py](verify.py). They are outside the scope of the Lean 4 archive. The finite computations test individual steps of the proof. The induction for arbitrary tables is analytic.
+Because the archive uses a flat top-level directory layout, extract and verify it inside a dedicated subdirectory so it does not overwrite top-level repository files:
+
+~~~sh
+mkdir -p lean4 && tar -xzf weighted-directed-distance-preservers-75-68-lean4.tar.gz -C lean4 && (cd lean4 && shasum -a 256 -c SHA256SUMS && python3 -W error -IB audit.py && python3 -W error -IBO audit.py)
+~~~
+
+The companion script [verify.py](verify.py) is independent of Lean and tests finite models of the multiscale moves, nested-ball inequalities, ownership/anchor bounds, entropy constants, cyclic couplings, signed lengths, single failures, and matroid exchange cycles.
 
 ## Reproducing the finite checks
 
@@ -69,7 +75,11 @@ To compile the paper, run the following command in the same directory.
 tectonic main.tex
 ~~~
 
-The [checksums](SHA256SUMS.txt) cover the manuscript, PDF, metadata, program, license and unchanged Lean archive.
+The [checksums](SHA256SUMS.txt) cover the six non-dot release files (`CITATION.cff`, `LICENSE`, `README.md`, `main.pdf`, `main.tex`, `verify.py`); `.zenodo.json` and the companion release archive `weighted-directed-distance-preservers-75-68-lean4.tar.gz` are verified separately.
+
+## AI Disclosure
+
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 ## License
 
