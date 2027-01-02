@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-28",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -14,25 +14,16 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "contributors": [
-    {
-      "name": "Peng, Qian",
-      "type": "ContactPerson",
-      "orcid": "0009-0009-2486-2485"
-    }
-  ],
-  "notes": "Qian Peng is the sole corresponding author (qianpeng@student.unimelb.edu.au).",
-  "description": "<p>First released on 2026-12-28 (v1 DOI: 10.5281/zenodo.25700456; expanded on 2026-12-31 in v1.1.0/v1.1.1 and on 2027-01-01 in v1.2.0, DOI: 10.5281/zenodo.25858808, with the O(n<sup>75/68</sup>) and general-demand directed distance preserver bounds; v1.2.1 replaces the earlier v1.1.1 Lean archive with the Lean 4 formalization covering Theorem A, Lemma A.1, and statements 1–13).</p><p>Let p ordered pairs be prescribed in an n-vertex directed multigraph with nonnegative real arc lengths. Every inclusion-minimal exact distance preserver has at most 2<sup>130</sup> K n<sup>75/68</sup> arcs for p ≤ K√n and K ≥ 1. At square-root demand the exponent improves on 7/6 by 13/204 and on 9/8 by 3/136.</p><p>For 1 ≤ p ≤ n² we prove the finite bound m ≤ 2<sup>130</sup> nD, where D is the maximum of 1 and the supremum of (p<sup>Aⱼ</sup>/n)<sup>1/Bⱼ</sup> over positive integers j, with Aⱼ = 3 − 2<sup>1−j</sup> and Bⱼ = 5 − (j + 2)2<sup>1−j</sup>. For p ≤ n this gives O(n + n<sup>2/3</sup> p<sup>5/6</sup> + n<sup>7/9</sup> p<sup>2/3</sup>) arcs.</p><p>Common records of two shortest paths lie on a line in the roundtrip metric. Disjoint triples of path labels at several scales allow us to count the occurrences of a fixed label inside nested balls. A separate entropy and coupling argument gives O(n<sup>3/2−γ</sup>) arcs for p = n, with γ = 2<sup>−65536</sup>.</p><p>The accompanying Lean 4 archive (weighted-directed-distance-preservers-75-68-lean4.tar.gz) covers the numbered statements of the manuscript (Theorem A, Lemma A.1, Theorem 1, Lemmas 2–9, and Corollaries 10–13); the bounds in Theorems A and 1 hold simultaneously for every inclusion-minimal exact distance preserver in their common range, while verify.py provides independent finite-model checks.</p>",
+  "description": "<p>First released on 2026-12-28 (v1 DOI: 10.5281/zenodo.25700456). The December 31 expansion introduced the sparse diameter bound and sharpened the entropy-based exponent, and version 1.1.1 (DOI: 10.5281/zenodo.25855520) included the accompanying Lean 4 proofs. Version 1.2.0 (DOI: 10.5281/zenodo.25858808) added Theorem A and Lemma A.1 while retaining the earlier archive, and GitHub version 1.2.1 extended the formalization to those results. Version 1.2.2 (2027-01-02) refines the exposition and is the first Zenodo release containing the updated Lean 4 archive, replacing the version 1.1.1 archive without changing the mathematical statements.</p><p>For p prescribed ordered pairs in a directed multigraph on n vertices with nonnegative real arc lengths, how many arcs can an inclusion-minimal exact distance preserver have? We show that every such preserver has at most 2<sup>130</sup> K n<sup>75/68</sup> arcs for p &le; K&radic;n and K &ge; 1. At square-root demand this improves the exponent 7/6 by 13/204.</p><p>For 1 &le; p &le; n<sup>2</sup> we prove a bound of 2<sup>130</sup> nD arcs. Here D is the maximum of 1 and the supremum of (p<sup>A<sub>j</sub></sup>/n)<sup>1/B<sub>j</sub></sup> over positive integers j, where A<sub>j</sub> = 3 &minus; 2<sup>1&minus;j</sup> and B<sub>j</sub> = 5 &minus; (j + 2)2<sup>1&minus;j</sup>. For p &le; n this gives O(n + n<sup>2/3</sup> p<sup>5/6</sup> + n<sup>7/9</sup> p<sup>2/3</sup>) arcs.</p><p>A common perturbation selects unique shortest paths. We record the head of each arc on the first path that uses it. Two paths read their common records in opposite orders, so the records lie on a line in the perturbed roundtrip metric. Disjoint triples of path labels at several scales allow us to count occurrences of a fixed label in nested balls.</p><p>For &radic;n &le; p &le; n<sup>2</sup>, truncated relative entropy and a cyclic coupling give at most 8n&radic;p (&radic;p/n)<sup>2&gamma;</sup> arcs, where &gamma; = 2<sup>&minus;65536</sup>. At p = n this yields O(n<sup>3/2&minus;&gamma;</sup>) arcs. The same exponent applies to the number of arcs needed to preserve one distance under a single arc or nonterminal vertex failure.</p>",
   "access_right": "open",
   "license": "cc-by-4.0",
   "language": "eng",
   "keywords": [
     "distance preservers",
     "weighted directed graphs",
+    "extremal graph theory",
     "shortest paths",
-    "graph sparsification",
-    "relative entropy",
-    "Lean 4"
+    "matroid intersection"
   ],
   "related_identifiers": [
     {
@@ -46,5 +37,13 @@
       "scheme": "url",
       "resource_type": "software"
     }
-  ]
+  ],
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "type": "ContactPerson",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "notes": "Qian Peng is the sole corresponding author (qianpeng@student.unimelb.edu.au)."
 }

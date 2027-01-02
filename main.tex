@@ -26,6 +26,8 @@
 \clubpenalty=10000
 \widowpenalty=10000
 \displaywidowpenalty=10000
+\postdisplaypenalty=10000
+\raggedbottom
 
 \title{A Power Saving for Exact Distance Preservers\\
        in Weighted Directed Graphs}
@@ -43,11 +45,14 @@ an inclusion-minimal exact distance preserver have?
 We prove a bound of \(O(n^{75/68})\) for \(p=O(\sqrt n)\).
 For \(p\le n\) a general bound gives
 \(O(n+n^{2/3}p^{5/6}+n^{7/9}p^{2/3})\) arcs.
-We assign each arc to one shortest path and record its head.
+A common perturbation makes the arc lengths positive and selects
+a unique shortest path for each reachable demand. On the first
+selected path to use an arc, we record the head of that arc.
 Two paths read their common records in opposite orders, so these
-records lie on a line in the roundtrip metric. By grouping paths
-and retaining disjoint triples of their labels at several scales,
-we bound the number of vertices that carry many labels.
+records lie on a line in the perturbed roundtrip metric. By
+grouping paths and retaining disjoint triples of their labels at
+several scales, we bound the number of vertices that carry many
+labels.
 For \(\sqrt n\le p\le n^2\), a separate argument using truncated
 relative entropy and a cyclic coupling gives
 \(O(n\sqrt p\,(\sqrt p/n)^{2\gamma})\) arcs,
@@ -119,11 +124,11 @@ For \(p\le n\), \(p\sqrt n\le(np)^{3/4}\), so~\eqref{eq:sparse}
 gives \(O(n+(np)^{3/4})\) arcs. In~\eqref{eq:dense} the gain
 over \(n\sqrt p\) is a factor of \(\Delta^{2\gamma}\), since
 \(\Delta^{-2\gamma}=(p/n^2)^\gamma\). Since \(\Delta\ge1\),
-this also implies \(m=O(n^{1-\gamma}p^{(1+\gamma)/2})\).
-For \(p=\Theta(n^a)\)
-with \(1\le a<2\), the exponent saved on \(n\) is
-\((2-a)\gamma\). In particular, the saving at \(p=n\) is positive
-but extremely small.
+replacing the gain by \(\Delta^\gamma\) gives the weaker estimate
+\(m=O(n^{1-\gamma}p^{(1+\gamma)/2})\).
+For \(p=\Theta(n^a)\) with \(1\le a<2\), the saving in the
+exponent of \(n\) from~\eqref{eq:dense} is \((2-a)\gamma\).
+In particular, the saving at \(p=n\) is positive but extremely small.
 
 The bounds apply to the same preserver. For use in the applications,
 Theorem~\ref{thm:full} gives, for \(1\le p\le n^2\),
@@ -136,22 +141,30 @@ Indeed, for \(p\le\sqrt n\),
 \le\Delta^{-2\gamma}\).
 It follows that the worst-case ratio \(m/(n\sqrt p)\) tends to zero
 along a sequence \(n\to\infty\) exactly when \(p\to\infty\) and
-\(p=o(n^2)\). A directed path with its endpoint demand shows the
-necessity of the first condition. For the second, in a complete
-unit-length digraph each demanded nonloop pair forces its own arc.
+\(p=o(n^2)\). For the first condition, a directed path with its
+endpoint demand forces every arc even after we pad the demand set
+to size \(p\). For the second, take a complete unit-length digraph
+and select nonloop pairs first. Each such pair forces its own arc.
 
 \subsection{Comparison with earlier bounds}
 
-Coppersmith and Elkin studied sparse pairwise distance
-preservers~\cite{ce06}. In weighted digraphs the classical upper
-bounds are \(O(n\sqrt p)\) and Bodwin's \(O(n+n^{2/3}p)\)
+Coppersmith and Elkin~\cite{ce06} proved that a linear number of
+edges suffices for \(O(\sqrt n)\) demands in weighted undirected
+graphs. For weighted digraphs, the classical existence bounds are
+\(O(n\sqrt p)\) and Bodwin's \(O(n+n^{2/3}p)\)
 \cite[Table~1 and Theorem~1]{bodwin}.
-We recall both counts in Section~\ref{sec:records}.
 For unit-length digraphs, Hoppenworth, Xu and Xu
-\cite[Theorem~5.1]{hxx} proved
-\(\widetilde O(n+n^{5/6}p^{2/3})\), where the tilde suppresses
-logarithmic factors. At \(p=\Theta(\sqrt n)\) the last two
-estimates have exponent \(7/6\). The one-step diameter argument
+\cite[Theorem~5.1]{hxx} proved that
+\(\widetilde O(n+n^{5/6}p^{2/3})\) arcs suffice, where the tilde
+suppresses logarithmic factors. In each of these graph classes,
+an existence bound also applies to every inclusion-minimal
+preserver. As Green-Maimon and Parter
+\cite[discussion following Theorem~1.2]{gp} observe, taking the
+preserver itself as input leaves no proper subgraph that preserves
+all the demanded distances.
+
+At \(p=\Theta(\sqrt n)\) both Bodwin's bound and the unit-length
+bound have exponent \(7/6\). The one-step diameter argument
 in~\eqref{eq:sparse} gives \(9/8\). The gains in~\eqref{eq:square}
 are therefore
 \[
@@ -175,30 +188,36 @@ Both differences are positive, and \(3(1+a)/4>1\).
 
 Hoppenworth, Xu and Xu also give a reduction from weighted
 undirected preservers~\cite[Theorem~1.4]{hxx}. Substituting a
-hypothetical \(O(n+(np)^{2/3})\) undirected bound in that
+hypothetical \(O(n+(np)^{2/3})\) weighted undirected bound in that
 reduction would give the order of~\eqref{eq:sparse}.
 The \(O(n+(np\log n)^{2/3})\) bound of Green-Maimon and
-Parter~\cite[Theorem~1.2]{gp} applies to unweighted undirected
-graphs. Dropping the orientations of a digraph can shorten a
-demanded distance.
+Parter~\cite[Theorem~1.2]{gp} holds for every inclusion-minimal
+preserver of an unweighted undirected graph. The reduction
+requires a bound that also allows nonuniform edge lengths.
+Dropping the orientations of a digraph can shorten a demanded
+distance.
 
 \subsection{What shortest paths contribute to the count}
 
 A consistent family uses the same subpath between two vertices
 met in the same order. Its union in a digraph can have
 \(\Theta(\min\{n+n^{2/3}p,n\sqrt p\})\) arcs
-\cite[Theorem~1.2 and Open Question~1]{hxx}. The related extremal
-problem for ordered pairs was settled by Bodwin, Hoppenworth
-and Trabelsi~\cite[Theorem~11]{bht}. Zero lengths would make
-all paths shortest. We use uniqueness under a common perturbation.
+\cite[Theorem~1.2 and Open Question~1]{hxx}. Bodwin, Hoppenworth
+and Trabelsi~\cite[Theorem~11]{bht} determined the corresponding
+extremal bound for lists in which no ordered pair occurs twice.
+If every arc has length zero, every path is shortest.
+We use uniqueness under a common perturbation.
 
 A bidirected path illustrates the difficulty. Its two endpoint
 demands in opposite directions force every arc. The paths meet
 at every vertex, yet no two meetings occur in the same order.
 In general, mark the head of each arc on the first path that
-uses it. Common marks on two paths occur in reverse order, an
-observation also used in~\cite[Claim~4.1 and Section~5.5]{hxx}.
-The roundtrip distance makes these marks a subset of a line.
+uses it. Common marks on two paths occur in reverse order.
+Hoppenworth, Xu and Xu use the same order argument for edge-disjoint
+paths and for branching events~\cite[Claim~4.1 and Definition~5.15
+in Section~5.5]{hxx}. The marks let us apply it even when paths
+share arcs. The roundtrip distance makes the common marks a subset
+of a line.
 If both paths have anchors in a small region, two triangle
 inequalities bound the span of all their common marks beyond
 the anchors. Section~\ref{sec:diameter} uses this fact once to
@@ -218,19 +237,24 @@ Theorem~\ref{thm:multiscale}.
 For \(p\) near or above \(n\), two paths need not have many
 common marks. Switching paths at a mark can preserve aggregate
 arc loads, but each walk must return to its own destination.
-This is related to Bodwin's multicommodity flow characterization
-\cite[Theorem~3.5]{bodwinflow}. Sections~\ref{sec:selection}--\ref{sec:rerouting}
-use truncated relative entropy to choose a path distribution and
-couple three windows of switches to prove~\eqref{eq:dense}.
+For a simple system of at least two paths, Bodwin
+\cite[Theorem~3.5]{bodwinflow} proved that some choice of real arc
+lengths makes each path uniquely shortest exactly when the associated
+multicommodity flow is rigid. Here the difficulty is to construct a
+different routing with the same loads.
+Sections~\ref{sec:selection}--\ref{sec:rerouting} use truncated
+relative entropy to choose a path distribution and couple three
+windows of switches to prove~\eqref{eq:dense}.
 Sections~\ref{sec:extensions} and~\ref{sec:fault} treat extensions,
 lower bounds and applications to single failures.
 
 \section{Counting arcs by their owners}\label{sec:records}
 
-Work inside an inclusion-minimal preserver. A union of one shortest
-path per reachable demand preserves the same distances, so it
-contains every arc. See also~\cite[Theorem~1.2 and discussion]{gp}.
+Fix an inclusion-minimal preserver. The union of one shortest path
+per reachable demand inside it preserves every demanded distance.
+Minimality therefore forces the union to contain every arc.
 
+We perturb lengths only inside this preserver.
 Number the arcs by distinct nonnegative integers \(e\). Replace each
 length \(w_e\) by \(w_e+\varepsilon 2^e\), where \(\varepsilon>0\)
 is small enough to preserve all strict comparisons between simple
@@ -264,15 +288,16 @@ For \(U\subseteq V\), put \(u=|U|\) and \(r_i(U)=|L_i\cap U|\). Then
 
 \begin{proof}
 If \(x,y\) occurred in that order on two lists, the paths would
-share the unique shortest subpath from \(x\) to \(y\). Its last
-arc would have two owners. This proves the order assertions since
+share the unique shortest subpath from \(x\) to \(y\). Each list
+records \(y\) only if it owns the last arc of this subpath, which
+cannot have two owners. This proves the order assertions since
 among three orders on two vertices at least two coincide.
 Count ordered pairs in \(U\), then use \(r^2\le4\binom r2\)
 for integers \(r\ge2\).
 \end{proof}
 
-For clarity, the two classical counts in the list formulation
-of~\cite[Appendix~D.1]{bht} are as follows. Separating singletons
+The two classical counts take a short form for these lists
+\cite[Appendix~D.1, Theorems~78 and~79]{bht}. Separating singletons
 and applying Cauchy--Schwarz to~\eqref{eq:count} gives
 \begin{equation}\label{eq:elementary}
                    m\le p+2n\sqrt p\le3n\sqrt p .
@@ -320,7 +345,8 @@ Comparing the routes from the two anchors gives
  \rho(b,x_t)+\rho(x_t,x_1)&=\rho(b,x_1)\le \rho(b,a)+\rho(a,x_1).
 \end{align*}
 Adding cancels both initial segments. For prefixes, reverse every
-arc and path while keeping the original marks. This transposes \(\rho\)
+arc and path. Retain the marks at their original vertices and read
+them in reverse order. Reversal transposes \(\rho\)
 and leaves \(R\) unchanged.
 \end{proof}
 
@@ -360,9 +386,11 @@ have sum \(T\ge2n\), then \(r\ge2\) and
 Dividing by \(\binom r2\) and using \(T\ge rb\) gives two rows
 with at least \(b^2/(2n)\) common entries.
 At any \(t\) common entries of two rows, at least \((h-2)t\)
-\emph{different} other rows of the pruned table occur. A repetition
-would put two entries on the same three rows, contrary to
-Lemma~\ref{lem:records}.
+\emph{different} other rows of the full pruned table occur.
+We count these rows in that table even when the two rows under
+comparison have been restricted to one side of an anchor.
+A repetition would put two entries on the same three rows,
+contrary to Lemma~\ref{lem:records}.
 
 \emph{Choosing anchors.}
 Apply the count to the whole pruned table, with \(b=L\) and
@@ -382,7 +410,7 @@ gives two rows with \(t\ge k\) common records on those sides.
 
 \emph{Decreasing the diameter.}
 Read the two sides away from their anchors \(a,b\).
-By~\eqref{eq:anchor} we have
+The first and last meetings are distinct. By~\eqref{eq:anchor},
 \(0<R(x_1,x_t)\le R(a,b)\le H\), using positivity of the perturbed
 lengths. Put \(x_j\) at position \(R(x_1,x_j)\) in \([0,H]\).
 The distance between any two marks is the difference of their
@@ -461,8 +489,8 @@ In any restriction with at most \(P\) rows, suppose each of the
 
 We prove Lemma~\ref{lem:multiplicity} by strong induction on \(d\).
 Assume \(N>0\), and keep exactly \(d\) labels at each vertex.
-If \(d<2^{24}\), select one triple there. These triples are all
-distinct by Lemma~\ref{lem:records}, so
+If \(d<2^{24}\), select one triple at each vertex. These triples
+are all distinct by Lemma~\ref{lem:records}, so
 \(N\le P^3\le d^5 F(P,d)\le C F(P,d)\).
 
 Suppose now that \(d\ge2^{24}\) and \(N>C F(P,d)\).
@@ -491,8 +519,10 @@ numbers of groups differ by at most one. Each batch has at most
 \(2gQ/B\le4P/B\) labels, since \(gQ\le P+Q\le2P\).
 For a batch with \(u\) labels, consider the vertices receiving at
 least \(d/2\) labels from it. There are none if \(u<\lceil d/2\rceil\).
-Otherwise induction on this batch with~\eqref{eq:ratio}
-and~\eqref{eq:rescale} bounds their number by
+Otherwise apply induction within this batch. Rounding \(d/2\) up
+can only decrease the product, since each factor is nonincreasing
+in the degree. Thus~\eqref{eq:ratio} and~\eqref{eq:rescale} bound
+the number of such vertices by
 \[
  C F(u,\lceil d/2\rceil)
  \le C(u/P)^2 F(P,d/2)
@@ -577,18 +607,20 @@ Repeat either of the following operations as long as possible.
 \end{enumerate}
 \end{samepage}
 Only the finitely many levels with \(s_j>1\) can trigger the
-first operation. A key is emptied at most once. By~\eqref{eq:keys},
-the first operation thus costs at most
+first operation. Since the keys stay fixed, a key once emptied
+cannot acquire another triple. By~\eqref{eq:keys}, the first
+operation thus costs at most
 \[
               2^{11}dr^2 S\sum_{j\ge1}2^{-j}=2^{-25}Nd
 \]
 triples. The second costs at most \(2^{-21}Nd\). Their sum is
 less than~\eqref{eq:supply}, so some triples survive. Write
-\(V_*\) for the surviving vertices. Each has at least \(d_0\)
-earlier labels in surviving triples, and at least \(d/4\ge d_0\)
-later labels. In particular \(3\le d_0<d\).
+\(V_*\) for the surviving vertices. Deleting earlier triples has
+left every later incidence at these vertices intact. Each vertex
+therefore has at least \(d_0\) earlier labels in surviving triples
+and at least \(d/4\ge d_0\) later labels. In particular \(3\le d_0<d\).
 
-\subsection{Two moves that retain a specified label}
+\subsection{\texorpdfstring{T\kern0.04em w}{Tw}o moves that retain a specified label}
 
 A move at level \(j\) selects a pair in the current triple and
 passes to any surviving triple with the same key for that pair.
@@ -606,7 +638,8 @@ Again there are at least \(s_j\) choices.
 At a final vertex there is a unique surviving triple containing
 \(a\). Its two other labels give at most two possibilities for
 \(c\), each determining the intermediate triple \(\{a,b,c\}\)
-and its vertex. Thus two moves reach at least
+and its vertex. This also accounts for choices in which either
+move stays put. Thus two moves reach at least
 \begin{equation}\label{eq:moves}
                              s_j^2/2
 \end{equation}
@@ -633,11 +666,12 @@ from the triangle inequality, and for infinite \(H\) we also use
 the finiteness of \(V_j\).
 
 Write \(x_j=|V_j|\) and let \(a_j\) count the distinct earlier
-labels in surviving triples there. On these same vertices apply
-induction twice, first to the earlier incidences in surviving
-triples and then to the later incidences. By~\eqref{eq:cut} there
-are fewer than \(Q\) later labels, so in particular \(Q\ge d_0\).
-Writing \(U=C F(Q,d_0)\), we obtain
+labels in surviving triples there. By~\eqref{eq:cut} there are
+fewer than \(Q\) later labels in the ball. Its center alone carries
+at least \(d_0\) of them, so \(Q\ge d_0\).
+Apply induction at the smaller degree \(d_0\) twice on this same
+ball, first to the earlier incidences in surviving triples and
+then to the later incidences. Writing \(U=C F(Q,d_0)\), we obtain
 \begin{equation}\label{eq:balls}
        x_j\le\min\{C F(a_j,d_0),U\},\qquad
        a_j\ge Q\sqrt{x_j/U}.
@@ -693,6 +727,7 @@ Also
              \frac dQ\le\frac{2^{21}}{\max\{1,r/d\}},
 \]
 using \(Q\ge r\) for \(r\ge d\) and \(Q\ge d_0\) for \(r<d\).
+The powers of two contribute a total exponent of \(81+126+21=228<256\).
 Applying the shift identity~\eqref{eq:shift}, we conclude that
 \[
  N^2\le 2^{228} C F(P,d)^2<C^2 F(P,d)^2.
@@ -700,7 +735,7 @@ Applying the shift identity~\eqref{eq:shift}, we conclude that
 This contradicts \(N>C F(P,d)\) and proves
 Lemma~\ref{lem:multiplicity}.\hfill\(\square\)
 
-\subsection{From multiplicities to arcs}
+\subsection{\texorpdfstring{F\kern0.04em r}{Fr}om multiplicities to arcs}
 
 \begin{proof}[Proof of Theorem~\ref{thm:multiscale}]
 For \(p=0\) there is nothing to prove. Let \(1\le p\le n^2\).
@@ -711,6 +746,8 @@ powers is the product of the factors at least one. This gives
                    F(p,h)=\max_{j\ge1}p^{A_j}h^{-B_j}.
 \end{equation}
 Here and in evaluating \(D\), we may take \(p\ge1\) real.
+The row counts and multiplicity thresholds in the table lemma
+are still integers.
 Since \(2\le A_j\le B_j\), we have \(1\le D\le p\).
 
 \emph{The general bound.}
@@ -723,8 +760,8 @@ Lemma~\ref{lem:multiplicity} and~\eqref{eq:max} imply
 \]
 since \(p^{A_j}\le nD^{B_j}\). Put
 \(J=\lceil 2^{128}D\rceil\). A vertex with \(q\) labels counts
-once in each of \(N_1,\ldots,N_q\). Use \(N_h\le n\) up to \(J\)
-and \(1/h^2\le 1/(h-1)-1/h\) beyond \(J\), obtaining
+once in each of \(N_1,\ldots,N_q\). We bound \(N_h\le n\) up to \(J\)
+and use \(1/h^2\le 1/(h-1)-1/h\) beyond \(J\), obtaining
 \[
  m=\sum_{h=1}^p N_h
    \le nJ+CnD^2/J
@@ -860,7 +897,8 @@ to get \(\E_q(f_i(B)-\beta)^2\le5\delta\).
 Cauchy--Schwarz with \(\sum_i w_i^2/q_i\le T\) proves
 \eqref{eq:variance}. For~\eqref{eq:smallset} apply Cauchy--Schwarz
 only on the indices with \(r_i(B)\ge2\). On the rest,
-\(f_i(B)\le1/R_0\), so the last error is independent of \(T\).
+\(f_i(B)\le1/R_0\). Since the total mass is at most one, separating
+the singletons in this way keeps the error independent of \(T\).
 \end{proof}
 
 \subsection{Local times and center distributions}\label{sec:times}
@@ -959,7 +997,9 @@ left by their clipped values can only decrease the integrand.
 For \(y\ge5\) the supporting line at \(y\) is the line at \(5\).
 For \(y<5<x\) the integrand is increasing in \(x\).
 Put \(X=\clip(x)\), \(Y=\clip(y)\), \(z_r=(1-r)Y+rX\).
-On the clipped segment the second derivative is \(1/z_r\).
+Equal clipped endpoints contribute zero. For unequal endpoints
+the open segment lies strictly between zero and five, where the
+second derivative at \(z_r\) is \(1/z_r\).
 For \(0<r<1\), Cauchy--Schwarz and \(\int z_r\le1\) give
 \[
        \int\frac{(X-Y)^2}{z_r}\ge\left(\int|X-Y|\right)^2.
@@ -1002,6 +1042,8 @@ sides of the windows put consecutive intervals in the order given
 below, proceeding from the outside towards the center. Set
 \(J=\lceil(\log_2 \Delta)/32\rceil\). In addition to the width \(b\),
 the table specifies a tolerance \(e\) and a load parameter \(c\).
+\begingroup
+\renewcommand{\arraystretch}{1.25}
 \begin{equation}\label{eq:schedule}
 \begin{array}{lccc}
  \text{intervals on one side}&b&e&c\\ \hline
@@ -1009,6 +1051,7 @@ the table specifies a tolerance \(e\) and a load parameter \(c\).
  \text{one for each }j=J,\ldots,1&2^{-8-j}&2^{-10-j}&2^{-14-2j}
 \end{array}
 \end{equation}
+\endgroup
 Their total width is at most \(5/256<1/48\). Leave the unused
 space on the outside. Even the smallest width has \(bR_0\ge2\)
 since \(J\le1+(\log_2 \Delta)/32\) and \(\log_2 \Delta\ge200000\).
@@ -1023,9 +1066,9 @@ in~\eqref{eq:schedule}, a vertex is
 \emph{light} if its load \(\sum_i\nu_iP_i(v)\) over the remaining
 indices is less than \(c/u\). Whenever some index puts more than
 \(e\) of its contact law on light vertices in some interval, delete
-it and charge that interval. Keep the original weights until the
-deletions end. More explicitly, charge \(\nu_iP_i(v)\) at each
-light vertex of the offending interval when deleting \(i\).
+it and charge that interval. The weights stay fixed throughout the
+deletions. More precisely, charge \(\nu_iP_i(v)\) at each light
+vertex of the offending interval when deleting \(i\).
 For each interval and vertex, all charges from the time it first
 becomes light sum to at most \(c/u\), since the loads only decrease.
 Hence the mass of indices deleted on account of one interval is at
@@ -1049,11 +1092,14 @@ so for each \(i\in H\)
 
 \subsection{One switch and its arc loads}
 
+All switch matrices act on the surviving labels in \(H\).
 Use one switch per scheduled interval and one per center, with
 \(P_i=C_i^t\) in center \(t\). Given the current label \(i\), choose a
 contact \(v\) with law \(P_i\), then choose the new label \(k\)
 with probability \(\mu_k P_k(v)/P(v)\), where \(P\) is the mixture
-for this interval. The transition matrix is
+for this interval. Each surviving label has positive mass, so
+a contact sampled from that label has positive mixture mass.
+The transition matrix is
 \begin{equation}\label{eq:switch}
  K(i,k)=\sum_{v:\,P(v)>0} P_i(v)\frac{\mu_kP_k(v)}{P(v)} .
 \end{equation}
@@ -1081,13 +1127,14 @@ pieces with masses \(\mu_i\).
 The mass arriving at contact \(v\) on \(i\) is \(\mu_iP_i(v)\).
 The mass leaving \(v\) on \(i\), summed over incoming labels, is
 \(P(v)\mu_iP_i(v)/P(v)=\mu_iP_i(v)\) whenever \(P(v)>0\).
-For each such \(v\) the prefix through \(v\) and suffix from \(v\)
-partition the original piece of \(i\). Summing over contacts gives
-mass \(\mu_i\) on each arc occurrence of that piece. Summing over
-labels counts shared arcs with their full multiplicities.
+For each \(v\) with \(P_i(v)>0\), the prefix through \(v\) and
+suffix from \(v\) partition the original piece of \(i\). Summing
+over these contacts gives mass \(\mu_i\) on each arc occurrence of
+that piece. Summing over labels counts shared arcs with their full
+multiplicities.
 \end{proof}
 
-\section{From a single label to a whole window}\label{sec:mix}
+\section{\texorpdfstring{F\kern0.04em r}{Fr}om a single label to a whole window}\label{sec:mix}
 
 Starting at a particular label can give a very high density relative
 to \(\mu\). Two contacts control this density in terms of \(\Delta\)
@@ -1106,11 +1153,12 @@ resulting law \(f\) dominates a subprobability \(f_0\) satisfying
 
 \begin{proof}
 Each switch is reversible, so on the right the individual matrices
-are used in reverse chronological order. In the estimate discard
-transitions through light vertices at every step. By~\eqref{eq:light}
-this costs at most \(e\) per interval for any input of mass at most
-one. Subsequent discards only decrease the resulting measure because
-the kernels are nonnegative.
+are used in reverse chronological order. To obtain a lower bound,
+we discard transitions through light vertices at every step.
+These discards affect only the estimate. The walks still use the
+full transition matrices. By~\eqref{eq:light} the loss is at most
+\(e\) per interval for any input of mass at most one. Nonnegativity
+of the kernels preserves domination at subsequent steps.
 
 \emph{The first two contacts.}
 Write \(P_i,Q_i\) for their contact laws, \(P,Q\) for the respective
@@ -1205,7 +1253,9 @@ from \(k\). The resulting probability laws are
              f_\ell=A(i,\ell),\qquad
              g_\ell=\mu_\ell B(\ell,k)/\mu_k .
 \]
-The second identity follows by reversing each switch in the product.
+The second identity follows by reversing the order of the factors
+in \(B\) and using detailed balance for each switch. The product
+itself need not be reversible.
 Lemma~\ref{lem:side} gives \(f_0\le f\) of mass at least
 \(1-3/1024\) and \(f_0\le2^{38}\mu\le2^{40}\nu\).
 Normalizing \(f_0\) could violate this last cap on a tight coordinate.
@@ -1216,7 +1266,8 @@ unused capacity by taking
 \]
 Then \(f'\) is a probability law on \(I\) with \(f'\le2^{40}\nu\).
 It shares \(f_0\) with \(f\), so \(\TV(f,f')\le3/1024\).
-Do the same for \(g\).
+The same construction applies to \(g\). These completed laws on
+\(I\) serve only for comparison in Lemma~\ref{lem:selection}.
 
 The actual center contact laws \(X=C_f^t\) and \(Y=C_g^t\) are
 each within \(7/80+3/1024\) of \(C_\nu^t\) in total variation,
@@ -1275,9 +1326,11 @@ on the initial and final pieces. The cuts of Section~\ref{sec:switches}
 make this a walk between the endpoints of demand \(i\). Its initial
 label has law \(\mu\).
 
-Lemma~\ref{lem:cycle} restores in each window exactly the full
-unconditional law with input \(\mu\), including the internal contacts.
-By stationarity each individual switch therefore receives \(\mu\).
+In each window, average the conditional law of the switches over
+that window's pair of boundary labels. Lemma~\ref{lem:cycle}
+gives this pair exactly its original joint law with input \(\mu\),
+so averaging restores the joint law of all internal contacts as
+well. By stationarity each individual switch therefore receives \(\mu\).
 The gap and the end pieces also have label law \(\mu\).
 Lemma~\ref{lem:loads} shows that the expected arc loads of the
 resulting walks are exactly those of the original paths with masses
@@ -1322,26 +1375,29 @@ Remove the source before applying Theorem~\ref{thm:full}.
 For the general case work inside a minimal preserver. Call a
 strongly connected component bad if it contains a negative cycle.
 In each bad component choose one simple negative cycle and a vertex
-\(z\) on it. Keep these cycles at a total cost of at most \(n\)
-arcs. A pair has distance \(-\infty\) exactly when it can reach
+\(z\) on it. These disjoint cycles cost at most \(n\) arcs in
+total. A pair has distance \(-\infty\) exactly when it can reach
 and leave such a component on a walk from its source to its target.
 Indeed a negative cycle can be repeated, and in the absence of
 such a cycle all cycles on relevant walks can be removed without
 increasing their length.
 
 For each demand \((x,y)\) of distance \(-\infty\), choose one such
-component and its \(z\). Preserve reachability for the pairs
-\((x,z)\) and \((z,y)\) by two applications of the theorem to the
-whole graph with unit lengths. Restore the original lengths.
-The retained cycles and walks realize the required infima.
+component and its \(z\). Give the arcs of this preserver unit length
+and, inside it, choose a minimal preserver separately for each of the
+two auxiliary demand sets \((x,z)\) and \((z,y)\), applying the
+theorem to each. Restore the
+original lengths. Between the two retained walks we can repeat the
+retained cycle through \(z\) to obtain arbitrarily negative lengths.
 For finite demands no walk between the endpoints visits a bad
 component. Isolate all bad components' vertices by removing their
 incident arcs, and apply the first paragraph to the remaining
 graph on the same \(n\) vertices. Each application uses at most
 \(p\) pairs, which can be padded to \(p\) if needed. Unreachable
-pairs stay unreachable. The union preserves every demand and so
-equals the original minimal preserver. The extra \(n\) arcs are
-absorbed in both bounds, since \(\Delta^{2\gamma}\le\sqrt p\) for
+pairs stay unreachable. The union lies inside the original minimal
+preserver and preserves every demand, so minimality forces equality.
+The extra \(n\) arcs are absorbed in both bounds, since
+\(\Delta^{2\gamma}\le\sqrt p\) for
 \(p\ge\sqrt n\).
 \end{proof}
 
@@ -1375,8 +1431,14 @@ at most \(3n^{1-\varepsilon}\sqrt p\) and
 
 \subsection{A benchmark for weighted digraphs}
 
-For perspective we give a direct construction for the classical
-lower bound \(\Omega(n+(np)^{2/3})\)~\cite{ce06,bodwin}.
+For a nonempty demand set, the classical worst-case lower bound
+is \(\Omega(n+(np)^{2/3})\). We give a directed variant of the
+weighted undirected grid construction of Coppersmith and
+Elkin~\cite{ce06}. Bodwin~\cite[Table~1]{bodwin} records their bound.
+For \(\sqrt n\le p\le n^2\), Hoppenworth, Xu and Xu
+\cite[Theorem~6.1]{hxx} obtain the nonlinear term for weighted
+digraphs even under approximate preservation.
+
 A single path with its endpoint demand forces \(n-1\) arcs.
 Let \(n\ge4\), \(q=\lfloor\sqrt n\rfloor\). For \(p<2q\) the
 path suffices. Otherwise take a \(q\times q\) grid and isolated
@@ -1398,8 +1460,9 @@ use only that direction, and coprimality leaves only one step of
 that slope. Each direction contributes
 \((q-a)(q-b)\ge q^2/4\) forced arcs. Together they give
 \(\Omega(q^2r^2)=\Omega((np)^{2/3})\) arcs. Pad either demand
-set to size \(p\). In particular, at \(p=n\) the lower exponent
-is \(4/3\) and the upper exponent is \(3/2-\gamma\).
+set to size \(p\) with arbitrary unused ordered pairs. This leaves
+all forced arcs in place. In particular, at \(p=n\) the lower
+exponent is \(4/3\) and the upper exponent is \(3/2-\gamma\).
 
 
 \section{Applications under a single failure}\label{sec:fault}
@@ -1409,8 +1472,8 @@ is \(4/3\) and the upper exponent is \(3/2-\gamma\).
 For one failed arc, Bodwin, Grandoni, Parter and Vassilevska
 Williams~\cite[Lemma~4.5 in the full version]{bgpv17} reduced
 preserving a single distance to preserving linearly many distances
-without failures. Splitting the vertices of one shortest path lets us
-handle vertex failures in the same subgraph.
+without failures. Here we split the vertices of one shortest path
+so that the same subgraph also handles a single vertex failure.
 
 \begin{corollary}\label{cor:fault}
 For fixed vertices \(s,t\) in a nonnegatively weighted digraph
@@ -1435,8 +1498,10 @@ Consider a failure on \(P\) for which \(t\) remains reachable.
 The surviving prefix and suffix of \(P\) are disjoint.
 On a shortest replacement path take its first vertex \(b\) on the
 suffix and its last vertex \(a\) on the prefix before that visit.
-The intervening segment has no internal vertex on \(P\) and uses no
-arc of \(P\). It therefore gives an auxiliary walk from \(a^+\) to
+The intervening segment has no internal vertex on \(P\). Even a
+one-arc segment cannot use an arc of \(P\), since no surviving arc
+of \(P\) goes directly from the intact prefix to the intact suffix.
+The segment therefore gives an auxiliary walk from \(a^+\) to
 \(b^-\). Conversely any shortest auxiliary path for this pair fits
 between the intact prefix to \(a\) and suffix from \(b\) to \(t\).
 The resulting walk avoids the failure and is no longer than the
@@ -1447,8 +1512,9 @@ There are at most \(2n-3\) relevant failures and at most \(2n\)
 auxiliary vertices. If the auxiliary demand set is empty, retain
 just \(P\). Otherwise use~\eqref{eq:global} for the set of
 auxiliary pairs, project the preserver back and add \(P\).
-For \(N\) vertices and \(O(N)\) demands the second term in
-\eqref{eq:global} is \(O(N^{1-2\gamma}N^{1/2+\gamma})\).
+For \(N\) vertices and \(O(N)\) demands the second entry of the
+minimum in~\eqref{eq:global} is \(O(N^{1-2\gamma}N^{1/2+\gamma})\).
+The additive linear term covers small demand sets as well.
 This gives the claimed bound. Unreachable distances remain infinite
 by subgraph inclusion.
 \end{proof}
@@ -1461,9 +1527,10 @@ Liu~\cite[Theorems~1.1, 1.2 and~5.1]{liu26} obtained
 The reduction bounds the latter size by \(n-1\) plus the directed
 preserver size for \(n-1\) pairs on \(2n-2\) vertices.
 We apply Theorem~\ref{thm:full} to Liu's split exchange graph
-\cite[Lemma~2.1 and Section~3]{liu26}. We give the scalar-cost
-argument in full, allowing repeated labels. We improve only the
-size bound and make no claim on query time or the number of replacements.
+\cite[Lemma~2.1 and Section~3]{liu26}. Liu breaks ties by the
+number of replacements. For the size bound it suffices to use
+scalar costs and allow repeated labels. We give the argument in
+full and make no claim on query time or the number of replacements.
 
 \begin{corollary}\label{cor:matroid}
 Let two matroids on a finite set \(E\) with real costs admit a common
@@ -1487,10 +1554,14 @@ vectors of the \(t\) first-matroid bases obtained by these
 individual exchanges. The resulting
 vector \(x\) is also the average for the second matroid, since the
 tails and heads form the same multiset. Thus \(x\) is a convex
-combination of common bases by the matroid intersection polytope
-theorem~\cite{edmonds}.
+combination of common bases. Indeed, Edmonds's intersection
+theorem~\cite[Theorem~(35)]{edmonds} gives integrality for the
+intersection of the two independent-set polytopes. Since both
+matroids have rank \(k\) and share a basis, the face maximizing
+cardinality is the convex hull of the common basis vectors.
 
-Here is the integrality argument. The average \(x\) lies in the
+For completeness, we prove integrality on this face directly.
+The average \(x\) lies in the
 bounded polytope defined by \(y\ge0\), \(y(E)=k\) and
 \(y(S)\le r_j(S)\) for both rank functions and all \(S\subseteq E\).
 At a vertex \(y\) the tight rank rows span on the positive support,
@@ -1511,10 +1582,13 @@ proves integrality by induction. Singleton rank inequalities give
 the claimed decomposition of \(x\).
 
 The average excess cost at \(x\) over \(B\) is \(c(C)/t\), so cycles
-have nonnegative cost. For \(f\) on \(C\), the bases omitting \(f\)
-have total coefficient \(1/t\). Each basis has nonnegative excess,
-so one omitting \(f\) has excess at most \(c(C)\). It uses only
-\(B\) and labels on \(C\), even if some labels repeat.
+have nonnegative cost. For \(f\) on \(C\), exactly one of the
+\(t\) first-matroid exchanges removes \(f\). Thus \(1-x_f=1/t\),
+so the common bases omitting \(f\) have total coefficient \(1/t\).
+Each basis has nonnegative excess, so one omitting \(f\) has
+excess at most \(c(C)\). Outside \(B\) and the labels on \(C\),
+every coordinate of the average is zero. Hence this basis uses
+only elements from their union, even if some labels repeat.
 
 Conversely, given a common basis \(J\) omitting \(f\in B\), in each
 matroid match \(J\setminus B\) bijectively to exchangeable elements
@@ -1536,11 +1610,14 @@ zero-cost arcs to all vertices give nonnegative lengths
 \(w(x,y)+d(x)-d(y)\) for every arc of cost \(w(x,y)\), without
 changing the shortest paths. Discard the source. Apply
 \eqref{eq:global} to the \(k\) pairs \((f^+,f^-)\) on \(2k\)
-vertices. A simple shortest path for a reachable pair projects to
-a cheapest cycle through \(f\), since each internal minus copy must
-be followed by its plus copy, and every simple cycle through \(f\)
-lifts to such a path. Keep \(B\) and the labels of all
-retained exchange arcs. Deletions outside \(B\) leave \(B\) intact.
+vertices. A simple path from the plus to the minus copy of \(f\)
+projects to a simple cycle through \(f\), since each internal minus copy
+must be followed by its plus copy. Conversely, every simple cycle
+through \(f\) lifts to a simple path of the same original cost.
+The potential changes all path costs for the pair by the same
+amount, so a shortest simple path projects to a cheapest cycle.
+Keep \(B\) and the labels of all retained exchange arcs.
+Deletions outside \(B\) leave \(B\) intact.
 
 For arborescences, discard loops and arcs into the root, and take
 the graphic matroid of the underlying multigraph and the partition
@@ -1551,41 +1628,52 @@ infeasible instance, no arcs are needed.
 
 \section*{Scope of the verification}
 
+This manuscript was first released on December 28, 2026; the January 1,
+2027 revision added Theorem~\ref{thm:multiscale} and
+Lemma~\ref{lem:multiplicity}. Section~\ref{sec:multi} proves Lemma~\ref{lem:multiplicity} by
+induction on the number of labels per vertex and derives
+Theorem~\ref{thm:multiscale} by summing the multiplicity bounds.
+The program \texttt{verify.py} checks the exponent identities
+and tests the argument on finite models. It checks the two moves
+for \(221{,}008\) choices of a key and a retained label. On products
+of directed cubes it checks \(90\) transitions between nested balls
+using local thresholds and the cubic bound from triple uniqueness.
+
+The program also checks ownership and anchor inequalities on
+small digraphs, rational bounds on the entropy constants and
+the estimates for the switch probabilities. In a layered example
+with sixteen labels it enumerates all \(4096\) cyclic triples,
+checks the three pair marginals and recomputes the loads on
+\(400\) arcs. Further examples test signed distances, roundtrips,
+detours and exchange cycles in pairs of binary matroids.
+The induction for arbitrary restrictions of the record table, the entropy selection argument
+and the proof for arbitrary matroids are proved in general in the paper.
+
+\section*{Formalization}
+
+The accompanying Lean~4 archive
+\begin{center}\small\texttt{weighted-directed-distance-preservers-75-68-lean4.tar.gz}\end{center}
 {\emergencystretch=3em
-The title date is the date of first release. The December~31, 2026
-revision contains the results numbered 1--13.
-Theorem~\ref{thm:multiscale} and Lemma~\ref{lem:multiplicity} were
-added on January~1, 2027. The accompanying Lean~4 archive
-(\texttt{weighted-\allowbreak directed-\allowbreak distance-\allowbreak
-preservers-\allowbreak 75-68-\allowbreak lean4.tar.gz})
-covers the fifteen numbered results of this manuscript:
-Theorem~\ref{thm:multiscale} (\texttt{Preservers.multiscale}, including
-the \(O(n^{75/68})\) bound and the general estimate~\eqref{eq:general}),
-Lemma~\ref{lem:multiplicity} (\texttt{Preservers.multiplicity}),
-Theorem~\ref{thm:full} (\texttt{Preservers.full\_pairs}),
+formalizes the fifteen numbered results of this manuscript:
+Theorem~\ref{thm:multiscale} (\nolinkurl{Preservers.multiscale}, covering
+both the \(O(n^{75/68})\) bound and~\eqref{eq:general}),
+Lemma~\ref{lem:multiplicity} (\nolinkurl{Preservers.multiplicity}),
+Theorem~\ref{thm:full} (\nolinkurl{Preservers.full_pairs}),
 Lemmas~\ref{lem:records}--\ref{lem:cycle}, and
 Corollaries~\ref{cor:real}--\ref{cor:matroid}. The bounds in
 Theorems~\ref{thm:multiscale} and~\ref{thm:full} hold simultaneously
 for every inclusion-minimal exact distance preserver in their common
 range. The archive's scope guide maps each statement to its formal
 declaration and notes proof-level differences from the prose exposition
-(for example, ordered partner choices and finite comparison scales in
-the multiscale argument, internal derivation of the intermediate
-geodesic, contact, and stationarity hypotheses, and treating the
-matroid axioms as input assumptions for general matroid intersection
-while proving them for arborescences). Subdirectory extraction and
-offline verification instructions are documented in the repository
-\texttt{README.md}.
+(ordered partner choices and finite comparison scales in the multiscale
+argument, internal derivation of the intermediate geodesic, contact, and
+stationarity hypotheses, and treating the matroid axioms as input
+assumptions for general matroid intersection while proving them for
+arborescences). The proofs depend only on \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}, and are independent
+of \texttt{verify.py}. Subdirectory extraction and offline verification
+instructions are documented in the repository \texttt{README.md}.
 \par}
-
-The program \texttt{verify.py} is independent of Lean and checks
-finite models of the exponent identities, multiscale moves
-(\(221{,}008\) oriented key and retained-label choices), nested-ball
-inequalities on products of directed cubes, ownership and anchor
-inequalities on small digraphs, rational bounds on the entropy
-constants, switch probabilities, all \(4096\) cyclic triples in a
-sixteen-label layered example, signed distances, roundtrips,
-detours, and matroid exchange cycles.
 
 \section*{Author contributions and AI disclosure}
 
@@ -1600,7 +1688,7 @@ Greg Bodwin.
 New results on linear size distance preservers.
 \emph{SIAM Journal on Computing}, 50(2), 662--673, 2021.
 \doi{10.1137/19M123662X}.
-Numbering follows \href{https://arxiv.org/abs/1605.01106v4}{arXiv:1605.01106}.
+Numbering follows \href{https://arxiv.org/abs/1605.01106v4}{\nolinkurl{arXiv:1605.01106v4}}.
 
 \bibitem{bodwinflow}
 Greg Bodwin.
@@ -1608,7 +1696,7 @@ On the structure of unique shortest paths in graphs.
 In \emph{Proceedings of the Thirtieth Annual ACM--SIAM Symposium
 on Discrete Algorithms} (SODA), pp.~2071--2089, 2019.
 \doi{10.1137/1.9781611975482.125}.
-Full text \href{https://arxiv.org/abs/1804.09745v3}{arXiv:1804.09745}.
+Numbering follows \href{https://arxiv.org/abs/1804.09745v3}{\nolinkurl{arXiv:1804.09745v3}}.
 
 \bibitem{bgpv17}
 Greg Bodwin, Fabrizio Grandoni, Merav Parter and Virginia Vassilevska Williams.
@@ -1616,14 +1704,14 @@ Preserving distances in very faulty graphs.
 In \emph{44th International Colloquium on Automata, Languages, and
 Programming} (ICALP), LIPIcs 80, pp.~73:1--73:14, 2017.
 \doi{10.4230/LIPIcs.ICALP.2017.73}.
-Full text \href{https://arxiv.org/abs/1703.10293v1}{arXiv:1703.10293}.
+Full version \href{https://arxiv.org/abs/1703.10293v1}{\nolinkurl{arXiv:1703.10293v1}}.
 
 \bibitem{bht}
 Greg Bodwin, Gary Hoppenworth and Ohad Trabelsi.
 Bridge girth: a unifying notion in network design.
-In \emph{64th IEEE Symposium on Foundations of Computer Science}
-(FOCS), pp.~600--648, 2023. \doi{10.1109/FOCS57990.2023.00043}.
-Numbering follows \href{https://arxiv.org/abs/2212.11944v4}{arXiv:2212.11944}.
+In \emph{2023 IEEE 64th Annual Symposium on Foundations of Computer
+Science} (FOCS), pp.~600--648, 2023. \doi{10.1109/FOCS57990.2023.00043}.
+Numbering follows \href{https://arxiv.org/abs/2212.11944v4}{\nolinkurl{arXiv:2212.11944v4}}.
 
 \bibitem{ce06}
 Don Coppersmith and Michael Elkin.
@@ -1634,14 +1722,19 @@ Sparse sourcewise and pairwise distance preservers.
 \bibitem{edmonds}
 Jack Edmonds.
 Submodular functions, matroids, and certain polyhedra.
-Reprinted in \emph{Combinatorial Optimization --- Eureka, You Shrink!},
-Lecture Notes in Computer Science 2570, pp.~11--26, 2003.
+In \emph{Combinatorial Structures and Their Applications},
+pp.~69--87. Gordon and Breach, New York, 1970.
+Reprinted in M.~J\"unger, G.~Reinelt and G.~Rinaldi, editors,
+\emph{Combinatorial Optimization --- Eureka, You Shrink!},
+Lecture Notes in Computer Science 2570, pp.~11--26. Springer, 2003.
 \doi{10.1007/3-540-36478-1_2}.
 
 \bibitem{gp}
 Naomi Green-Maimon and Merav Parter.
 Distance preservers of nearly conjectured size.
-Preprint, 2026. \href{https://arxiv.org/abs/2612.23379v1}{arXiv:2612.23379}.
+Preprint submitted December~14, 2026.
+\href{https://arxiv.org/abs/2612.23379v1}{\nolinkurl{arXiv:2612.23379v1}}.
+\doi{10.48550/arXiv.2612.23379}.
 
 \bibitem{hxx}
 Gary Hoppenworth, Yinzhan Xu and Zixuan Xu.
@@ -1649,13 +1742,13 @@ New separations and reductions for directed hopsets and preservers.
 In \emph{Proceedings of the 2025 Annual ACM--SIAM Symposium on
 Discrete Algorithms} (SODA), pp.~4405--4443, 2025.
 \doi{10.1137/1.9781611978322.150}.
-Numbering follows \href{https://arxiv.org/abs/2411.08151v2}{arXiv:2411.08151}.
+Numbering follows \href{https://arxiv.org/abs/2411.08151v2}{\nolinkurl{arXiv:2411.08151v2}}.
 
 \bibitem{liu26}
 Yilin Liu.
 Exact minimum-cost arborescences under a single arc failure.
-Preprint, November 19, 2026.
-\href{https://hexagonmath.org/2611.00665v1}{Hexagon 2611.00665}.
+Preprint, November~19, 2026.
+\href{https://hexagonmath.org/2611.00665v1}{\nolinkurl{hexagon:2611.00665v1}}.
 
 \end{thebibliography}
 \end{document}
